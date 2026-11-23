@@ -119,6 +119,8 @@ const nextConfig: NextConfig = {
       "../content/stories/**/*.json",
       "../content/family/**/*.json",
       "../content/audio/manifest.json",
+      "../content/sources/**/*.json",
+      "../content/library/**/*.json",
       "src/fixtures/**/*.json",
     ],
     // Share cards (opengraph-image routes) read these fonts and HarfBuzz's wasm with fs.
