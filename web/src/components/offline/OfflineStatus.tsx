@@ -6,6 +6,9 @@ import { Suspense, useEffect, useState } from "react";
 import { cacheSupported, listCachedClips } from "@/lib/offline/audio-cache";
 import { useInstalled, useOnline } from "@/lib/offline/hooks";
 import { startOfflineWorker } from "@/lib/offline/register";
+import { startInstallListener } from "@/lib/install";
+import { useProgress } from "@/lib/progress";
+import { InstallCard } from "../install/InstallCard";
 
 const HINT_KEY = "banglalingo.offline.hint";
 
@@ -25,6 +28,7 @@ export function OfflineStatus() {
 function Status() {
   const online = useOnline();
   const installed = useInstalled();
+  const anyDone = Object.keys(useProgress().completed).length > 0;
   const pathname = usePathname();
   const [apply, setApply] = useState<(() => void) | null>(null);
   const [updateDismissed, setUpdateDismissed] = useState(false);
@@ -40,6 +44,8 @@ function Status() {
   const [hasAudio, setHasAudio] = useState(true);
 
   useEffect(() => startOfflineWorker({ onUpdateReady: (fn) => setApply(() => fn) }), []);
+  // The install event fires once per page load, usually before the home page mounts.
+  useEffect(() => startInstallListener(), []);
 
   useEffect(() => {
     if (!cacheSupported()) return;
@@ -55,6 +61,8 @@ function Status() {
   const quietRoute = pathname.startsWith("/lesson/") || pathname === "/offline";
   const showHint = installed && online && !hasAudio && !hintDismissed && !quietRoute;
   const showUpdate = !!apply && !updateDismissed;
+  // The install card decides for itself whether to show (platform, snooze, installable).
+  const offerInstall = pathname === "/" && online && anyDone;
 
   return (
     <>
@@ -68,7 +76,7 @@ function Status() {
           </p>
         </div>
       )}
-      {(showUpdate || showHint) && (
+      {(showUpdate || showHint || offerInstall) && (
         <div className="pointer-events-none fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+4.75rem)] z-[60] flex flex-col items-center gap-2 px-3 md:bottom-4">
           {showUpdate && (
             <div
@@ -89,6 +97,7 @@ function Status() {
               </button>
             </div>
           )}
+          {offerInstall && !showUpdate && <InstallCard eligible />}
           {showHint && (
             <div className="animate-enter pointer-events-auto flex items-center gap-1 rounded-full border-2 border-line bg-surface py-1 pr-1 pl-4 text-sm font-extrabold shadow-[var(--shadow-lift)]">
               <Link href="/offline" className="text-brand-dark underline">

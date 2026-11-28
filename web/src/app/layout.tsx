@@ -10,6 +10,7 @@ import { OfflineStatus } from "@/components/offline/OfflineStatus";
 import { getCourse } from "@/lib/content";
 import { SITE_ROBOTS, SITE_URL } from "@/lib/indexing";
 import { THEME_SCRIPT } from "@/lib/ui/theme-script";
+import { INSTALL_EARLY_SCRIPT } from "@/lib/install-early";
 
 export const metadata: Metadata = {
   // Absolute base for canonical links and share-card images.
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" data-theme="light" className="h-full antialiased" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: INSTALL_EARLY_SCRIPT }} />
       </head>
       <body className="flex min-h-full flex-col font-sans">
         <MotionProvider>
