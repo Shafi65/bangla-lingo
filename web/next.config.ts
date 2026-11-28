@@ -57,6 +57,34 @@ const SECURITY_HEADERS = [
   { key: "X-Frame-Options", value: "DENY" },
 ];
 
+/**
+ * Files the flashcard-deck export fetches in the browser (src/lib/deck): sql.js's WebAssembly and the
+ * Bengali font embedded in decks (Noto Sans Bengali, OFL-1.1). Copied from node_modules into
+ * public/deck/ whenever the config loads (dev, build, e2e builds); the folder is git-ignored.
+ */
+function copyDeckAssets(): void {
+  const nm = path.join(process.cwd(), "node_modules");
+  const files: [string, string][] = [
+    // The .wasm must match the installed sql.js JavaScript (not the copy inside anki-apkg-export).
+    [path.join(nm, "sql.js/dist/sql-wasm.wasm"), "sql-wasm.wasm"],
+    [path.join(nm, "@fontsource/noto-sans-bengali/files/noto-sans-bengali-bengali-400-normal.woff"), "NotoSansBengali-400.woff"],
+    [path.join(nm, "@fontsource/noto-sans-bengali/files/noto-sans-bengali-bengali-700-normal.woff"), "NotoSansBengali-700.woff"],
+  ];
+  const out = path.join(process.cwd(), "public", "deck");
+  try {
+    fs.mkdirSync(out, { recursive: true });
+    for (const [from, name] of files) {
+      const to = path.join(out, name);
+      const src = fs.statSync(from);
+      const dst = fs.statSync(to, { throwIfNoEntry: false });
+      if (!dst || dst.size !== src.size) fs.copyFileSync(from, to);
+    }
+  } catch (e) {
+    console.warn("[deck] could not copy export assets:", (e as Error).message);
+  }
+}
+copyDeckAssets();
+
 const nextConfig: NextConfig = {
   // The e2e suite builds the demo-fixture variant into its own folder (e2e/servers.mjs).
   ...(process.env.NEXT_DIST_DIR ? { distDir: process.env.NEXT_DIST_DIR } : {}),
