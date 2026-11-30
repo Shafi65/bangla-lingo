@@ -51,8 +51,8 @@ export default function PrivacyPage() {
           happen on your device.
         </Item>
         <Item title="Audio">
-          Recorded clips use a computer-generated voice (Microsoft Azure). No one has recorded their own voice for
-          the app.
+          Recorded clips use two computer-generated Bangladeshi Bengali voices from Microsoft Azure, Nabanita (female)
+          and Pradeep (male). No one has recorded their own voice for the app.
         </Item>
         <Item title="Report a problem">
           &ldquo;Report a problem&rdquo; opens a public GitHub issue. Anyone can read it, so please don&apos;t include

@@ -40,7 +40,7 @@ export function StoryLine({ line, index, active }: { line: StoryLineT; index: nu
     >
       {line.speaker && <div className="mb-0.5 text-xs font-extrabold tracking-wide text-muted uppercase">{line.speaker}</div>}
       <div className="flex items-start gap-2.5">
-        <SpeakButton bn={line.bn} size="sm" className="mt-2" />
+        <SpeakButton bn={line.bn} size="sm" speaker={line.speaker} className="mt-2" />
         <div className="min-w-0 flex-1">
           <p lang="bn" className="-mx-0.5 flex flex-wrap items-center gap-x-1 text-xl font-bold text-ink">
             {line.words.map((w, i) => (

@@ -1,17 +1,55 @@
 # Audio
 
-Every Bengali word and sentence in the course can be played as a recorded clip. Clips are generated with Microsoft Azure's neural text-to-speech using a **Bangladeshi Bengali voice** (`bn-BD-NabanitaNeural` by default) and committed to the repo:
+Every Bengali word and sentence in the course can be played as a recorded clip. Clips are generated with Microsoft Azure's neural text-to-speech using two **Bangladeshi Bengali voices** and committed to the repo:
+
+| Name | Azure voice | |
+|---|---|---|
+| `nabanita` | `bn-BD-NabanitaNeural` | female, the **default voice** |
+| `pradeep` | `bn-BD-PradeepNeural` | male |
 
 ```
-web/public/audio/<sha1-of-text>.mp3   one clip per unique Bengali string
-content/audio/manifest.json          text → clip file, plus the voice used
+web/public/audio/<sha1>.mp3          one clip per unique Bengali string and voice
+content/audio/manifest.json          text → clip file for each voice
+content/audio/cast.json              which voice says each character's lines
 ```
 
-The app plays a clip whenever the manifest has one, and otherwise falls back to a Bengali voice installed on the device (Settings → Audio shows which).
+The app plays a clip whenever the manifest has one, and otherwise falls back to a Bengali voice installed on the device (Settings → Audio shows which; a small "Device voice" note appears for a few seconds next to a play button that used it).
+
+## Two voices
+
+### Manifest format
+
+```json
+{
+  "voice": "bn-BD-NabanitaNeural",
+  "items": { "<NFC text>": "<sha1(text)>.mp3", "letter:ক": "…" },
+  "voices": { "bn-BD-PradeepNeural": { "items": { "<NFC text>": "<sha1 of voice, newline, text>.mp3" } } }
+}
+```
+
+- The top-level `voice` and `items` are the **default voice** (Nabanita), exactly as before: existing manifests and clips keep working untouched, and `voices` is left out of the file until a second voice has clips.
+- Every other voice lives under `voices`, keyed by its Azure name. Its file names hash the voice name in, so two voices never share a file.
+- Letter-name clips (`letter:<glyph>`) exist in the default voice only; the male voice has words and sentences.
+
+### Who says what
+
+- **Dialogue, reading and story lines** are said in their speaker's voice, from `content/audio/cast.json`. The app plays the speaker's clip if there is one, otherwise the default voice's clip, otherwise the device voice. A line with no speaker (story narration) follows Settings → Voice.
+- **Single words and sentences** follow **Settings → Voice**: *Female* (Nabanita), *Male* (Pradeep) or *Mix*. Mix picks the voice from a fixed hash of the text, so alternating between items stays the same each time for the same word or sentence. Where the chosen voice has no clip, the default voice's clip plays, then the device voice. The setting syncs with the account like the other settings.
+
+`cast.json`:
+
+```json
+{ "default": "nabanita",
+  "voices": { "nabanita": "bn-BD-NabanitaNeural", "pradeep": "bn-BD-PradeepNeural" },
+  "speakers": { "Rafi": "pradeep", "Nadia": "nabanita" },
+  "unassigned": { "Doctor": "why this label has no gender" } }
+```
+
+Labels are the English `speaker` names used in lessons and stories. Matching ignores case and a trailing `(note)`. A speaker listed under neither `speakers` nor `unassigned` gets the default voice; `gen-audio` prints a warning for each, and a test fails, so a new character cannot slip through unreviewed. Add new characters to `speakers` (by gender) when you write them. `unassigned` is for labels whose gender the lines do not say (Doctor, Patient, Friend, Boss, Customer, Passenger); they use the default voice.
 
 ## Generate the clips (on your own computer)
 
-You need a free Azure Speech resource. The whole course is roughly 25,000 characters; the free tier allows 500,000 per month.
+You need a free Azure Speech resource. One voice for the whole course is about 92,000 characters, so both voices come to roughly 184,000 characters; the free tier allows 500,000 per month. `npm run gen:audio -- --dry --voice all` prints the exact numbers per voice.
 
 1. **Create the resource** — in the [Azure portal](https://portal.azure.com): *Create a resource* → search **Speech** → *Create*. Pick a region such as **East US** and the **Free F0** pricing tier.
 2. **Copy the key** — open the resource → *Keys and Endpoint*. Copy **KEY 1** and the **Location/Region** (e.g. `eastus`).
@@ -24,28 +62,49 @@ You need a free Azure Speech resource. The whole course is roughly 25,000 charac
    ```bash
    npm run gen:audio -- --test
    ```
-5. **Generate everything** (a few minutes; safe to re-run — existing clips are skipped):
+5. **Pick the voices by ear** (optional; 10 short clips, changes nothing in the repo):
+   ```bash
+   npm run gen:audio -- --voices-audition
+   open audio-audition/voices/index.html
+   ```
+6. **Generate the missing default-voice clips** (a few minutes; safe to re-run — existing clips are skipped). This also makes the male voice's clips for the male characters' dialogue and story lines, so the characters sound right from the start:
    ```bash
    npm run gen:audio
    ```
-6. **Commit and push** the clips:
+7. **Generate the male voice for every word and sentence** (needed for Settings → Voice → Male and Mix):
+   ```bash
+   npm run gen:audio -- --voice pradeep
+   ```
+8. **Commit and push** the clips:
    ```bash
    git add web/public/audio content/audio/manifest.json
    git commit -m "Generate audio"
    git push
    ```
-7. Restart `npm run dev` — the manifest is read at startup.
+9. Restart `npm run dev` — the manifest is read at startup.
 
-Re-run step 5 whenever lessons change; only new text is synthesized and clips that are no longer used are removed.
+Re-run step 6 (and 7) whenever lessons change; only new text is synthesized. A clip is removed only once its text is no longer in the course, and a run only touches the voices it was asked for: `--voice nabanita` never deletes a Pradeep clip, and the reverse.
 
 ## Options
 
 | Command / variable | Effect |
 |---|---|
-| `npm run gen:audio -- --dry` | count strings and characters only, no API calls |
-| `npm run gen:audio -- --test` | synthesize one sample clip to a temp file |
+| `npm run gen:audio -- --voice nabanita\|pradeep\|all` | which voice's clips to make (below) |
+| `npm run gen:audio -- --dry` | count strings and characters only, no API calls; missing counts per voice |
+| `npm run gen:audio -- --test` | synthesize one sample clip per voice in the run to a temp file |
+| `npm run gen:audio -- --voices-audition` | five course sentences in both voices to `audio-audition/voices/` (add `--dry` to only list them) |
 | `npm run gen:audio:audition` | render candidate letter names to `audio-audition/` (see below) |
-| `AZURE_VOICE=bn-BD-PradeepNeural` | use the male Bangladeshi voice (regenerates all clips) |
+
+`--voice` values:
+
+| Value | Makes |
+|---|---|
+| *(none)* | the default voice for every string (as before), plus the male voice for the lines said by male-cast characters |
+| `nabanita` | the default voice only |
+| `pradeep` | the male voice for every word and sentence (no letter names) |
+| `all` | both voices, every string |
+
+`AZURE_VOICE` is no longer read (the script stops if it is set to anything else); use `--voice`.
 
 Two marks can't be spoken on their own — ং and ঃ. The script synthesizes a stand-in instead (অং and আঃ, falling back to the marks' names) and stores it under the original mark; see `SPEAK_AS` in `content/scripts/gen-audio.mjs`.
 
@@ -84,4 +143,8 @@ It needs the same `.env` as `gen:audio`, writes only to `audio-audition/` (git-i
 
 The GitHub workflow **Generate audio** (Actions tab → *Run workflow*) does the same job in the cloud if the repository secrets `AZURE_SPEECH_KEY` and `AZURE_SPEECH_REGION` are set.
 
-The clips are computer-generated; the app says so in Settings → Audio.
+The clips are computer-generated; the app says so in Settings → Audio and on the privacy page, which names both voices.
+
+## Testing without Azure
+
+The tests run the whole generate/merge/stale flow offline with `GEN_AUDIO_FAKE=1` (placeholder bytes instead of Azure), writing to `GEN_AUDIO_DIR` and `GEN_AUDIO_MANIFEST` instead of the repo. These three variables are for tests only; never set them for a real run.

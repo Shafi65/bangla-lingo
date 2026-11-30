@@ -15,9 +15,34 @@ function audioManifest(): string {
   try {
     const m = JSON.parse(fs.readFileSync(path.join(contentDir, "audio", "manifest.json"), "utf8"));
     const items = m && typeof m.items === "object" && m.items ? m.items : {};
-    return JSON.stringify({ voice: typeof m.voice === "string" ? m.voice : null, items });
+    // `voices`: clips of the other voices ({ "<azure voice>": { items } }); absent until a second voice exists.
+    const voices: Record<string, { items: Record<string, string> }> = {};
+    for (const [id, v] of Object.entries(m && typeof m.voices === "object" && m.voices ? m.voices : {})) {
+      const it = (v as { items?: unknown } | null)?.items;
+      if (it && typeof it === "object") voices[id] = { items: it as Record<string, string> };
+    }
+    return JSON.stringify({ voice: typeof m.voice === "string" ? m.voice : null, items, voices });
   } catch {
-    return JSON.stringify({ voice: null, items: {} });
+    return JSON.stringify({ voice: null, items: {}, voices: {} });
+  }
+}
+
+/**
+ * Cast (content/audio/cast.json): which recorded voice says each speaker's lines in dialogues and stories.
+ * Inlined at build time; a missing file means everyone gets the default voice.
+ */
+function audioCast(): string {
+  const contentDir = process.env.CONTENT_DIR
+    ? path.resolve(process.env.CONTENT_DIR)
+    : path.join(process.cwd(), "..", "content");
+  try {
+    const c = JSON.parse(fs.readFileSync(path.join(contentDir, "audio", "cast.json"), "utf8"));
+    return JSON.stringify({
+      default: typeof c.default === "string" ? c.default : "nabanita",
+      speakers: c && typeof c.speakers === "object" && c.speakers ? c.speakers : {},
+    });
+  } catch {
+    return JSON.stringify({ default: "nabanita", speakers: {} });
   }
 }
 
@@ -64,6 +89,7 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   env: {
     BL_AUDIO_MANIFEST: audioManifest(),
+    BL_AUDIO_CAST: audioCast(),
     BL_LETTER_NAMES: letterNames(),
   },
   outputFileTracingRoot: REPO_ROOT,
