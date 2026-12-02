@@ -60,6 +60,9 @@ export function sanitizeCompleted(c: unknown): Record<string, LessonRecord> {
 /** How transliteration (romanized Bengali) is displayed. */
 export type TranslitMode = "always" | "auto" | "hidden";
 export type TtsSpeed = "slow" | "normal" | "fast";
+/** Which recorded voice says single words and sentences: female (Nabanita), male (Pradeep), or both by turns. */
+export type VoiceChoice = "female" | "male" | "mix";
+export const VOICE_CHOICES: readonly VoiceChoice[] = ["female", "male", "mix"];
 /** Appearance preference; "system" follows the OS. */
 export type ThemePref = "light" | "dark" | "system";
 export const THEME_PREFS: readonly ThemePref[] = ["light", "dark", "system"];
@@ -75,6 +78,8 @@ export interface Settings {
   alwaysRomanize: boolean;
   sound: boolean;
   ttsSpeed: TtsSpeed;
+  /** Recorded voice for words and sentences; dialogue and story lines always use their speaker's voice. */
+  voice: VoiceChoice;
   dailyGoal: DailyGoal;
   theme: ThemePref;
 }
@@ -84,6 +89,7 @@ export const DEFAULT_SETTINGS: Settings = Object.freeze({
   alwaysRomanize: false,
   sound: true,
   ttsSpeed: "normal",
+  voice: "female",
   dailyGoal: 20,
   theme: "system",
 }) as Settings;
@@ -294,6 +300,7 @@ export function sanitizeSettings(s: unknown, fallbackTheme: ThemePref = DEFAULT_
     ttsSpeed: (["slow", "normal", "fast"] as const).includes(v.ttsSpeed as TtsSpeed)
       ? (v.ttsSpeed as TtsSpeed)
       : DEFAULT_SETTINGS.ttsSpeed,
+    voice: VOICE_CHOICES.includes(v.voice as VoiceChoice) ? (v.voice as VoiceChoice) : DEFAULT_SETTINGS.voice,
     dailyGoal: DAILY_GOALS.includes(v.dailyGoal as DailyGoal)
       ? (v.dailyGoal as DailyGoal)
       : DEFAULT_SETTINGS.dailyGoal,

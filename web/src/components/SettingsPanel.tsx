@@ -7,10 +7,12 @@ import {
   useProgress,
   type Settings,
   type TtsSpeed,
+  type VoiceChoice,
 } from "@/lib/progress";
 import { playSfx } from "@/lib/sfx";
 import {
   recordedClipCount,
+  recordedClipCounts,
   speak,
   useCanSpeak,
   useDeviceVoice,
@@ -95,6 +97,14 @@ export function SettingsPanel() {
           />
         </Section>
 
+        <VoiceSection
+          voice={s.voice}
+          onVoice={(voice) => {
+            update({ voice });
+            speak(VOICE_SAMPLE);
+          }}
+        />
+
         <AudioSection
           speed={s.ttsSpeed}
           onSpeed={(ttsSpeed) => {
@@ -132,6 +142,38 @@ function AppearanceSection() {
         ]}
         onChange={setThemePref}
       />
+    </Section>
+  );
+}
+
+function VoiceSection({ voice, onVoice }: { voice: VoiceChoice; onVoice: (v: VoiceChoice) => void }) {
+  const noMale = recordedClipCounts.pradeep === 0;
+  return (
+    <Section
+      id="voice"
+      title="Voice"
+      hint="Which recorded voice says single words and sentences. Dialogue and story lines always use the voice of the person speaking."
+    >
+      <Segmented<VoiceChoice>
+        label="Voice"
+        value={voice}
+        options={[
+          { value: "female", label: "Female", sub: "Nabanita" },
+          { value: "male", label: "Male", sub: "Pradeep" },
+          { value: "mix", label: "Mix", sub: "Alternates" },
+        ]}
+        onChange={onVoice}
+      />
+      <p className="mt-2 text-sm font-semibold text-muted">
+        Changing the voice plays a short sample. Mix switches between the two voices from one item to the next, and
+        always uses the same voice for the same word or sentence. Where a recording in the chosen voice is missing, the
+        female voice (or your device&apos;s voice) is used instead.
+      </p>
+      {noMale && voice !== "female" && (
+        <p role="status" className="mt-2 text-sm font-semibold text-muted">
+          Male recordings are not available yet, so the female voice plays for now.
+        </p>
+      )}
     </Section>
   );
 }
@@ -179,7 +221,7 @@ function AudioSection({
         </StatusRow>
         {recordedClipCount > 0 && (
           <li className="text-xs font-semibold text-muted">
-            Recorded clips use a computer-generated Bangladeshi Bengali voice.
+            Recorded clips use two computer-generated Bangladeshi Bengali voices: Nabanita (female) and Pradeep (male).
           </li>
         )}
         <StatusRow ok={!!voice} label="Device voice">
