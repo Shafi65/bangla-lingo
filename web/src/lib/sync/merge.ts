@@ -37,6 +37,7 @@ import type { SpeakHistory } from "../speak/history";
 import { SPEAK_MAX_ITEMS } from "../speak/history";
 import type { StoredPlacement } from "../placement/apply";
 import type { OnboardingState } from "../onboarding/storage";
+import { mergePlanRecord, type PlanRecord } from "../plan/model";
 import { mergeGame, type GameState } from "../game/engine";
 
 // --- dates (YYYY-MM-DD local day keys, compared as calendar days) -----------------------------
@@ -236,6 +237,8 @@ export interface SettingsDoc {
   settings: Settings;
   stamps: SettingStamps;
   onboarding: OnboardingState | null;
+  /** The practice plan (or a "removed" record); absent when the learner never made one. Last writer wins. */
+  plan?: PlanRecord | null;
 }
 
 export function mergeSettings(
@@ -263,7 +266,12 @@ export function mergeOnboarding(local: OnboardingState | null, remote: Onboardin
 }
 
 export function mergeSettingsDoc(local: SettingsDoc, remote: SettingsDoc): SettingsDoc {
-  return { ...mergeSettings(local, remote), onboarding: mergeOnboarding(local.onboarding, remote.onboarding) };
+  const plan = mergePlanRecord(local.plan ?? null, remote.plan ?? null);
+  return {
+    ...mergeSettings(local, remote),
+    onboarding: mergeOnboarding(local.onboarding, remote.onboarding),
+    ...(plan ? { plan } : {}),
+  };
 }
 
 // --- practice features -----------------------------------------------------------------------

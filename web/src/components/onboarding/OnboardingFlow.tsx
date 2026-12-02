@@ -17,12 +17,25 @@ import {
   type StartPoint,
 } from "@/lib/onboarding";
 import { useOnboarding } from "@/lib/onboarding/useOnboarding";
+import {
+  EMPTY_DRAFT,
+  isDraftComplete,
+  planFromDraft,
+  planSentence,
+  readPlan,
+  usePlan,
+  writePlan,
+  type PlanDraft,
+  type PracticePlan,
+} from "@/lib/plan";
+import { AddToCalendar } from "../plan/AddToCalendar";
+import { PlanForm } from "../plan/PlanForm";
 import { CheckIcon } from "../icons";
 import { Logo } from "../Logo";
 import { SpeakButton } from "../SpeakButton";
 import { Choice } from "./Choice";
 
-const STEPS = ["hello", "why", "start", "plan", "done"] as const;
+const STEPS = ["hello", "why", "start", "plan", "when", "done"] as const;
 type Step = (typeof STEPS)[number];
 
 const GOAL_SUB: Record<DailyGoal, string> = {
@@ -58,6 +71,8 @@ export function OnboardingFlow({
   const [startAt, setStartAt] = useState<StartPoint | undefined>();
   const [goalPick, setGoalPick] = useState<DailyGoal | undefined>();
   const [translitPick, setTranslitPick] = useState<TranslitMode | undefined>();
+  const [planDraft, setPlanDraft] = useState<PlanDraft>(EMPTY_DRAFT);
+  const plan = usePlan();
 
   const step: Step = STEPS[i];
   const goal = goalPick ?? settings.dailyGoal;
@@ -91,6 +106,11 @@ export function OnboardingFlow({
 
   const next = () => {
     if (step === "plan") progressStore.updateSettings({ dailyGoal: goal, translit });
+    if (step === "when") {
+      // Optional: no choice means no plan. An existing plan keeps its id so its calendar event updates in place.
+      const made = planFromDraft(planDraft, readPlan());
+      if (made) writePlan(made);
+    }
     setI((n) => Math.min(n + 1, STEPS.length - 1));
   };
   const back = () => setI((n) => Math.max(n - 1, 0));
@@ -106,7 +126,14 @@ export function OnboardingFlow({
     setI(0);
   };
 
-  const needsStart = step === "start" && (!level || (level === "some" && !startAt));
+  const skipPlan = () => {
+    setPlanDraft(EMPTY_DRAFT);
+    setI((n) => Math.min(n + 1, STEPS.length - 1));
+  };
+
+  const needsStart =
+    (step === "start" && (!level || (level === "some" && !startAt))) ||
+    (step === "when" && planDraft.preset !== null && !isDraftComplete(planDraft));
 
   return (
     <div className="flex min-h-dvh flex-col bg-paper">
@@ -131,13 +158,13 @@ export function OnboardingFlow({
           aria-valuemax={STEPS.length}
           aria-valuenow={i + 1}
           aria-valuetext={`Step ${i + 1} of ${STEPS.length}`}
-          className="flex flex-1 justify-center gap-1.5"
+          className="flex min-w-0 flex-1 justify-center gap-1.5"
         >
           {STEPS.map((s, n) => (
             <span
               key={s}
               aria-hidden
-              className={`h-1.5 w-9 rounded-full transition-colors ${n <= i ? "bg-brand" : "bg-line-strong"}`}
+              className={`h-1.5 max-w-9 min-w-0 flex-1 rounded-full transition-colors ${n <= i ? "bg-brand" : "bg-line-strong"}`}
             />
           ))}
         </div>
@@ -245,8 +272,18 @@ export function OnboardingFlow({
               onTranslit={setTranslitPick}
             />
           )}
+          {step === "when" && (
+            <Question
+              headingRef={headingRef}
+              id={`${uid}-when`}
+              title="When will you practise?"
+              hint="Optional. Choosing a time and a cue makes a habit much easier to keep."
+            >
+              <PlanForm draft={planDraft} onChange={setPlanDraft} />
+            </Question>
+          )}
           {step === "done" && (
-            <DoneStep headingRef={headingRef} goal={goal} startAlphabet={startPoint === "alphabet"} />
+            <DoneStep headingRef={headingRef} goal={goal} startAlphabet={startPoint === "alphabet"} plan={plan} />
           )}
         </div>
 
@@ -265,6 +302,15 @@ export function OnboardingFlow({
           ) : (
             <button type="button" onClick={next} disabled={needsStart} className="btn btn-primary w-full">
               {step === "hello" ? "Get started" : "Continue"}
+            </button>
+          )}
+          {step === "when" && (
+            <button
+              type="button"
+              onClick={skipPlan}
+              className="self-center rounded-lg px-2 py-1 text-sm font-bold text-muted underline"
+            >
+              Skip for now
             </button>
           )}
           {step === "hello" && stored?.completed && (
@@ -457,10 +503,12 @@ function DoneStep({
   headingRef,
   goal,
   startAlphabet,
+  plan,
 }: {
   headingRef: React.Ref<HTMLHeadingElement>;
   goal: DailyGoal;
   startAlphabet: boolean;
+  plan: PracticePlan | null;
 }) {
   return (
     <>
@@ -478,6 +526,17 @@ function DoneStep({
           Change either any time in Settings.
         </p>
       </div>
+      {plan && (
+        <section aria-label="Your practice plan" className="flex flex-col gap-3 rounded-[var(--radius-card)] border-2 border-line bg-surface p-4">
+          <p data-testid="plan-sentence" className="font-bold text-ink">
+            {planSentence(plan)}
+          </p>
+          <AddToCalendar plan={plan} />
+          <p className="text-xs font-semibold text-muted">
+            The calendar file is made on your device. Your plan stays on it too (or syncs if you sign in).
+          </p>
+        </section>
+      )}
     </>
   );
 }

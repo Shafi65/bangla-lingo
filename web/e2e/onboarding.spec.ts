@@ -32,7 +32,11 @@ test("a fresh browser gets the intro, picks a 20 XP goal and lands on the map", 
   await page.getByText("Hide it", { exact: true }).click();
   await page.getByRole("button", { name: "Continue" }).click();
 
-  // 5. Done
+  // 5. When (optional; see plan.spec.ts for a full plan)
+  await expect(page.getByRole("heading", { name: "When will you practise?" })).toBeVisible();
+  await page.getByRole("button", { name: "Skip for now" }).click();
+
+  // 6. Done
   await expect(page.getByRole("heading", { name: /all set/i })).toBeVisible();
   await page.getByRole("link", { name: "Go to the map" }).click();
   await expect(page).toHaveURL(/\/$/);

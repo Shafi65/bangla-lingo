@@ -23,6 +23,7 @@ import { useDueCount } from "@/lib/review";
 import { isReading, sectionsOf } from "@/lib/courseSections";
 import { isReviewLesson } from "@/lib/lessonKind";
 import { SavePromptSlot } from "./account/slots";
+import { PlanNudge } from "./plan/PlanNudge";
 import { AppShell } from "./AppShell";
 import { DraftNotice } from "./DraftNotice";
 import { CheckIcon, LockIcon, RepeatIcon, StarIcon } from "./icons";
@@ -62,6 +63,7 @@ export function CourseMap({ course, storyIds = [] }: { course: CourseSummary; /*
 
       <FreezeNotice />
       <StreakNudge progress={progress} />
+      <PlanNudge />
       <SavePromptSlot />
       <DraftNotice className="mb-4" />
 

@@ -23,6 +23,7 @@ import { ACCOUNTS_ENABLED } from "@/lib/auth/config";
 import { AccountSectionSlot } from "./account/slots";
 import { AppShell } from "./AppShell";
 import { DraftNotice } from "./DraftNotice";
+import { PracticePlanSection } from "./plan/PracticePlanSection";
 
 // The language's own name, so no lesson text is hard-coded. Also listed in
 // content/scripts/gen-audio.mjs (APP_STRINGS) so it gets a recorded clip.
@@ -58,6 +59,8 @@ export function SettingsPanel() {
             onChange={(dailyGoal) => update({ dailyGoal })}
           />
         </Section>
+
+        <PracticePlanSection />
 
         <Section
           title="Transliteration"
