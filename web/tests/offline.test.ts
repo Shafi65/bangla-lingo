@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   buildAudioPacks,
+  collectSpeakerLines,
   collectStrings,
   formatBytes,
   OTHER_PACK_ID,
@@ -112,6 +113,36 @@ describe("audio packs", () => {
     const half = packProgress(data, pack.idx, new Set(["a.mp3"]));
     expect(half).toMatchObject({ have: 1, total: 2, haveBytes: 1000, complete: false });
     expect(packProgress(data, pack.idx, new Set(["a.mp3", "b.mp3"])).complete).toBe(true);
+  });
+
+  it("male voice: speaker lines are always in the pack, other male clips only in `male`", () => {
+    const male = { "আমি": "pa.mp3", "তুমি": "pb.mp3", "ভাত": "pd.mp3", "গল্প": "pg.mp3", "অন্য": "px.mp3" };
+    const all: Record<string, number> = { ...sizes, "pa.mp3": 10, "pb.mp3": 20, "pd.mp3": 40, "pg.mp3": 80, "px.mp3": 160 };
+    const data = buildAudioPacks(
+      [{ id: "u1", title: "U1", texts: ["আমি", "তুমি", "ভাত"], speakerTexts: ["তুমি"] }],
+      items,
+      (f) => all[f] ?? 0,
+      { items: male, otherSpeakerTexts: ["গল্প"] },
+    );
+    const names = (idx: number[]) => idx.map((i) => data.files[i]);
+    const u1 = data.packs.find((p) => p.id === "u1")!;
+    expect(names(u1.idx)).toEqual(["a.mp3", "b.mp3", "d.mp3", "pb.mp3"]);
+    expect(names(u1.idx)).toContain("pb.mp3");
+    expect(names(u1.idx)).not.toContain("pa.mp3");
+    expect(names(u1.male)).toEqual(["pa.mp3", "pd.mp3"]);
+    expect(u1.maleBytes).toBe(50);
+    const other = data.packs.find((p) => p.id === OTHER_PACK_ID)!;
+    expect(names(other.idx)).toContain("pg.mp3"); // male-cast story line, always
+    expect(names(other.idx)).not.toContain("px.mp3");
+    expect(names(other.male)).toEqual(["pg.mp3", "px.mp3"].filter((f) => f !== "pg.mp3" || !names(other.idx).includes(f)));
+    expect(names(data.maleIdx).sort()).toEqual(["pa.mp3", "pd.mp3", "px.mp3"]);
+    expect(data.maleBytes).toBe(10 + 40 + 160);
+    expect(names(data.baseIdx)).toContain("pb.mp3");
+  });
+
+  it("collectSpeakerLines keeps only male-cast lines", () => {
+    const lesson = { exercises: [{ type: "reading", lines: [{ bn: "এক", speaker: "Rafi" }, { bn: "দুই", speaker: "Nadia" }, { bn: "তিন" }] }] };
+    expect([...collectSpeakerLines(lesson, (s) => s === "Rafi")]).toEqual(["এক"]);
   });
 
   it("formats sizes", () => {

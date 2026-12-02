@@ -73,3 +73,22 @@ test("no hint when a recorded clip plays", async ({ page }) => {
   await first.click();
   await expect(first.locator("xpath=..").getByTestId("device-voice-hint")).toHaveText("");
 });
+
+test("the male voice's index is fetched only when Male or Mix is chosen, and only once", async ({ page }) => {
+  const hits: string[] = [];
+  page.on("request", (r) => {
+    if (r.url().includes("/audio-index/")) hits.push(r.url());
+  });
+  await page.goto("/settings");
+  await expect(page.getByRole("group", { name: "Voice", exact: true })).toBeVisible();
+  await page.waitForTimeout(500);
+  expect(hits).toHaveLength(0);
+  const group = page.getByRole("group", { name: "Voice", exact: true });
+  await group.getByText("Male", { exact: true }).click();
+  await expect.poll(() => hits.length).toBe(1);
+  expect(hits[0]).toMatch(/\/audio-index\/pradeep\.[0-9a-f]+\.json$/);
+  await group.getByText("Mix").click();
+  await group.getByText("Male", { exact: true }).click();
+  await page.waitForTimeout(500);
+  expect(hits).toHaveLength(1);
+});

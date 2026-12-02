@@ -114,3 +114,15 @@ export async function countCachedLessons(): Promise<number | null> {
   }
   return n;
 }
+
+/** Stores a voice index file (/audio-index/...) with the downloaded clips, so the voice resolves clips offline after an update. */
+export async function saveVoiceIndex(url: string): Promise<void> {
+  try {
+    const cache = await caches.open(AUDIO_CACHE);
+    if (await cache.match(url)) return;
+    const res = await fetch(url);
+    if (res.ok) await cache.put(url, res);
+  } catch {
+    // best effort: the shell cache keeps its own copy
+  }
+}

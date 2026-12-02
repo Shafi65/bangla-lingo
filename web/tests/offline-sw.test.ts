@@ -64,6 +64,7 @@ describe("request classification", () => {
     expect(cls(`${ORIGIN}/words?_rsc=abc`)).toBe("rsc");
     expect(cls(`${ORIGIN}/_next/static/chunks/a.js`)).toBe("static");
     expect(cls(`${ORIGIN}/audio/abc.mp3`)).toBe("audio");
+    expect(cls(`${ORIGIN}/audio-index/pradeep.0123456789.json`)).toBe("index");
     expect(cls(`${ORIGIN}/icons/icon-192.png`)).toBe("other");
   });
 });
