@@ -1,15 +1,19 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { speak, useCanSpeak } from "@/lib/speech";
 
 const NO_VOICE = "No Bengali voice on this device";
+const DEVICE_HINT = "Device voice";
+/** How long the "device voice" hint stays after a tap. */
+const HINT_MS = 4000;
 
 export function SpeakButton({
   bn,
   size = "md",
   slow = false,
   letter = false,
+  speaker,
   className = "",
 }: {
   bn: string;
@@ -17,10 +21,21 @@ export function SpeakButton({
   slow?: boolean;
   /** `bn` is shown as a letter on its own: play its name (see SpeakOptions in lib/speech). */
   letter?: boolean;
+  /** Who says the line (dialogue, reading, story): their voice plays (see SpeakOptions in lib/speech). */
+  speaker?: string;
   className?: string;
 }) {
   // Stays enabled while the device voice list is still loading, so a tap always tries.
-  const hasVoice = useCanSpeak(bn, { letter }) !== "no";
+  const hasVoice = useCanSpeak(bn, { letter, speaker }) !== "no";
+  // A small note, for a few seconds after a tap, when a device voice (not a recorded clip) spoke.
+  const [device, setDevice] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const showDeviceHint = () => {
+    setDevice(true);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => setDevice(false), HINT_MS);
+  };
   const dims =
     size === "lg" ? "h-24 w-24 rounded-[1.75rem]" : size === "sm" ? "relative h-8 w-8 rounded-xl after:absolute after:-inset-1.5 after:content-['']" : "h-11 w-11 rounded-2xl";
   const icon = size === "lg" ? 44 : size === "sm" ? 16 : 22;
@@ -36,7 +51,8 @@ export function SpeakButton({
         disabled={!hasVoice}
         onClick={(e) => {
           e.stopPropagation();
-          speak(bn, { slow, letter });
+          setDevice(false);
+          speak(bn, { slow, letter, speaker, onDevice: showDeviceHint });
         }}
         style={
           {
@@ -62,6 +78,18 @@ export function SpeakButton({
           )}
         </svg>
       </button>
+      {/* A polite live region (not role=status: a page has many play buttons). Always in the DOM so a screen reader announces the text when it appears. */}
+      <span
+        aria-live="polite"
+        data-testid="device-voice-hint"
+        className={
+          device
+            ? "pointer-events-none absolute bottom-full left-1/2 z-20 mb-2 -translate-x-1/2 rounded-lg bg-ink px-2 py-0.5 text-[11px] font-semibold whitespace-nowrap text-white"
+            : "sr-only"
+        }
+      >
+        {device ? DEVICE_HINT : ""}
+      </span>
       {!hasVoice && (
         <span
           role="tooltip"

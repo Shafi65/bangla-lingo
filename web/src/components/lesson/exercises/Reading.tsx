@@ -18,7 +18,7 @@ export function Reading({ ex, locked, onChange }: ExerciseProps<ReadingExercise>
   const [running, setRunning] = useState(false);
   const stop = useRef<(() => void) | null>(null);
   const voice = useBengaliVoice();
-  const canPlay = voice !== "no" || ex.lines.some((l) => hasRecording(l.bn));
+  const canPlay = voice !== "no" || ex.lines.some((l) => hasRecording(l.bn, { speaker: l.speaker }));
   const bnOptions = ex.options.every((o) => /[\u0980-\u09FF]/.test(o)); // Bengali answers to a Bengali question
   const dialogue = ex.lines.some((l) => l.speaker);
   const speakers = [...new Set(ex.lines.map((l) => l.speaker).filter(Boolean))];
@@ -32,7 +32,7 @@ export function Reading({ ex, locked, onChange }: ExerciseProps<ReadingExercise>
     }
     setRunning(true);
     stop.current = speakQueue(
-      ex.lines.map((l) => l.bn),
+      ex.lines.map((l) => ({ bn: l.bn, speaker: l.speaker })), // each line in its speaker's voice
       {
         onLine: setPlaying,
         onEnd: () => {
@@ -133,7 +133,7 @@ function Line({
     >
       {line.speaker && <div className="mb-0.5 text-xs font-extrabold tracking-wide text-muted uppercase">{line.speaker}</div>}
       <div className="flex items-start gap-2.5">
-        <SpeakButton bn={line.bn} size="sm" className="mt-1" />
+        <SpeakButton bn={line.bn} size="sm" speaker={line.speaker} className="mt-1" />
         <div className="min-w-0">
           <p lang="bn" className="text-xl font-bold text-pretty text-ink [overflow-wrap:anywhere]">{line.bn}</p>
           <div className="text-sm font-semibold">

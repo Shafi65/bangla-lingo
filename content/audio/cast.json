@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "note": "Which Azure voice says each speaker's lines. Labels are the English `speaker` names used in dialogues, readings and stories; matching ignores case and a trailing (note). A speaker not listed gets the default voice.",
+  "default": "nabanita",
+  "voices": {
+    "nabanita": "bn-BD-NabanitaNeural",
+    "pradeep": "bn-BD-PradeepNeural"
+  },
+  "speakers": {
+    "Rafi": "pradeep",
+    "Abbu": "pradeep",
+    "Abba": "pradeep",
+    "Baba": "pradeep",
+    "Dad": "pradeep",
+    "Mama": "pradeep",
+    "Khalu": "pradeep",
+    "Chacha": "pradeep",
+    "Dada": "pradeep",
+    "Nana": "pradeep",
+    "Uncle": "pradeep",
+    "Shopkeeper": "pradeep",
+    "Seller": "pradeep",
+    "Driver": "pradeep",
+    "Rickshaw puller": "pradeep",
+
+    "Nadia": "nabanita",
+    "Ammu": "nabanita",
+    "Amma": "nabanita",
+    "Mum": "nabanita",
+    "Mom": "nabanita",
+    "Nani": "nabanita",
+    "Dadi": "nabanita",
+    "Mami": "nabanita",
+    "Khala": "nabanita",
+    "Chachi": "nabanita",
+    "Apu": "nabanita",
+    "Emma": "nabanita",
+    "Mina": "nabanita",
+    "Auntie": "nabanita"
+  },
+  "unassigned": {
+    "Boss": "Nadia's boss: nothing in the lines says the gender (uses আপনি).",
+    "Customer": "Shopper in the placement test; could be anyone.",
+    "Doctor": "At the doctor's (u14-l08); gender not stated.",
+    "Friend": "Nadia's friend (i02-c01, calls her দোস্ত); gender not stated.",
+    "Passenger": "Rickshaw passenger in the placement test; could be anyone.",
+    "Patient": "At the doctor's (u14-l08); gender not stated."
+  }
+}

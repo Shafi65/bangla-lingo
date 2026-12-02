@@ -1,11 +1,15 @@
 import { useSyncExternalStore } from "react";
 import { letterAudioKey, letterName } from "./letterNames";
-import { progressStore, type TtsSpeed, TTS_RATES } from "./progress";
+import { progressStore, type TtsSpeed, type VoiceChoice, TTS_RATES } from "./progress";
 
 // Bengali audio. Two sources, in order:
 //   1. Pre-generated clips (web/public/audio/*.mp3) listed in the manifest that
-//      next.config.ts inlines at build time (content/audio/manifest.json).
+//      next.config.ts inlines at build time (content/audio/manifest.json). Two recorded voices:
+//      "nabanita" (female, the default: the manifest's top-level `items`) and "pradeep" (male: `voices`).
 //   2. The browser's Web Speech API, only with a real Bengali voice.
+// Which recorded voice plays: a dialogue or story line uses its speaker's voice (content/audio/cast.json);
+// anything else follows Settings → Voice (female / male / mix). If the wanted voice has no clip for the
+// text, the default voice's clip plays, and without one the device voice.
 // Everything is guarded so it is safe to import on the server.
 
 // ---------------------------------------------------------------------------
@@ -14,23 +18,100 @@ import { progressStore, type TtsSpeed, TTS_RATES } from "./progress";
 interface AudioManifest {
   voice: string | null;
   items: Record<string, string>;
+  voices: Record<string, { items: Record<string, string> }>;
 }
 
 function loadManifest(): AudioManifest {
   try {
     const m = JSON.parse(process.env.BL_AUDIO_MANIFEST || "{}") as Partial<AudioManifest>;
-    return { voice: m.voice ?? null, items: m.items ?? {} };
+    return { voice: m.voice ?? null, items: m.items ?? {}, voices: m.voices ?? {} };
   } catch {
-    return { voice: null, items: {} };
+    return { voice: null, items: {}, voices: {} };
   }
 }
 
 const MANIFEST = loadManifest();
 
-/** Same normalisation as content/scripts/gen-audio.mjs. */
-const audioKey = (s: string) => s.normalize("NFC").trim();
+/** The recorded voices. `nabanita` is the default voice. */
+export type VoiceName = "nabanita" | "pradeep";
+export const DEFAULT_VOICE: VoiceName = "nabanita";
+/** Azure voice behind each name (the key of the manifest's `voices` map for the non-default voice). */
+export const AZURE_VOICES: Record<VoiceName, string> = {
+  nabanita: "bn-BD-NabanitaNeural",
+  pradeep: "bn-BD-PradeepNeural",
+};
 
-/** Number of recorded clips shipped with this build. */
+/** Clip file of a voice for a manifest key. The default voice is the manifest's top-level `items`. */
+function clipOf(key: string, voice: VoiceName): string | undefined {
+  return voice === DEFAULT_VOICE ? MANIFEST.items[key] : MANIFEST.voices[AZURE_VOICES[voice]]?.items?.[key];
+}
+
+/** Number of recorded clips per voice shipped with this build. */
+export const recordedClipCounts: Record<VoiceName, number> = {
+  nabanita: Object.keys(MANIFEST.items).length,
+  pradeep: Object.keys(MANIFEST.voices[AZURE_VOICES.pradeep]?.items ?? {}).length,
+};
+
+// ---------------------------------------------------------------------------
+// Cast: speaker -> voice (content/audio/cast.json, inlined by next.config.ts)
+
+interface Cast {
+  default: VoiceName;
+  speakers: Map<string, VoiceName>;
+}
+
+const isVoice = (v: unknown): v is VoiceName => v === "nabanita" || v === "pradeep";
+
+/** Same matching as content/scripts/gen-audio.mjs (speakerKey): case-insensitive, a trailing "(note)" ignored. */
+export const speakerKey = (s: string) =>
+  s.normalize("NFC").replace(/\s*\([^)]*\)\s*$/, "").trim().replace(/\s+/g, " ").toLowerCase();
+
+export function parseCast(raw: unknown): Cast {
+  const c = (raw ?? {}) as { default?: unknown; speakers?: unknown };
+  const speakers = new Map<string, VoiceName>();
+  if (c.speakers && typeof c.speakers === "object") {
+    for (const [label, v] of Object.entries(c.speakers)) if (isVoice(v) && speakerKey(label)) speakers.set(speakerKey(label), v);
+  }
+  return { default: isVoice(c.default) ? c.default : DEFAULT_VOICE, speakers };
+}
+
+function loadCast(): Cast {
+  try {
+    return parseCast(JSON.parse(process.env.BL_AUDIO_CAST || "{}"));
+  } catch {
+    return parseCast({});
+  }
+}
+
+const CAST = loadCast();
+
+/** The voice for a speaker label; unknown or missing labels get the default voice. */
+export function castVoice(speaker: string | undefined, cast: Cast = CAST): VoiceName {
+  return (speaker ? cast.speakers.get(speakerKey(speaker)) : undefined) ?? cast.default;
+}
+
+/** "Mix": a fixed pick per text (FNV-1a hash, even/odd), so the same text always has the same voice. */
+export function mixVoice(bn: string): VoiceName {
+  let h = 0x811c9dc5;
+  for (const ch of audioKeyOf(bn)) {
+    h ^= ch.codePointAt(0)!;
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h % 2 === 0 ? "nabanita" : "pradeep";
+}
+
+/** The voice a learner's setting asks for (for text without a speaker). */
+export function voiceForChoice(choice: VoiceChoice, bn: string): VoiceName {
+  return choice === "male" ? "pradeep" : choice === "mix" ? mixVoice(bn) : "nabanita";
+}
+
+/** Same normalisation as content/scripts/gen-audio.mjs. */
+function audioKeyOf(s: string) {
+  return s.normalize("NFC").trim();
+}
+const audioKey = audioKeyOf;
+
+/** Number of recorded clips of the default voice shipped with this build (what Settings → Audio counts). */
 export const recordedClipCount = Object.keys(MANIFEST.items).length;
 export const recordedVoice = MANIFEST.voice;
 
@@ -38,22 +119,60 @@ export const recordedVoice = MANIFEST.voice;
  * `letter: true` means `bn` is shown as a letter on its own (script lessons, /write, the guide): a
  * letter or sign from content/script/letter-names.json then plays its name clip ("letter:ক" → kɔ),
  * falling back to the plain clip, then to a device voice saying the name. Other text is unaffected.
+ * Letter names exist in the default voice only.
+ *
+ * `speaker` is the label of whoever says the line (dialogue, reading, story): the cast decides the voice
+ * and Settings → Voice is ignored. `onDevice` is called when the device voice ends up speaking (no clip,
+ * or the clip could not be played), so a button can say so.
  */
 export interface SpeakOptions {
   slow?: boolean;
   letter?: boolean;
+  speaker?: string;
+  onDevice?: () => void;
 }
 
-/** The clip to play (if any) and the text a device voice would say. */
-export function resolveSpeech(bn: string, letter = false): { file: string | undefined; text: string } {
+/** What decides the voice for resolveSpeech: a speaker, else the learner's choice (default: current setting). */
+export interface VoiceSelect {
+  speaker?: string;
+  choice?: VoiceChoice;
+}
+
+/**
+ * The clip to play (if any), the voice it is in, and the text a device voice would say.
+ * Order: the wanted voice's clip, then the default voice's clip, then nothing (device voice).
+ */
+export function resolveClip(
+  bn: string,
+  letter = false,
+  { speaker, choice }: VoiceSelect = {},
+): { file: string | undefined; text: string; voice: VoiceName | undefined } {
   const k = audioKey(bn);
   const name = letter ? letterName(k) : undefined;
-  if (name) return { file: MANIFEST.items[letterAudioKey(k)] ?? MANIFEST.items[k], text: name.say };
-  return { file: MANIFEST.items[k], text: bn };
+  if (name) {
+    const file = MANIFEST.items[letterAudioKey(k)] ?? MANIFEST.items[k];
+    return { file, text: name.say, voice: file ? DEFAULT_VOICE : undefined };
+  }
+  const want = speaker ? castVoice(speaker) : voiceForChoice(choice ?? currentChoice(), k);
+  for (const v of want === DEFAULT_VOICE ? [DEFAULT_VOICE] : [want, DEFAULT_VOICE]) {
+    const file = clipOf(k, v);
+    if (file) return { file, text: bn, voice: v };
+  }
+  return { file: undefined, text: bn, voice: undefined };
 }
 
-export function hasRecording(bn: string, { letter = false }: { letter?: boolean } = {}): boolean {
-  return resolveSpeech(bn, letter).file !== undefined;
+/** `resolveClip` without the voice: the clip to play (if any) and the text a device voice would say. */
+export function resolveSpeech(bn: string, letter = false, select: VoiceSelect = {}): { file: string | undefined; text: string } {
+  const { file, text } = resolveClip(bn, letter, select);
+  return { file, text };
+}
+
+function currentChoice(): VoiceChoice {
+  return progressStore.get().settings.voice;
+}
+
+export function hasRecording(bn: string, { letter = false, speaker }: { letter?: boolean; speaker?: string } = {}): boolean {
+  return resolveSpeech(bn, letter, { speaker }).file !== undefined;
 }
 
 /** Playback rates for recorded clips (natural speed = 1). */
@@ -196,30 +315,37 @@ function speakSynth(bn: string, rate: number) {
 
 /**
  * Speak Bengali text at the learner's chosen speed (`slow` = slower still).
- * Uses a recorded clip when there is one, else a device Bengali voice.
- * Returns false when neither is (or may become) available.
+ * Uses a recorded clip when there is one (the speaker's voice, or the one chosen in Settings → Voice),
+ * else a device Bengali voice. Returns false when neither is (or may become) available.
  */
-export function speak(bn: string, { slow = false, letter = false }: SpeakOptions = {}): boolean {
+export function speak(bn: string, { slow = false, letter = false, speaker, onDevice }: SpeakOptions = {}): boolean {
   if (typeof window === "undefined") return false;
   const speed = progressStore.get().settings.ttsSpeed;
   const synthRate = TTS_RATES[speed] * (slow ? 0.7 : 1);
-  const { file, text } = resolveSpeech(bn, letter);
+  const { file, text } = resolveSpeech(bn, letter, { speaker });
+  const device = () => {
+    speakSynth(text, synthRate);
+    onDevice?.();
+  };
   if (file) {
-    playClip(file, CLIP_RATES[speed] * (slow ? SLOW_FACTOR : 1), () => speakSynth(text, synthRate));
+    playClip(file, CLIP_RATES[speed] * (slow ? SLOW_FACTOR : 1), device);
     return true;
   }
   if (!synth() || (voicesSettled && !getBengaliVoice())) return false;
-  speakSynth(text, synthRate);
+  device();
   return true;
 }
 
+/** A line for speakQueue: plain text, or text with the speaker whose voice says it. */
+export type QueueLine = string | { bn: string; speaker?: string };
+
 /**
- * Speak several lines one after another (a dialogue). Lines that cannot be
+ * Speak several lines one after another (a dialogue), each in its speaker's voice. Lines that cannot be
  * spoken are skipped. Starting any other clip, or calling the returned `stop`,
  * ends the queue. `onLine(i)` fires as each line starts; `onEnd` once at the end.
  */
 export function speakQueue(
-  lines: readonly string[],
+  lines: readonly QueueLine[],
   { onLine, onEnd }: { onLine?: (i: number) => void; onEnd?: () => void } = {},
 ): () => void {
   let stopped = false;
@@ -234,10 +360,10 @@ export function speakQueue(
     synth()?.cancel();
     finish();
   };
-  const waitFor = (text: string) =>
+  const waitFor = (text: string, speaker?: string) =>
     new Promise<boolean>((resolve) => {
       // resolves true when the line finished by itself, false when something interrupted it
-      const clip = MANIFEST.items[audioKey(text)] && audioEl;
+      const clip = resolveSpeech(text, false, { speaker }).file && audioEl;
       if (clip) {
         const a = clip;
         const done = (ok: boolean) => {
@@ -279,8 +405,9 @@ export function speakQueue(
   void (async () => {
     for (let i = 0; i < lines.length && !stopped; i++) {
       onLine?.(i);
-      if (!speak(lines[i])) continue;
-      if (!(await waitFor(lines[i]))) break;
+      const line = typeof lines[i] === "string" ? { bn: lines[i] as string, speaker: undefined } : (lines[i] as { bn: string; speaker?: string });
+      if (!speak(line.bn, { speaker: line.speaker })) continue;
+      if (!(await waitFor(line.bn, line.speaker))) break;
       if (!stopped) await new Promise((r) => window.setTimeout(r, 250));
     }
     finish();
@@ -321,10 +448,22 @@ export function useHasBengaliVoice(): boolean {
   return useBengaliVoice() === "yes";
 }
 
-/** Reactive, per text: can `speak(bn, { letter })` produce sound (recorded clip or device voice)? */
-export function useCanSpeak(bn: string, { letter = false }: { letter?: boolean } = {}): AudioAvailability {
+const subscribeProgress = (cb: () => void) => progressStore.subscribe(cb);
+
+/** The learner's Settings → Voice choice, reactive. */
+function useVoiceChoice(): VoiceChoice {
+  return useSyncExternalStore(
+    subscribeProgress,
+    () => progressStore.get().settings.voice,
+    () => "female" as VoiceChoice,
+  );
+}
+
+/** Reactive, per text: can `speak(bn, { letter, speaker })` produce sound (recorded clip or device voice)? */
+export function useCanSpeak(bn: string, { letter = false, speaker }: { letter?: boolean; speaker?: string } = {}): AudioAvailability {
   const voice = useBengaliVoice();
-  return hasRecording(bn, { letter }) ? "yes" : voice;
+  const choice = useVoiceChoice();
+  return resolveSpeech(bn, letter, { speaker, choice }).file ? "yes" : voice;
 }
 
 /** Name and language of the device voice that would be used, or null. */

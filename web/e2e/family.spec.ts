@@ -176,9 +176,13 @@ test("works at 360px and in dark mode with 44px targets", async ({ page }) => {
   if (SHOTS) await page.screenshot({ path: path.join(SHOTS, "family-card-390.png"), fullPage: true });
 
   // Dark mode: the card uses theme tokens (surface is not white).
+  // Under reduced motion the app sets transition-duration: 0.01ms on everything, so a computed
+  // colour read in the same frame as the switch still returns the old (white) value. Poll it.
   await page.evaluate(() => document.documentElement.setAttribute("data-theme", "dark"));
-  const bg = await page.locator(".card").first().evaluate((el) => getComputedStyle(el).backgroundColor);
-  expect(bg).not.toBe("rgb(255, 255, 255)");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect
+    .poll(() => page.locator(".card").first().evaluate((el) => getComputedStyle(el).backgroundColor))
+    .not.toBe("rgb(255, 255, 255)");
   await page.getByRole("button", { name: "Back to my family" }).click();
   await page.getByRole("button", { name: "Practice my family" }).click();
   await expect(page.getByTestId("family-quiz")).toBeVisible();
