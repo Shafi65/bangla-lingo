@@ -51,3 +51,19 @@ export function clipFromUrlFor(base: string, url: string, origin = "http://local
 
 export const clipFromUrl = (url: string) =>
   clipFromUrlFor(AUDIO_BASE, url, typeof location !== "undefined" ? location.origin : undefined);
+
+/**
+ * Set a clip's speed without the chipmunk/drawl effect: slowed clips keep the speaker's natural
+ * pitch. Older Safari only knows the prefixed flag; browsers with neither just change the pitch.
+ */
+export function setRate(a: HTMLMediaElement, rate: number): void {
+  const m = a as HTMLMediaElement & { webkitPreservesPitch?: boolean; mozPreservesPitch?: boolean };
+  try {
+    m.preservesPitch = true;
+    m.webkitPreservesPitch = true;
+    m.mozPreservesPitch = true;
+  } catch {
+    // read-only in some old engines: pitch shifts slightly, which is harmless
+  }
+  a.playbackRate = rate;
+}
