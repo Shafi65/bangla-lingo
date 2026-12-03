@@ -258,7 +258,7 @@ function LessonRun({
     return <TestOutResult info={testOut} outcome={outcome} onRetry={onRetry} />;
   }
   if (phase === "done" && summary) {
-    return <Done title={mode === "practice" ? "Practice complete" : "Lesson complete"} subtitle={lesson.title} summary={summary} onExit={onExit} onRetry={onRetry} />;
+    return <Done title={mode === "practice" ? "Practice complete" : "Lesson complete"} subtitle={lesson.title} summary={summary} mode={mode === "practice" ? "practice" : "lesson"} onExit={onExit} onRetry={onRetry} />;
   }
   if (phase === "out") {
     return <OutOfHearts onRetry={onRetry} exitHref={exitHref} onExit={onExit} />;

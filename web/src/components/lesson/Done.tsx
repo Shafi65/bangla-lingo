@@ -10,6 +10,8 @@ import { celebrate, originOf } from "@/lib/celebrate";
 import { GoalPicker } from "@/components/game/GamePanel";
 import { FREEZE_EVERY, GOAL_COINS, goalChoices, openGoal, questDef } from "@/lib/game/engine";
 import { useGame } from "@/lib/game/storage";
+import { coachLine } from "@/lib/coach";
+import { useOnboarding } from "@/lib/onboarding/useOnboarding";
 import { lessonStars } from "@/lib/progress";
 import { playSfx } from "@/lib/sfx";
 
@@ -69,10 +71,12 @@ export function Done({
   summary,
   onRetry,
   onExit,
+  mode = "lesson",
 }: {
   title: string;
   subtitle: string;
   summary: DoneSummary;
+  mode?: "lesson" | "practice";
   onRetry: () => void;
   onExit?: () => void;
 }) {
@@ -90,6 +94,8 @@ export function Done({
   const [committed, setCommitted] = useState(0);
   const askGoal = streakGrew && !openGoal(game) && !goalReached && goalChoices(streak).length > 0;
   const medal = useRef<HTMLDivElement>(null);
+  const reason = useOnboarding()?.reason;
+  const coach = coachLine({ accuracy, streak, streakGrew, mode, reason, seed: subtitle });
 
   // Confetti: a small burst for every finish, a big one for a perfect run, a met goal or a streak milestone.
   useEffect(() => {
@@ -133,6 +139,9 @@ export function Done({
         <p className="mt-1 text-lg font-extrabold text-ink">{subtitle}</p>
         <p className="mt-1 font-semibold text-muted">
           <span lang="bn" className="font-bold text-ink">শাবাশ!</span> (shabash: well done!)
+        </p>
+        <p className="mx-auto mt-3 max-w-sm font-semibold text-pretty text-ink" data-testid="coach-line">
+          {coach}
         </p>
       </div>
 
