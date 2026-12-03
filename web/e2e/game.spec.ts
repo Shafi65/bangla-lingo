@@ -136,3 +136,14 @@ test("the letter sky offers a review of flickering letters", async ({ page }) =>
   await page.getByRole("button", { name: /light the sky \(1 flickering\)/i }).click();
   await expect(page.getByRole("button", { name: /^check$/i })).toBeVisible();
 });
+
+test("word rain: type a falling word's sound to clear it", async ({ page }) => {
+  await seed(page, { [PROGRESS_KEY]: { version: 1, xp: 45, streak: 1, lastActiveDate: today(), completed: { "u01-l01": done(), "u01-l02": done(), "u01-l03": done() }, daily: {}, settings: {} } });
+  await page.goto("/rain");
+  await page.getByRole("button", { name: "Start the rain" }).click();
+  const drop = page.locator("[data-tr]").first();
+  await expect(drop).toBeVisible();
+  const tr = (await drop.getAttribute("data-tr")) ?? "";
+  await page.getByRole("textbox", { name: /type the sound/i }).fill(tr.replace(/~/g, ""));
+  await expect(page.getByTestId("rain-score")).not.toHaveText("0");
+});
