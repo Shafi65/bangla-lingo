@@ -61,3 +61,13 @@ test("an unknown word shows the not-found page and is never indexed", async ({ p
   await expect(page.getByText(/isn.t on the map/i)).toBeVisible();
   await expect(page.locator('meta[name="robots"]').first()).toHaveAttribute("content", /noindex/);
 });
+
+test("a word that is not prerendered renders on first request, with its share card", async ({ page, request }) => {
+  // The family words are outside the prerendered set (see PRERENDER_WORD_COUNT), so this one is built on demand.
+  await page.goto("/bengali/uncle-mamu");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/“uncle” in Bengali/);
+  await expect(page.getByRole("region", { name: "The word" }).getByText("মামু", { exact: true })).toBeVisible();
+  const img = await request.get("/bengali/uncle-mamu/opengraph-image");
+  expect(img.ok()).toBe(true);
+  expect(img.headers()["content-type"]).toContain("image/png");
+});

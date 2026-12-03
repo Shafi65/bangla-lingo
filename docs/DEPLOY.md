@@ -93,5 +93,13 @@ unused: the app does not use `next/image`) and the audio folders are never trace
 JSON that routes read at run time stays included through `outputFileTracingIncludes`. After changing either
 list, run `npm run build` and check that the pages still render.
 
+**Pages that render on demand.** A full prerender was ~308 MB per deployment (about 196 MB for the ~970 word pages and
+their share cards, 55 MB for the reviewer). Now only the first 50 taught words (`PRERENDER_WORD_COUNT` in
+`src/lib/wordpages/data.ts`) and their share cards are prerendered, plus the reviewer index and the first reviewer
+lesson (~68 MB in total). Every other `/bengali/<word>`, its `opengraph-image` and `/reviewer/<lesson>` render on the
+first request (the first visit streams from the shell) and are then served from Next's ISR cache. The sitemap still
+lists every word. `/lesson` and `/guide` stay prerendered because the offline precache needs them (`/bengali` stays out
+of it).
+
 **Check usage.** Vercel dashboard -> Usage -> Deployment Storage (and Functions Storage), grouped by project.
 To see what one deployment holds, open it and use Resources (static files and each function's size).
