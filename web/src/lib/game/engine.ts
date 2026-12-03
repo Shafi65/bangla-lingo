@@ -63,8 +63,8 @@ export interface DayQuests {
   day: string;
   quests: QuestProgress[];
   claimed: boolean;
-  /** Coins paid by speed rounds today (capped by SPEED_DAILY_COINS). */
-  speedCoins?: number;
+  /** Coins paid by arcade games (speed round, word rain) today, capped by ARCADE_DAILY_COINS. */
+  arcadeCoins?: number;
 }
 
 /** Lifetime counters (for badges and the profile). */
@@ -80,6 +80,8 @@ export interface GameStats {
   goalsReached: number;
   speedRounds: number;
   speedBest: number;
+  rainRounds: number;
+  rainBest: number;
 }
 
 /** A streak the learner has committed to reach. */
@@ -134,6 +136,8 @@ export const EMPTY_STATS: GameStats = Object.freeze({
   goalsReached: 0,
   speedRounds: 0,
   speedBest: 0,
+  rainRounds: 0,
+  rainBest: 0,
 }) as GameStats;
 
 export function emptyGame(): GameState {
@@ -177,7 +181,9 @@ function sanitizeDay(v: unknown): DayQuests | null {
     quests.push({ id: q.id, progress: Math.min(count(q.progress), QUEST_BY_ID.get(q.id)!.target) });
   }
   if (!quests.length) return null;
-  return { day: v.day, quests, claimed: v.claimed === true, ...(count(v.speedCoins) ? { speedCoins: count(v.speedCoins) } : {}) };
+  // `speedCoins` is the name round-2 documents used.
+  const arcade = count(v.arcadeCoins ?? v.speedCoins);
+  return { day: v.day, quests, claimed: v.claimed === true, ...(arcade ? { arcadeCoins: arcade } : {}) };
 }
 
 /** Tolerant read of a stored or synced game state; never throws. */
@@ -342,13 +348,16 @@ export type GameEvent =
   | { type: "lesson"; mode: "lesson" | "practice"; xp: number; perfect: boolean; streak: number }
   | { type: "formality"; score: number }
   | { type: "bazaar"; saved: number; coins: number }
-  | { type: "speed"; score: number };
+  | { type: "speed"; score: number }
+  | { type: "rain"; score: number };
 
 /** Coins for a speed round: one per 20 points, at most SPEED_MAX_COINS. */
 export const SPEED_MAX_COINS = 15;
 /** Most coins speed rounds can pay in one day, so replaying them can't outpace lessons. */
-export const SPEED_DAILY_COINS = 30;
-export const speedCoins = (score: number) => Math.min(SPEED_MAX_COINS, Math.floor(Math.max(0, score) / 20));
+/** Most coins the arcade games (speed round, word rain) can pay in one day, so replaying them can't outpace lessons. */
+export const ARCADE_DAILY_COINS = 30;
+/** Coins for an arcade score: one per 20 points, at most SPEED_MAX_COINS a round. */
+export const scoreCoins = (score: number) => Math.min(SPEED_MAX_COINS, Math.floor(Math.max(0, score) / 20));
 
 export interface EventResult {
   state: GameState;
@@ -362,9 +371,9 @@ export interface EventResult {
   goalReached: number;
   /** A bazaar visit's coins were doubled by a market day. */
   marketDay?: boolean;
-  /** A speed round beat the personal best. */
+  /** An arcade round beat the personal best. */
   newBest?: boolean;
-  /** A speed round earned less than its score was worth because today's cap was reached. */
+  /** An arcade round earned less than its score was worth because today's cap was reached. */
   capped?: boolean;
 }
 
@@ -449,17 +458,19 @@ export function applyEvent(g0: GameState, e: GameEvent, today: string, opts: { c
       }
       track("bazaar", 1);
       break;
-    case "speed": {
+    case "speed":
+    case "rain": {
       const score = Math.max(0, Math.round(e.score));
-      stats.speedRounds += 1;
-      newBest = score > stats.speedBest;
-      stats.speedBest = Math.max(stats.speedBest, score);
-      const paidToday = day.speedCoins ?? 0;
-      const pay = Math.min(speedCoins(score), Math.max(0, SPEED_DAILY_COINS - paidToday));
-      capped = pay < speedCoins(score);
+      const [rounds, best] = e.type === "speed" ? (["speedRounds", "speedBest"] as const) : (["rainRounds", "rainBest"] as const);
+      stats[rounds] += 1;
+      newBest = score > stats[best];
+      stats[best] = Math.max(stats[best], score);
+      const paidToday = day.arcadeCoins ?? 0;
+      const pay = Math.min(scoreCoins(score), Math.max(0, ARCADE_DAILY_COINS - paidToday));
+      capped = pay < scoreCoins(score);
       coins += pay;
-      day = { ...day, speedCoins: paidToday + pay };
-      track("speed", 1);
+      day = { ...day, arcadeCoins: paidToday + pay };
+      if (e.type === "speed") track("speed", 1);
       break;
     }
   }
@@ -515,7 +526,7 @@ function mergeDay(a: DayQuests | null, b: DayQuests | null): DayQuests | null {
     day: a.day,
     quests: a.quests.map((q) => ({ id: q.id, progress: Math.max(q.progress, byId.get(q.id) ?? 0) })),
     claimed: a.claimed || b.claimed,
-    ...(a.speedCoins || b.speedCoins ? { speedCoins: Math.max(a.speedCoins ?? 0, b.speedCoins ?? 0) } : {}),
+    ...(a.arcadeCoins || b.arcadeCoins ? { arcadeCoins: Math.max(a.arcadeCoins ?? 0, b.arcadeCoins ?? 0) } : {}),
   };
 }
 
