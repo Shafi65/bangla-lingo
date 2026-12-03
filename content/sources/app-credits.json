@@ -56,6 +56,104 @@
       "note": "Some of its rules are used to compare typed Bengali answers."
     },
     {
+      "id": "lib-motion",
+      "kind": "library",
+      "title": "Motion",
+      "creators": [
+        {
+          "name": "Motion Division",
+          "role": "author"
+        }
+      ],
+      "url": "https://github.com/motiondivision/motion",
+      "licence": "MIT",
+      "note": "Animations."
+    },
+    {
+      "id": "lib-canvas-confetti",
+      "kind": "library",
+      "title": "canvas-confetti",
+      "creators": [
+        {
+          "name": "Kiril Vatev",
+          "role": "author"
+        }
+      ],
+      "url": "https://github.com/catdad/canvas-confetti",
+      "licence": "ISC",
+      "note": "Confetti celebrations."
+    },
+    {
+      "id": "lib-howler",
+      "kind": "library",
+      "title": "howler.js",
+      "creators": [
+        {
+          "name": "James Simpson (GoldFire Studios)",
+          "role": "author"
+        }
+      ],
+      "url": "https://github.com/goldfire/howler.js",
+      "licence": "MIT",
+      "note": "Plays sound effects."
+    },
+    {
+      "id": "lib-anki-apkg-export",
+      "kind": "library",
+      "title": "anki-apkg-export",
+      "creators": [
+        {
+          "name": "ewnd9",
+          "role": "author"
+        }
+      ],
+      "url": "https://github.com/repeat-space/anki-apkg-export",
+      "licence": "MIT",
+      "note": "Builds the flashcard deck download."
+    },
+    {
+      "id": "lib-sql-js",
+      "kind": "library",
+      "title": "sql.js",
+      "creators": [
+        {
+          "name": "The sql.js authors",
+          "role": "author"
+        }
+      ],
+      "url": "https://github.com/sql-js/sql.js",
+      "licence": "MIT",
+      "note": "Used by the flashcard deck download."
+    },
+    {
+      "id": "lib-jszip",
+      "kind": "library",
+      "title": "JSZip",
+      "creators": [
+        {
+          "name": "Stuart Knightley and contributors",
+          "role": "author"
+        }
+      ],
+      "url": "https://github.com/Stuk/jszip",
+      "licence": "MIT",
+      "note": "Used by the flashcard deck download (we use it under its MIT option)."
+    },
+    {
+      "id": "design-word-pluck",
+      "kind": "library",
+      "title": "word pluck (game design)",
+      "creators": [
+        {
+          "name": "Kailash Nadh",
+          "role": "author"
+        }
+      ],
+      "url": "https://github.com/knadh/wordpluck",
+      "licence": "MIT",
+      "note": "Word rain adapts its game design; rewritten for BanglaLingo. Full notice in THIRD_PARTY_NOTICES.md."
+    },
+    {
       "id": "service-azure-tts",
       "kind": "service",
       "title": "Microsoft Azure Text to Speech (voices bn-BD Nabanita and Pradeep)",

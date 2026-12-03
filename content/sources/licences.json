@@ -13,6 +13,7 @@
     { "id": "OFL-1.1", "name": "SIL Open Font License 1.1", "url": "https://openfontlicense.org/", "allowed": true, "attribution": true, "shareAlike": false },
     { "id": "MIT", "name": "MIT License", "url": "https://opensource.org/license/mit", "allowed": true, "attribution": true, "shareAlike": false },
     { "id": "Apache-2.0", "name": "Apache License 2.0", "url": "https://www.apache.org/licenses/LICENSE-2.0", "allowed": true, "attribution": true, "shareAlike": false },
+    { "id": "ISC", "name": "ISC License", "url": "https://opensource.org/license/isc-license-txt", "allowed": true, "attribution": true, "shareAlike": false },
 
     { "id": "CC-BY-NC-4.0", "name": "CC BY-NC 4.0", "url": "https://creativecommons.org/licenses/by-nc/4.0/", "allowed": false, "reason": "non-commercial: not allowed in an app with a paid tier" },
     { "id": "CC-BY-NC-SA-4.0", "name": "CC BY-NC-SA 4.0", "url": "https://creativecommons.org/licenses/by-nc-sa/4.0/", "allowed": false, "reason": "non-commercial: not allowed in an app with a paid tier" },
