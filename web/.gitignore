@@ -22,6 +22,9 @@
 # production
 /build
 
+# generated from node_modules by next.config.ts (flashcard-deck export)
+/public/deck/
+
 # misc
 .DS_Store
 *.pem
