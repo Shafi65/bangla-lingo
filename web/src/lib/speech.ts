@@ -1,4 +1,5 @@
 import { useEffect, useSyncExternalStore } from "react";
+import { audioUrl } from "./audio-url";
 import { AZURE_VOICES, castVoiceIn, DEFAULT_VOICE, parseCast, speakerKey, type Cast, type VoiceName } from "./cast";
 import { letterAudioKey, letterName } from "./letterNames";
 import { progressStore, type TtsSpeed, type VoiceChoice, TTS_RATES } from "./progress";
@@ -239,7 +240,7 @@ function playClip(file: string, rate: number, onFail: () => void) {
   const s = synth();
   if (s && (s.speaking || s.pending)) s.cancel();
   a.pause();
-  const src = `/audio/${file}`;
+  const src = audioUrl(file);
   if (!a.src.endsWith(src)) a.src = src;
   a.currentTime = 0;
   a.playbackRate = rate;

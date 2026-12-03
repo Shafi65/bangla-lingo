@@ -81,6 +81,14 @@ const SECURITY_HEADERS = [
   { key: "X-Frame-Options", value: "DENY" },
 ];
 
+const TRACE_EXCLUDES = [
+  "./node_modules/sharp/**/*",
+  "./node_modules/@img/**/*",
+  "./public/audio/**/*",
+  "./public/audio-index/**/*",
+  "../content/audio/*.mp3",
+];
+
 const nextConfig: NextConfig = {
   // The e2e suite builds the demo-fixture variant into its own folder (e2e/servers.mjs).
   ...(process.env.NEXT_DIST_DIR ? { distDir: process.env.NEXT_DIST_DIR } : {}),
@@ -120,6 +128,15 @@ const nextConfig: NextConfig = {
       "./node_modules/@fontsource/nunito/files/nunito-latin-900-normal.woff",
       "./node_modules/harfbuzzjs/dist/harfbuzz.wasm",
     ],
+  },
+  // Keep big files that no function reads out of the serverless bundles. The app never uses next/image
+  // (so sharp and its ~45 MB of native libvips builds are dead weight), and the audio clips and the
+  // generated per-voice indexes are static files served from the CDN, never read with fs. See
+  // docs/DEPLOY.md, "Keeping deployment storage low".
+  outputFileTracingExcludes: {
+    "/*": TRACE_EXCLUDES,
+    // The shared server trace (next-server.js.nft.json) is matched by this key, not by "/*".
+    "next-server": TRACE_EXCLUDES,
   },
   async headers() {
     return [

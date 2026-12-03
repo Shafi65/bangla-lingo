@@ -47,6 +47,10 @@ The app plays a clip whenever the manifest has one, and otherwise falls back to 
 
 Labels are the English `speaker` names used in lessons and stories. Matching ignores case and a trailing `(note)`. A speaker listed under neither `speakers` nor `unassigned` gets the default voice; `gen-audio` prints a warning for each, and a test fails, so a new character cannot slip through unreviewed. Add new characters to `speakers` (by gender) when you write them. `unassigned` is for labels whose gender the lines do not say (Doctor, Patient, Friend, Boss, Customer, Passenger); they use the default voice.
 
+## Where clips are served from
+
+All clip URLs come from `web/src/lib/audio-url.ts`. By default they are same-site, `/audio/<file>`. Setting `NEXT_PUBLIC_AUDIO_BASE` (at build time) to another origin or path serves them from there instead. The offline service worker (`web/public/sw.js`) currently recognises only same-site `/audio/` requests, so keep the default until it is taught another origin; a host also needs CORS headers for the offline downloader.
+
 ## Generate the clips (on your own computer)
 
 You need a free Azure Speech resource. One voice for the whole course is about 92,000 characters, so both voices come to roughly 184,000 characters; the free tier allows 500,000 per month. `npm run gen:audio -- --dry --voice all` prints the exact numbers per voice.
