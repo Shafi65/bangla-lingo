@@ -31,7 +31,7 @@ import { playSfx, preloadSfx } from "@/lib/sfx";
 interface Drop {
   key: number;
   word: ReviewWord;
-  /** Left edge, 0..1 of the field width. */
+  /** Across the field, 0..1; the drop is anchored at the same fraction of its own width, so it never pokes out. */
   x: number;
   /** Top, 0..1 of the field height (1 = landed). */
   y: number;
@@ -60,10 +60,10 @@ const fresh = (pool: ReviewWord[]): Run => ({ pool, cursor: 0, drops: [], nextKe
 function laneFor(drops: readonly Drop[]): number {
   const recent = drops.slice(-3).map((d) => d.x);
   for (let tries = 0; tries < 8; tries++) {
-    const x = 0.04 + Math.random() * 0.68;
+    const x = 0.04 + Math.random() * 0.92;
     if (recent.every((r) => Math.abs(r - x) > 0.18)) return x;
   }
-  return 0.04 + Math.random() * 0.68;
+  return 0.04 + Math.random() * 0.92;
 }
 
 /**
@@ -247,7 +247,7 @@ export function WordRain({ words, index }: { words: ReviewWord[]; index: WordInd
                     className={`absolute flex items-center justify-center rounded-[50%_50%_50%_50%/60%_60%_40%_40%] px-3 py-2 shadow-md transition-colors ${
                       hot ? "bg-sun text-white ring-4 ring-sun/40" : "bg-white/90 text-ink"
                     }`}
-                    style={{ left: `${d.x * 100}%`, top: `${d.y * 100}%`, transform: "translateY(-100%)" }}
+                    style={{ left: `${d.x * 100}%`, top: `${d.y * 100}%`, transform: `translate(-${d.x * 100}%, -100%)` }}
                   >
                     <span lang="bn" className="text-xl font-bold whitespace-nowrap">
                       {d.word.bn}

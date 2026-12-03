@@ -26,6 +26,7 @@ describe("word rain rules", () => {
     expect(typedPrefix("hy", hya)).toBe(true);
     expect(typedPrefix("x", hya)).toBe(false);
     expect(typedPrefix("", hya)).toBe(false);
+    expect(typedMatches("", w("x", "~", "~"))).toBe(false);
     expect(romanLetters("hya~")).toBe(3);
     expect(wordPoints(hya, 3)).toBe(9);
   });
@@ -41,6 +42,9 @@ describe("word rain rules", () => {
     expect(pickDrop(pool, 0, 1, [])).toBe(1); // too long for level 1, skipped
     expect(pickDrop(pool, 2, 1, [pool[1]])).toBe(0); // same sound falling; falls back to any free word
     expect(pickDrop([pool[1]], 0, 1, [pool[1]])).toBe(-1);
+    const ma = w("ma", "মা", "ma"), mama = w("mama", "মামা", "mama"), baba = w("baba", "বাবা", "baba");
+    expect(pickDrop([mama, baba], 0, 1, [ma])).toBe(1); // "ma" falling: "mama" would be untypeable
+    expect(pickDrop([ma, baba], 0, 1, [mama])).toBe(1);
   });
 });
 

@@ -3,7 +3,7 @@
 //
 // Game design (levels by word length, fall speed rising with the level, score by letters × level)
 // adapted from "word pluck" by Kailash Nadh (MIT; see THIRD_PARTY_NOTICES.md). Pure: no React, no DOM.
-import { answersMatch, normalizeAnswer } from "../answers";
+import { normalizeAnswer } from "../answers";
 import { retrievability, type WordRecord } from "../review/scheduler";
 import type { ReviewWord } from "../review/types";
 
@@ -28,7 +28,9 @@ export const levelFor = (cleared: number) => 1 + Math.floor(cleared / PER_LEVEL)
 export const wordPoints = (w: Pick<ReviewWord, "tr">, level: number) => romanLetters(w.tr) * level;
 
 /** Letters in a romanization, ignoring spaces and marks such as the nasal "~". */
-export const romanLetters = (tr: string) => normalizeAnswer(tr).replace(/[^a-z]/g, "").length;
+/** A sound as plain letters: case, spaces and marks like "~" dropped. */
+const sound = (tr: string) => normalizeAnswer(tr).replace(/[^a-z]/g, "");
+export const romanLetters = (tr: string) => sound(tr).length;
 
 /**
  * What can rain: learned words, weakest-remembered first, and learned letters too while the learner
@@ -51,8 +53,12 @@ export function rainPool(
  * already falling (same sound). Falls back to any word not falling. Returns its index or -1.
  */
 export function pickDrop(pool: readonly ReviewWord[], from: number, level: number, falling: readonly ReviewWord[]): number {
-  const busy = new Set(falling.map((w) => normalizeAnswer(w.tr)));
-  const free = (w: ReviewWord) => !busy.has(normalizeAnswer(w.tr));
+  // A word clashes with a falling one if either sound starts the other ("ma" would pop before "mama").
+  const busy = falling.map((w) => sound(w.tr));
+  const free = (w: ReviewWord) => {
+    const s = sound(w.tr);
+    return busy.every((b) => !b.startsWith(s) && !s.startsWith(b));
+  };
   for (const fits of [(w: ReviewWord) => romanLetters(w.tr) <= maxLength(level), () => true]) {
     for (let k = 0; k < pool.length; k++) {
       const i = (from + k) % pool.length;
@@ -63,10 +69,14 @@ export function pickDrop(pool: readonly ReviewWord[], from: number, level: numbe
 }
 
 /** Does the typed text spell this word's sound? (Case, spaces and marks like "~" are ignored.) */
-export const typedMatches = (typed: string, w: Pick<ReviewWord, "tr">) => answersMatch(typed.replace(/\s+/g, ""), w.tr.replace(/\s+/g, ""));
+export const typedMatches = (typed: string, w: Pick<ReviewWord, "tr">) => {
+  const t = sound(typed);
+  return t.length > 0 && t === sound(w.tr);
+};
+
 
 /** Is the typed text the start of this word's sound? Used to highlight the drop being typed. */
 export function typedPrefix(typed: string, w: Pick<ReviewWord, "tr">): boolean {
-  const t = normalizeAnswer(typed).replace(/[^a-z]/g, "");
-  return t.length > 0 && normalizeAnswer(w.tr).replace(/[^a-z]/g, "").startsWith(t);
+  const t = sound(typed);
+  return t.length > 0 && sound(w.tr).startsWith(t);
 }
