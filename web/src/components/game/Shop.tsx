@@ -5,19 +5,20 @@ import { useState } from "react";
 import { AppShell } from "@/components/AppShell";
 import { CoinIcon, FlameIcon, FreezeIcon } from "@/components/icons";
 import { celebrate } from "@/lib/celebrate";
-import { boostActive, coinBalance, freezesHeld, marketDays, MAX_FREEZES, SHOP, type ShopItem } from "@/lib/game/engine";
+import { boostActive, coinBalance, dayKeyAt, freezesHeld, marketDays, MAX_FREEZES, SHOP, weekendPassLeft, type ShopItem } from "@/lib/game/engine";
 import { lightLamp, purchase, useGame } from "@/lib/game/storage";
 import { useNow } from "@/lib/review";
 import { playSfx } from "@/lib/sfx";
 
 const WHY: Record<string, string> = {
   full: `You already hold ${MAX_FREEZES} freezes.`,
+  "weekend-full": "Your weekend pass already runs for the next few weeks. Come back once one weekend is used up.",
   coins: "Not enough coins yet: finish lessons, quests and bazaar visits to earn more.",
   owned: "You already have this one.",
   unknown: "That item isn't sold any more.",
 };
 
-/** The coin shop: freezes, a review boost, a market day and streak-lamp colours. */
+/** The coin shop: freezes, a weekend pass, a review boost, a market day and streak-lamp colours. */
 export function Shop() {
   const g = useGame();
   const now = useNow();
@@ -27,7 +28,7 @@ export function Shop() {
   const buy = (item: ShopItem) => {
     const r = purchase(item.id);
     if (!r.ok) {
-      setMsg({ id: item.id, text: WHY[r.reason], ok: false });
+      setMsg({ id: item.id, text: WHY[item.kind === "weekend" && r.reason === "full" ? "weekend-full" : r.reason], ok: false });
       return;
     }
     playSfx(item.kind === "freeze" ? "freeze" : "coin");
@@ -46,6 +47,11 @@ export function Shop() {
         return marketDays(g) ? `${marketDays(g)} ready` : null;
       case "lamp":
         return g.lamp === item.id ? "Lit" : g.owned.includes(item.id) ? "Owned" : null;
+      case "weekend": {
+        if (!now || !g.weekendUntil) return null;
+        const left = weekendPassLeft(g, dayKeyAt(now));
+        return g.weekendUntil >= dayKeyAt(now) ? `Active: ${left === 0 ? "last day today" : `${left + 1} days left`}` : null;
+      }
     }
   };
 
@@ -89,6 +95,8 @@ export function Shop() {
                     </span>
                   ) : item.kind === "lamp" ? (
                     <FlameIcon size={30} />
+                  ) : item.kind === "weekend" ? (
+                    <span className="text-xs font-black text-brand-dark">S·S</span>
                   ) : item.kind === "boost" ? (
                     <span className="text-lg font-black text-sun-dark">2×</span>
                   ) : (

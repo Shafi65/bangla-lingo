@@ -24,6 +24,7 @@ import { isReading, sectionsOf } from "@/lib/courseSections";
 import { isReviewLesson } from "@/lib/lessonKind";
 import { SavePromptSlot } from "./account/slots";
 import { PlanNudge } from "./plan/PlanNudge";
+import { ComebackLine, useComeback } from "./game/ComebackLine";
 import { AppShell } from "./AppShell";
 import { DraftNotice } from "./DraftNotice";
 import { CheckIcon, LockIcon, RepeatIcon, StarIcon } from "./icons";
@@ -49,7 +50,9 @@ export function CourseMap({ course, storyIds = [] }: { course: CourseSummary; /*
     sections.find((s) => s.units.some((u) => u.unit.lessons.some((l) => l.id === nextId)))?.n ?? 1;
   const [openOverride, setOpenOverride] = useState<Record<number, boolean>>({});
 
-  useScrollToCurrent(nextId, anyDone);
+  const back = useComeback();
+  // A returning learner's line is at the top of the page: don't scroll it away.
+  useScrollToCurrent(nextId, anyDone, !!back.line);
 
   return (
     <AppShell aside={<Aside anyDone={anyDone} />}>
@@ -63,6 +66,7 @@ export function CourseMap({ course, storyIds = [] }: { course: CourseSummary; /*
 
       <FreezeNotice />
       <StreakNudge progress={progress} />
+      {back.line && <ComebackLine line={back.line} onDismiss={back.dismiss} canPractice={anyDone} />}
       <PlanNudge />
       <SavePromptSlot />
       <DraftNotice className="mb-4" />
@@ -100,11 +104,12 @@ export function CourseMap({ course, storyIds = [] }: { course: CourseSummary; /*
 }
 
 /** Once progress is known, bring the up-next lesson into view if it is off-screen. */
-function useScrollToCurrent(nextId: string | undefined, anyDone: boolean) {
+function useScrollToCurrent(nextId: string | undefined, anyDone: boolean, holdTop = false) {
   const done = useRef(false);
   useEffect(() => {
     if (done.current || !anyDone || !nextId) return;
     done.current = true;
+    if (holdTop) return; // once per visit: dismissing the top line later doesn't jump the page
     const el = document.getElementById(`lesson-${nextId}`);
     if (!el) return;
     const r = el.getBoundingClientRect();
@@ -116,7 +121,7 @@ function useScrollToCurrent(nextId: string | undefined, anyDone: boolean) {
       250,
     );
     return () => window.clearTimeout(t);
-  }, [nextId, anyDone]);
+  }, [nextId, anyDone, holdTop]);
 }
 
 function findLesson(course: CourseSummary, id: string | undefined) {

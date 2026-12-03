@@ -63,8 +63,8 @@ export interface DayQuests {
   day: string;
   quests: QuestProgress[];
   claimed: boolean;
-  /** Coins paid by speed rounds today (capped by SPEED_DAILY_COINS). */
-  speedCoins?: number;
+  /** Coins paid by arcade games (speed round, word rain) today, capped by ARCADE_DAILY_COINS. */
+  arcadeCoins?: number;
 }
 
 /** Lifetime counters (for badges and the profile). */
@@ -80,6 +80,8 @@ export interface GameStats {
   goalsReached: number;
   speedRounds: number;
   speedBest: number;
+  rainRounds: number;
+  rainBest: number;
 }
 
 /** A streak the learner has committed to reach. */
@@ -118,8 +120,15 @@ export interface GameState {
   /** Market days bought / used (each doubles the coins of one bazaar visit). */
   marketBought: number;
   marketUsed: number;
-  /** Set when a freeze has just saved the streak; shown once, then cleared. */
-  notice: { kind: "freeze-used"; days: number; day: string } | null;
+  /** Day a lost streak was last earned back (see lib/game/comeback.ts); null = never. */
+  earnBackDay: string | null;
+  /** Last day a weekend pass covers (inclusive); null = no pass bought. */
+  weekendUntil: string | null;
+  /**
+   * Set when freezes or a weekend pass have just saved the streak; shown once, then cleared.
+   * `days` = freezes used, `weekend` = days the weekend pass covered.
+   */
+  notice: { kind: "freeze-used"; days: number; day: string; weekend?: number } | null;
 }
 
 export const EMPTY_STATS: GameStats = Object.freeze({
@@ -134,6 +143,8 @@ export const EMPTY_STATS: GameStats = Object.freeze({
   goalsReached: 0,
   speedRounds: 0,
   speedBest: 0,
+  rainRounds: 0,
+  rainBest: 0,
 }) as GameStats;
 
 export function emptyGame(): GameState {
@@ -153,6 +164,8 @@ export function emptyGame(): GameState {
     boostUntil: 0,
     marketBought: 0,
     marketUsed: 0,
+    earnBackDay: null,
+    weekendUntil: null,
   };
 }
 
@@ -177,7 +190,9 @@ function sanitizeDay(v: unknown): DayQuests | null {
     quests.push({ id: q.id, progress: Math.min(count(q.progress), QUEST_BY_ID.get(q.id)!.target) });
   }
   if (!quests.length) return null;
-  return { day: v.day, quests, claimed: v.claimed === true, ...(count(v.speedCoins) ? { speedCoins: count(v.speedCoins) } : {}) };
+  // `speedCoins` is the name round-2 documents used.
+  const arcade = count(v.arcadeCoins ?? v.speedCoins);
+  return { day: v.day, quests, claimed: v.claimed === true, ...(arcade ? { arcadeCoins: arcade } : {}) };
 }
 
 /** Tolerant read of a stored or synced game state; never throws. */
@@ -204,8 +219,12 @@ export function sanitizeGame(v: unknown): GameState {
   g.boostUntil = count(v.boostUntil);
   g.marketBought = count(v.marketBought);
   g.marketUsed = Math.min(count(v.marketUsed), g.marketBought);
+  g.earnBackDay = isDay(v.earnBackDay) ? v.earnBackDay : null;
+  g.weekendUntil = isDay(v.weekendUntil) ? v.weekendUntil : null;
   if (isObj(v.notice) && v.notice.kind === "freeze-used" && isDay(v.notice.day)) {
-    g.notice = { kind: "freeze-used", days: Math.max(1, count(v.notice.days)), day: v.notice.day };
+    const weekend = count(v.notice.weekend);
+    const days = count(v.notice.days);
+    if (days || weekend) g.notice = { kind: "freeze-used", days, day: v.notice.day, ...(weekend ? { weekend } : {}) };
   }
   return g;
 }
@@ -229,7 +248,7 @@ export function setStreakGoal(g: GameState, target: number, today: string): Game
 
 // ------------------------------------------------------------------ shop
 
-export type ShopKind = "freeze" | "boost" | "market" | "lamp";
+export type ShopKind = "freeze" | "boost" | "market" | "lamp" | "weekend";
 
 export interface ShopItem {
   id: string;
@@ -243,10 +262,43 @@ export interface ShopItem {
 
 /** Minutes of doubled review XP a boost gives. */
 export const BOOST_MINUTES = 15;
+/** Days one weekend pass lasts (four weekends), and the most that can be banked ahead. */
+export const WEEKEND_PASS_DAYS = 28;
+export const WEEKEND_PASS_MAX_AHEAD = 56;
+export const WEEKEND_PASS_PRICE = 120;
+
+/** Local calendar day of an epoch-ms time, YYYY-MM-DD. */
+export function dayKeyAt(now: number): string {
+  const d = new Date(now);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+const dayNum = (key: string) => {
+  const [y, m, d] = key.split("-").map(Number);
+  return Math.round(Date.UTC(y, m - 1, d) / 86_400_000);
+};
+/** `key` moved by `n` days. */
+export function addDays(key: string, n: number): string {
+  const t = new Date((dayNum(key) + n) * 86_400_000);
+  return `${t.getUTCFullYear()}-${String(t.getUTCMonth() + 1).padStart(2, "0")}-${String(t.getUTCDate()).padStart(2, "0")}`;
+}
+/** Days from `a` to `b` (negative if `b` is earlier). */
+export const dayGap = (a: string, b: string) => dayNum(b) - dayNum(a);
+
+/** Days of weekend pass left after `today` (0 when none or expired). */
+export const weekendPassLeft = (g: GameState, today: string) =>
+  g.weekendUntil ? Math.max(0, dayGap(today, g.weekendUntil)) : 0;
 
 export const SHOP: readonly ShopItem[] = [
   { id: "freeze", kind: "freeze", title: "Streak freeze", body: "Covers one day you miss. Used by itself.", price: FREEZE_PRICE },
   { id: "boost", kind: "boost", title: "Review boost", body: `Double XP for practice sessions for ${BOOST_MINUTES} minutes.`, price: 40 },
+  {
+    id: "weekend-pass",
+    kind: "weekend",
+    title: "Weekend pass",
+    body: "For the next four weekends, a missed Saturday or Sunday won't break your streak. Freezes stay untouched.",
+    price: WEEKEND_PASS_PRICE,
+  },
   { id: "market-day", kind: "market", title: "Market day", body: "Your next bazaar visit pays double coins.", price: 30 },
   { id: "lamp-kantha", kind: "lamp", title: "Kantha red lamp", body: "A red streak flame, like kantha thread.", price: 80, color: "var(--color-accent)" },
   { id: "lamp-leaf", kind: "lamp", title: "Banana-leaf lamp", body: "A green streak flame.", price: 80, color: "var(--color-brand)" },
@@ -268,6 +320,9 @@ export function buy(g: GameState, id: string, now: number): ShopResult {
   if (!item) return { ok: false, reason: "unknown" };
   if (item.kind === "freeze" && freezesHeld(g) >= MAX_FREEZES) return { ok: false, reason: "full" };
   if (item.kind === "lamp" && g.owned.includes(id)) return { ok: false, reason: "owned" };
+  if (item.kind === "weekend" && weekendPassLeft(g, dayKeyAt(now)) > WEEKEND_PASS_MAX_AHEAD - WEEKEND_PASS_DAYS) {
+    return { ok: false, reason: "full" };
+  }
   if (coinBalance(g) < item.price) return { ok: false, reason: "coins" };
   const paid = { ...g, spent: { ...g.spent, [id]: (g.spent[id] ?? 0) + item.price } };
   switch (item.kind) {
@@ -280,6 +335,12 @@ export function buy(g: GameState, id: string, now: number): ShopResult {
       return { ok: true, state: { ...paid, marketBought: g.marketBought + 1 } };
     case "lamp":
       return { ok: true, state: { ...paid, owned: [...g.owned, id], lamp: id } };
+    case "weekend": {
+      // A second pass while one runs extends it; today counts as the first day.
+      const today = dayKeyAt(now);
+      const from = g.weekendUntil && g.weekendUntil >= today ? addDays(g.weekendUntil, 1) : today;
+      return { ok: true, state: { ...paid, weekendUntil: addDays(from, WEEKEND_PASS_DAYS - 1) } };
+    }
   }
 }
 
@@ -342,13 +403,16 @@ export type GameEvent =
   | { type: "lesson"; mode: "lesson" | "practice"; xp: number; perfect: boolean; streak: number }
   | { type: "formality"; score: number }
   | { type: "bazaar"; saved: number; coins: number }
-  | { type: "speed"; score: number };
+  | { type: "speed"; score: number }
+  | { type: "rain"; score: number };
 
 /** Coins for a speed round: one per 20 points, at most SPEED_MAX_COINS. */
 export const SPEED_MAX_COINS = 15;
 /** Most coins speed rounds can pay in one day, so replaying them can't outpace lessons. */
-export const SPEED_DAILY_COINS = 30;
-export const speedCoins = (score: number) => Math.min(SPEED_MAX_COINS, Math.floor(Math.max(0, score) / 20));
+/** Most coins the arcade games (speed round, word rain) can pay in one day, so replaying them can't outpace lessons. */
+export const ARCADE_DAILY_COINS = 30;
+/** Coins for an arcade score: one per 20 points, at most SPEED_MAX_COINS a round. */
+export const scoreCoins = (score: number) => Math.min(SPEED_MAX_COINS, Math.floor(Math.max(0, score) / 20));
 
 export interface EventResult {
   state: GameState;
@@ -362,9 +426,9 @@ export interface EventResult {
   goalReached: number;
   /** A bazaar visit's coins were doubled by a market day. */
   marketDay?: boolean;
-  /** A speed round beat the personal best. */
+  /** An arcade round beat the personal best. */
   newBest?: boolean;
-  /** A speed round earned less than its score was worth because today's cap was reached. */
+  /** An arcade round earned less than its score was worth because today's cap was reached. */
   capped?: boolean;
 }
 
@@ -449,17 +513,19 @@ export function applyEvent(g0: GameState, e: GameEvent, today: string, opts: { c
       }
       track("bazaar", 1);
       break;
-    case "speed": {
+    case "speed":
+    case "rain": {
       const score = Math.max(0, Math.round(e.score));
-      stats.speedRounds += 1;
-      newBest = score > stats.speedBest;
-      stats.speedBest = Math.max(stats.speedBest, score);
-      const paidToday = day.speedCoins ?? 0;
-      const pay = Math.min(speedCoins(score), Math.max(0, SPEED_DAILY_COINS - paidToday));
-      capped = pay < speedCoins(score);
+      const [rounds, best] = e.type === "speed" ? (["speedRounds", "speedBest"] as const) : (["rainRounds", "rainBest"] as const);
+      stats[rounds] += 1;
+      newBest = score > stats[best];
+      stats[best] = Math.max(stats[best], score);
+      const paidToday = day.arcadeCoins ?? 0;
+      const pay = Math.min(scoreCoins(score), Math.max(0, ARCADE_DAILY_COINS - paidToday));
+      capped = pay < scoreCoins(score);
       coins += pay;
-      day = { ...day, speedCoins: paidToday + pay };
-      track("speed", 1);
+      day = { ...day, arcadeCoins: paidToday + pay };
+      if (e.type === "speed") track("speed", 1);
       break;
     }
   }
@@ -490,15 +556,19 @@ export function claimChest(g: GameState): { state: GameState; coins: number } {
   };
 }
 
-/** Record that `days` freezes were used to cover missed days. */
-export function spendFreezes(g: GameState, days: number, today: string): GameState {
+/**
+ * Record that `days` freezes were used to cover missed days (and `weekend` days were covered by the
+ * weekend pass, which costs nothing more).
+ */
+export function spendFreezes(g: GameState, days: number, today: string, weekend = 0): GameState {
   const n = Math.min(Math.max(0, Math.floor(days)), freezesHeld(g));
-  if (!n) return g;
+  const w = Math.max(0, Math.floor(weekend));
+  if (!n && !w) return g;
   return {
     ...g,
     freezesUsed: g.freezesUsed + n,
     stats: { ...g.stats, freezesSaved: g.stats.freezesSaved + n },
-    notice: { kind: "freeze-used", days: n, day: today },
+    notice: { kind: "freeze-used", days: n, day: today, ...(w ? { weekend: w } : {}) },
   };
 }
 
@@ -515,7 +585,7 @@ function mergeDay(a: DayQuests | null, b: DayQuests | null): DayQuests | null {
     day: a.day,
     quests: a.quests.map((q) => ({ id: q.id, progress: Math.max(q.progress, byId.get(q.id) ?? 0) })),
     claimed: a.claimed || b.claimed,
-    ...(a.speedCoins || b.speedCoins ? { speedCoins: Math.max(a.speedCoins ?? 0, b.speedCoins ?? 0) } : {}),
+    ...(a.arcadeCoins || b.arcadeCoins ? { arcadeCoins: Math.max(a.arcadeCoins ?? 0, b.arcadeCoins ?? 0) } : {}),
   };
 }
 
@@ -559,6 +629,8 @@ export function mergeGame(local: GameState, remote: GameState): GameState {
     boostUntil: Math.max(local.boostUntil, remote.boostUntil),
     marketBought,
     marketUsed: Math.min(Math.max(local.marketUsed, remote.marketUsed), marketBought),
+    earnBackDay: [local.earnBackDay, remote.earnBackDay].filter(isDay).sort().pop() ?? null,
+    weekendUntil: [local.weekendUntil, remote.weekendUntil].filter(isDay).sort().pop() ?? null,
     // A notice is for this device only.
     notice: local.notice,
   };

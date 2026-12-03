@@ -16,8 +16,8 @@ import {
   openGoal,
   setStreakGoal,
   shopItem,
-  SPEED_DAILY_COINS,
-  speedCoins,
+  ARCADE_DAILY_COINS,
+  scoreCoins,
   SPEED_MAX_COINS,
   type GameState,
 } from "@/lib/game/engine";
@@ -153,7 +153,7 @@ describe("review fixes: sync can't re-pay or undo", () => {
       paid += r.coins;
       g = r.state;
     }
-    expect(paid).toBe(SPEED_DAILY_COINS);
+    expect(paid).toBe(ARCADE_DAILY_COINS);
     expect(applyEvent(g, { type: "speed", score: 400 }, DAY, opts).capped).toBe(true);
     expect(applyEvent(g, { type: "speed", score: 400 }, "2026-11-26", opts).coins).toBe(SPEED_MAX_COINS);
   });
@@ -165,9 +165,9 @@ describe("speed round", () => {
   it("scores with a multiplier that grows every 4 in a row, capped at 4", () => {
     expect([0, 3, 4, 8, 12, 40].map(multiplier)).toEqual([1, 1, 2, 3, 4, 4]);
     expect(matchPoints(4)).toBe(20);
-    expect(speedCoins(0)).toBe(0);
-    expect(speedCoins(110)).toBe(5);
-    expect(speedCoins(10_000)).toBe(SPEED_MAX_COINS);
+    expect(scoreCoins(0)).toBe(0);
+    expect(scoreCoins(110)).toBe(5);
+    expect(scoreCoins(10_000)).toBe(SPEED_MAX_COINS);
   });
 
   it("draws only learned words, never letters, weakest first", () => {

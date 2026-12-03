@@ -32,7 +32,7 @@ export const REASON_LABELS: Record<Reason, { title: string; sub: string }> = {
   curiosity: { title: "Curiosity", sub: "I like learning languages" },
 };
 
-/** A friendly line for the home screen (not wired up yet; see onboarding state `reason`). */
+/** A line about the learner's own reason for learning; ends the coach line (lib/coach.ts). */
 export function reasonLine(reason: Reason | undefined): string | null {
   switch (reason) {
     case "family":
