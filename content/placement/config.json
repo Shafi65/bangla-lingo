@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "about": "Placement test settings. Cut scores are initial expert judgments; recalibrate once real results are in.",
+  "about": "Placement test settings. Cut scores and the reading-check thresholds are initial expert judgments (estimates); recalibrate once real results are in.",
   "bands": [
     { "id": "A0", "label": "Alphabet", "units": "script track" },
     { "id": "A1", "label": "Units 1–5", "startUnit": "u01-basics" },
@@ -80,8 +80,38 @@
     "minItems": 2
   },
   "routes": {
+    "heritageReader": {
+      "note": "Checked before the intermediate route. Fires when listening and reading reach these bands AND either the formal passage rate is below formalWpmBelow OR the formal-word score is below vocabScoreBelow. Both thresholds are ESTIMATES (no adult Bengali reading-rate norm was found); recalibrate with native benchmark timings and real results.",
+      "listeningAtLeast": "A2b",
+      "readingAtLeast": "A1",
+      "formalWpmBelow": 60,
+      "vocabScoreBelow": 0.6,
+      "startUnit": "r01-signs"
+    },
     "intermediate": { "grammarAtLeast": "A2b", "readingAtLeast": "A2a" },
     "fastLane": { "listeningAtLeast": "A2a", "readingBelow": "A1" }
+  },
+  "readerProbe": {
+    "note": "The reading check (reading-probe.json): two timed silent reads, then a formal-word check. Runs after the adaptive test only for learners whose reading reached runWhen.readingAtLeast and who either match one runWhen.background rule (grew up hearing Bengali or Sylheti) or reached runWhen.listeningAtLeast. All numbers here are ESTIMATES; recalibrate.",
+    "runWhen": {
+      "background": [{ "homeUse": ["daily", "sometimes"] }],
+      "listeningAtLeast": "A2b",
+      "readingAtLeast": "A1"
+    },
+    "timing": {
+      "note": "A read faster than maxPlausibleWpm or longer than maxReadSeconds gets no rate (not timed).",
+      "maxPlausibleWpm": 400,
+      "maxReadSeconds": 300
+    },
+    "passages": {
+      "note": "A passage's rate counts only with at least this many of its questions right; otherwise the rate is 0 (read without understanding).",
+      "minCorrectToCountRate": 2
+    },
+    "vocab": {
+      "note": "Score = (hit rate - false-alarm rate) / (1 - false-alarm rate), clamped to 0..1. 'Not sure' counts notSureCredit of a 'know'. 'Know' answers on real words are scaled by the share right in a meaning check on up to meaningCheckSample of them.",
+      "notSureCredit": 0.5,
+      "meaningCheckSample": 6
+    }
   },
   "background": {
     "questions": [

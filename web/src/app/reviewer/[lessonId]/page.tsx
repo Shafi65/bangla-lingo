@@ -5,8 +5,10 @@ import { getAllLessonIds, getLesson } from "@/lib/content";
 import { getLessonReviewData } from "@/lib/reviewer/data";
 import { REVIEWER_ROBOTS } from "@/lib/reviewer/robots";
 
+// Internal noindex tool: only the first lesson is prerendered (Cache Components needs at least one
+// param); every other lesson renders on its first request and is then served from the ISR cache.
 export function generateStaticParams() {
-  return getAllLessonIds().map((lessonId) => ({ lessonId }));
+  return getAllLessonIds().slice(0, 1).map((lessonId) => ({ lessonId }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/reviewer/[lessonId]">): Promise<Metadata> {

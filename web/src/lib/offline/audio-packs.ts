@@ -9,23 +9,35 @@ export interface UnitTexts {
   title: string;
   /** Every string that can be spoken in the unit's lessons (see collectStrings). */
   texts: Iterable<string>;
+  /** The lines in `texts` that a male-cast speaker says (see collectSpeakerLines): their male clip is always downloaded. */
+  speakerTexts?: Iterable<string>;
 }
 
 export interface AudioPack {
   id: string;
   title: string;
-  /** Indices into AudioPackData.files / sizes. */
+  /** Indices into AudioPackData.files / sizes: the default voice's clips plus male clips of speaker lines. */
   idx: number[];
   bytes: number;
+  /** Further male-voice clips of the pack's texts, downloaded too when Settings → Voice is Male or Mix. */
+  male: number[];
+  maleBytes: number;
 }
 
 export interface AudioPackData {
-  /** Unique clip file names, sorted. */
+  /** Unique clip file names (every voice), sorted. */
   files: string[];
   /** Byte size per file, parallel to `files`. */
   sizes: number[];
   packs: AudioPack[];
+  /** Everything in the packs' `idx` lists plus unused clips: what "All audio" is with the female voice. */
+  baseIdx: number[];
+  /** Every other male clip: added to "All audio" for Male or Mix. */
+  maleIdx: number[];
+  /** Bytes of baseIdx. */
   totalBytes: number;
+  /** Bytes of maleIdx. */
+  maleBytes: number;
 }
 
 export const OTHER_PACK_ID = "other";
@@ -44,46 +56,83 @@ export function collectStrings(value: unknown, out: Set<string> = new Set()): Se
   return out;
 }
 
+/** Deep-collects the `bn` of every line that has a `speaker` for which `isMale(speaker)` holds (dialogue, reading, story lines). */
+export function collectSpeakerLines(value: unknown, isMale: (speaker: string) => boolean, out: Set<string> = new Set()): Set<string> {
+  if (Array.isArray(value)) {
+    for (const v of value) collectSpeakerLines(v, isMale, out);
+  } else if (value && typeof value === "object") {
+    const o = value as Record<string, unknown>;
+    if (typeof o.bn === "string" && typeof o.speaker === "string" && isMale(o.speaker)) out.add(o.bn);
+    for (const v of Object.values(o)) collectSpeakerLines(v, isMale, out);
+  }
+  return out;
+}
+
+/**
+ * `items` is the default voice's text -> file map. `male` (optional) is the male voice's map plus the
+ * male-cast story lines that belong to no unit.
+ */
 export function buildAudioPacks(
   units: readonly UnitTexts[],
   items: Readonly<Record<string, string>>,
   sizeOf: (file: string) => number,
+  male: { items: Readonly<Record<string, string>>; otherSpeakerTexts?: Iterable<string> } = { items: {} },
 ): AudioPackData {
-  const files = [...new Set(Object.values(items))].sort();
+  const files = [...new Set([...Object.values(items), ...Object.values(male.items)])].sort();
   const index = new Map(files.map((f, i) => [f, i]));
   const sizes = files.map((f) => Math.max(0, sizeOf(f) || 0));
 
   const keyed = new Map<string, number>();
   for (const [key, file] of Object.entries(items)) keyed.set(normalizeKey(key), index.get(file)!);
+  const keyedMale = new Map<string, number>();
+  for (const [key, file] of Object.entries(male.items)) keyedMale.set(normalizeKey(key), index.get(file)!);
 
   const used = new Set<number>();
   const packs: AudioPack[] = [];
-  const make = (id: string, title: string, idx: Iterable<number>): AudioPack | null => {
+  const bytesOf = (list: number[]) => list.reduce((n, i) => n + sizes[i], 0);
+  const make = (id: string, title: string, idx: Iterable<number>, maleIdx: Iterable<number>): AudioPack | null => {
     const list = [...new Set(idx)].sort((a, b) => a - b);
-    if (list.length === 0) return null;
-    return { id, title, idx: list, bytes: list.reduce((n, i) => n + sizes[i], 0) };
+    const extra = [...new Set(maleIdx)].filter((i) => !list.includes(i)).sort((a, b) => a - b);
+    if (list.length === 0 && extra.length === 0) return null;
+    return { id, title, idx: list, bytes: bytesOf(list), male: extra, maleBytes: bytesOf(extra) };
+  };
+  const lookup = (map: Map<string, number>, texts: Iterable<string>) => {
+    const out: number[] = [];
+    for (const t of texts) {
+      const i = map.get(normalizeKey(t));
+      if (i !== undefined) out.push(i);
+    }
+    return out;
   };
 
   for (const u of units) {
-    const hits: number[] = [];
-    for (const t of u.texts) {
-      const i = keyed.get(normalizeKey(t));
-      if (i !== undefined) hits.push(i);
-    }
-    const pack = make(u.id, u.title, hits);
+    const texts = [...u.texts];
+    const pack = make(
+      u.id,
+      u.title,
+      [...lookup(keyed, texts), ...lookup(keyedMale, u.speakerTexts ?? [])],
+      lookup(keyedMale, texts),
+    );
     if (pack) {
       packs.push(pack);
-      pack.idx.forEach((i) => used.add(i));
+      [...pack.idx, ...pack.male].forEach((i) => used.add(i));
     }
   }
+  const unusedDefault = [...new Set(keyed.values())].filter((i) => !used.has(i));
+  const unusedMale = [...new Set(keyedMale.values())].filter((i) => !used.has(i));
+  const storySpeaker = new Set(lookup(keyedMale, male.otherSpeakerTexts ?? []));
   const other = make(
     OTHER_PACK_ID,
     "Guide, dictionary and extras",
-    files.map((_, i) => i).filter((i) => !used.has(i)),
+    [...unusedDefault, ...unusedMale.filter((i) => storySpeaker.has(i))],
+    unusedMale,
   );
   if (other) packs.push(other);
 
-  return { files, sizes, packs, totalBytes: sizes.reduce((a, b) => a + b, 0) };
+  const base = new Set(packs.flatMap((p) => p.idx));
+  const baseIdx = [...base].sort((a, b) => a - b);
+  const maleIdx = [...new Set(packs.flatMap((p) => p.male))].filter((i) => !base.has(i)).sort((a, b) => a - b);
+  return { files, sizes, packs, baseIdx, maleIdx, totalBytes: bytesOf(baseIdx), maleBytes: bytesOf(maleIdx) };
 }
 
 /** "28.4 MB", "640 KB", "0 B". */

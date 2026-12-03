@@ -1,5 +1,6 @@
 // Browser-only helpers for downloaded audio (Cache Storage). The service worker serves these
 // clips (see public/sw.js); nothing here runs on the server.
+import { clipFromUrl } from "@/lib/audio-url";
 import { AUDIO_CACHE, audioUrl } from "./cache-names";
 
 export const cacheSupported = () => typeof window !== "undefined" && "caches" in window;
@@ -8,11 +9,10 @@ export const cacheSupported = () => typeof window !== "undefined" && "caches" in
 export async function listCachedClips(): Promise<Set<string>> {
   if (!cacheSupported() || !(await caches.has(AUDIO_CACHE))) return new Set();
   const cache = await caches.open(AUDIO_CACHE);
-  const prefix = "/audio/";
   const out = new Set<string>();
   for (const req of await cache.keys()) {
-    const p = new URL(req.url).pathname;
-    if (p.startsWith(prefix)) out.add(decodeURIComponent(p.slice(prefix.length)));
+    const file = clipFromUrl(req.url);
+    if (file) out.add(file);
   }
   return out;
 }
@@ -113,4 +113,16 @@ export async function countCachedLessons(): Promise<number | null> {
     for (const req of await cache.keys()) if (new URL(req.url).pathname.startsWith("/lesson/")) n++;
   }
   return n;
+}
+
+/** Stores a voice index file (/audio-index/...) with the downloaded clips, so the voice resolves clips offline after an update. */
+export async function saveVoiceIndex(url: string): Promise<void> {
+  try {
+    const cache = await caches.open(AUDIO_CACHE);
+    if (await cache.match(url)) return;
+    const res = await fetch(url);
+    if (res.ok) await cache.put(url, res);
+  } catch {
+    // best effort: the shell cache keeps its own copy
+  }
 }

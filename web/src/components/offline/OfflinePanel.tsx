@@ -7,6 +7,7 @@ import {
   downloadClips,
   listCachedClips,
   removeAllAudio,
+  saveVoiceIndex,
   requestPersistence,
   storageEstimate,
   type DownloadProgress,
@@ -14,6 +15,8 @@ import {
 import { formatBytes, packProgress, type AudioPackData } from "@/lib/offline/audio-packs";
 import { useOnline } from "@/lib/offline/hooks";
 import { swEnabled } from "@/lib/offline/register";
+import { useProgress } from "@/lib/progress";
+import { ensureVoice, voiceIndexUrl } from "@/lib/speech";
 
 const ALL = "all";
 
@@ -25,6 +28,9 @@ interface Running {
 /** Audio downloads (per unit or everything) and offline status. Data comes from the server page. */
 export function OfflinePanel({ data, lessonCount }: { data: AudioPackData; lessonCount: number }) {
   const online = useOnline();
+  // Male or Mix: the unit's male-voice clips are part of the download too.
+  const voiceChoice = useProgress().settings.voice;
+  const withMale = voiceChoice !== "female";
   const [cached, setCached] = useState<Set<string> | null>(null);
   const [running, setRunning] = useState<Running | null>(null);
   const [note, setNote] = useState("");
@@ -53,9 +59,19 @@ export function OfflinePanel({ data, lessonCount }: { data: AudioPackData; lesso
     };
   }, [refresh, running]);
 
-  const allIdx = data.files.map((_, i) => i);
-  const rows = [{ id: ALL, title: "All audio", idx: allIdx, bytes: data.totalBytes }, ...data.packs];
+  const allBytes = data.totalBytes + (withMale ? data.maleBytes : 0);
+  const allIdx = withMale ? [...data.baseIdx, ...data.maleIdx] : data.baseIdx;
+  const rows = [
+    { id: ALL, title: "All audio", idx: allIdx, bytes: allBytes },
+    ...data.packs.map((p) => ({
+      id: p.id,
+      title: p.title,
+      idx: withMale ? [...p.idx, ...p.male] : p.idx,
+      bytes: p.bytes + (withMale ? p.maleBytes : 0),
+    })),
+  ];
   const have = cached ?? new Set<string>();
+  const voiceLabel = voiceChoice === "male" ? "Male" : "Mix";
   const anyDownloaded = have.size > 0;
 
   async function start(id: string, idx: number[]) {
@@ -68,6 +84,14 @@ export function OfflinePanel({ data, lessonCount }: { data: AudioPackData; lesso
     const sizes = idx.map((i) => data.sizes[i]);
     setRunning({ id, progress: { done: 0, total: files.length, bytesDone: 0, bytesTotal: sizes.reduce((a, b) => a + b, 0) } });
     try {
+      // The male voice's index is kept with the clips, so it can pick them offline too.
+      if (withMale) {
+        const url = voiceIndexUrl("pradeep");
+        if (url) {
+          await ensureVoice("pradeep");
+          await saveVoiceIndex(url);
+        }
+      }
       const r = await downloadClips(files, sizes, {
         signal: ctl.signal,
         onProgress: (progress) => setRunning({ id, progress }),
@@ -114,9 +138,16 @@ export function OfflinePanel({ data, lessonCount }: { data: AudioPackData; lesso
           Audio for offline
         </h2>
         <p className="mt-1 font-semibold text-muted">
-          Spoken Bengali is not saved by default. Download a unit, or everything ({formatBytes(data.totalBytes)}), to hear
+          Spoken Bengali is not saved by default. Download a unit, or everything ({formatBytes(allBytes)}), to hear
           it without a connection.
         </p>
+        {data.maleBytes > 0 && (
+          <p className="mt-1 text-sm font-semibold text-muted" data-testid="offline-voice-note">
+            {withMale
+              ? `Sizes include the male voice (Settings → Voice is ${voiceLabel}); it adds ${formatBytes(data.maleBytes)} to everything. Dialogue and story lines are always saved in their speaker’s voice.`
+              : `Sizes are for the female voice. Choose Male or Mix in Settings → Voice to download the male voice as well (adds ${formatBytes(data.maleBytes)} for everything). Dialogue and story lines are always saved in their speaker’s voice.`}
+          </p>
+        )}
         {!online && <p className="mt-2 font-extrabold text-sun-dark">You are offline, so downloads are paused.</p>}
         {!supported && <p className="mt-2 font-extrabold text-accent-dark">This browser can’t store audio for offline use.</p>}
 

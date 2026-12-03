@@ -1,11 +1,14 @@
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
+import { audioUrl } from "./audio-url";
+import { AZURE_VOICES, castVoiceIn, DEFAULT_VOICE, parseCast, speakerKey, type Cast, type VoiceName } from "./cast";
 import { letterAudioKey, letterName } from "./letterNames";
 import { progressStore, type TtsSpeed, type VoiceChoice, TTS_RATES } from "./progress";
 
 // Bengali audio. Two sources, in order:
 //   1. Pre-generated clips (web/public/audio/*.mp3) listed in the manifest that
 //      next.config.ts inlines at build time (content/audio/manifest.json). Two recorded voices:
-//      "nabanita" (female, the default: the manifest's top-level `items`) and "pradeep" (male: `voices`).
+//      "nabanita" (female, the default: the manifest's top-level `items`, inlined) and "pradeep" (male:
+//      the manifest's `voices`, served as a static JSON under /audio-index/ and fetched only when needed).
 //   2. The browser's Web Speech API, only with a real Bengali voice.
 // Which recorded voice plays: a dialogue or story line uses its speaker's voice (content/audio/cast.json);
 // anything else follows Settings → Voice (female / male / mix). If the wanted voice has no clip for the
@@ -30,50 +33,83 @@ function loadManifest(): AudioManifest {
   }
 }
 
+export { AZURE_VOICES, DEFAULT_VOICE, parseCast, speakerKey, type VoiceName };
+
 const MANIFEST = loadManifest();
 
-/** The recorded voices. `nabanita` is the default voice. */
-export type VoiceName = "nabanita" | "pradeep";
-export const DEFAULT_VOICE: VoiceName = "nabanita";
-/** Azure voice behind each name (the key of the manifest's `voices` map for the non-default voice). */
-export const AZURE_VOICES: Record<VoiceName, string> = {
-  nabanita: "bn-BD-NabanitaNeural",
-  pradeep: "bn-BD-PradeepNeural",
-};
+/** Where each non-default voice's index lives (BL_AUDIO_VOICES, set by next.config.ts): { pradeep: { url, count } }. */
+function loadVoiceRefs(): Record<string, { url: string; count: number }> {
+  try {
+    return JSON.parse(process.env.BL_AUDIO_VOICES || "{}") as Record<string, { url: string; count: number }>;
+  } catch {
+    return {};
+  }
+}
+const VOICE_REFS = loadVoiceRefs();
+
+/** Indexes (text -> clip file) of the non-default voices that are in memory. */
+const loadedIndex = new Map<VoiceName, Record<string, string>>();
+// A manifest that still carries `voices` inline (tests, older builds) counts as already loaded.
+for (const name of ["pradeep"] as const) {
+  const inline = MANIFEST.voices[AZURE_VOICES[name]]?.items;
+  if (inline) loadedIndex.set(name, inline);
+}
+const inFlight = new Map<VoiceName, Promise<boolean>>();
+const indexListeners = new Set<() => void>();
+let indexVersion = 0;
 
 /** Clip file of a voice for a manifest key. The default voice is the manifest's top-level `items`. */
 function clipOf(key: string, voice: VoiceName): string | undefined {
-  return voice === DEFAULT_VOICE ? MANIFEST.items[key] : MANIFEST.voices[AZURE_VOICES[voice]]?.items?.[key];
+  return voice === DEFAULT_VOICE ? MANIFEST.items[key] : loadedIndex.get(voice)?.[key];
 }
 
 /** Number of recorded clips per voice shipped with this build. */
 export const recordedClipCounts: Record<VoiceName, number> = {
   nabanita: Object.keys(MANIFEST.items).length,
-  pradeep: Object.keys(MANIFEST.voices[AZURE_VOICES.pradeep]?.items ?? {}).length,
+  pradeep: Object.keys(MANIFEST.voices[AZURE_VOICES.pradeep]?.items ?? {}).length || VOICE_REFS.pradeep?.count || 0,
+};
+
+/** URL of a voice's index file, or undefined for the default voice / a voice with no clips. */
+export function voiceIndexUrl(voice: VoiceName): string | undefined {
+  return voice === DEFAULT_VOICE ? undefined : VOICE_REFS[voice]?.url;
+}
+
+/** True when the voice's clips are known now (default voice, or its index is in memory). */
+export const voiceReady = (voice: VoiceName) => voice === DEFAULT_VOICE || loadedIndex.has(voice);
+
+/**
+ * Loads a voice's index (once; kept in memory). Resolves true when the voice is ready, false when it has
+ * no index or the fetch failed (playback then falls back to the default voice). The service worker keeps
+ * the file with the other static assets, so after the first load this needs no network.
+ */
+export function ensureVoice(voice: VoiceName): Promise<boolean> {
+  if (voiceReady(voice)) return Promise.resolve(true);
+  const url = voiceIndexUrl(voice);
+  if (!url || typeof window === "undefined") return Promise.resolve(false);
+  let p = inFlight.get(voice);
+  if (!p) {
+    p = fetch(url)
+      .then((r) => (r.ok ? (r.json() as Promise<{ items?: Record<string, string> }>) : Promise.reject(new Error(`HTTP ${r.status}`))))
+      .then((j) => {
+        loadedIndex.set(voice, j.items && typeof j.items === "object" ? j.items : {});
+        indexVersion++;
+        indexListeners.forEach((l) => l());
+        return true;
+      })
+      .catch(() => false)
+      .finally(() => inFlight.delete(voice));
+    inFlight.set(voice, p);
+  }
+  return p;
+}
+
+const subscribeIndex = (cb: () => void) => {
+  indexListeners.add(cb);
+  return () => void indexListeners.delete(cb);
 };
 
 // ---------------------------------------------------------------------------
 // Cast: speaker -> voice (content/audio/cast.json, inlined by next.config.ts)
-
-interface Cast {
-  default: VoiceName;
-  speakers: Map<string, VoiceName>;
-}
-
-const isVoice = (v: unknown): v is VoiceName => v === "nabanita" || v === "pradeep";
-
-/** Same matching as content/scripts/gen-audio.mjs (speakerKey): case-insensitive, a trailing "(note)" ignored. */
-export const speakerKey = (s: string) =>
-  s.normalize("NFC").replace(/\s*\([^)]*\)\s*$/, "").trim().replace(/\s+/g, " ").toLowerCase();
-
-export function parseCast(raw: unknown): Cast {
-  const c = (raw ?? {}) as { default?: unknown; speakers?: unknown };
-  const speakers = new Map<string, VoiceName>();
-  if (c.speakers && typeof c.speakers === "object") {
-    for (const [label, v] of Object.entries(c.speakers)) if (isVoice(v) && speakerKey(label)) speakers.set(speakerKey(label), v);
-  }
-  return { default: isVoice(c.default) ? c.default : DEFAULT_VOICE, speakers };
-}
 
 function loadCast(): Cast {
   try {
@@ -87,7 +123,7 @@ const CAST = loadCast();
 
 /** The voice for a speaker label; unknown or missing labels get the default voice. */
 export function castVoice(speaker: string | undefined, cast: Cast = CAST): VoiceName {
-  return (speaker ? cast.speakers.get(speakerKey(speaker)) : undefined) ?? cast.default;
+  return castVoiceIn(cast, speaker);
 }
 
 /** "Mix": a fixed pick per text (FNV-1a hash, even/odd), so the same text always has the same voice. */
@@ -103,6 +139,19 @@ export function mixVoice(bn: string): VoiceName {
 /** The voice a learner's setting asks for (for text without a speaker). */
 export function voiceForChoice(choice: VoiceChoice, bn: string): VoiceName {
   return choice === "male" ? "pradeep" : choice === "mix" ? mixVoice(bn) : "nabanita";
+}
+
+/** Starts loading the voices that speakers (dialogue, reading, story lines) will need. Safe to call often. */
+export function prefetchSpeakerVoices(speakers: Iterable<string | undefined>): void {
+  for (const sp of speakers) {
+    const v = sp ? castVoice(sp) : DEFAULT_VOICE;
+    if (v !== DEFAULT_VOICE) void ensureVoice(v);
+  }
+}
+
+/** Starts loading the male voice when Settings → Voice is Male or Mix. */
+export function prefetchForChoice(choice: VoiceChoice): void {
+  if (choice !== "female") void ensureVoice("pradeep");
 }
 
 /** Same normalisation as content/scripts/gen-audio.mjs. */
@@ -191,7 +240,7 @@ function playClip(file: string, rate: number, onFail: () => void) {
   const s = synth();
   if (s && (s.speaking || s.pending)) s.cancel();
   a.pause();
-  const src = `/audio/${file}`;
+  const src = audioUrl(file);
   if (!a.src.endsWith(src)) a.src = src;
   a.currentTime = 0;
   a.playbackRate = rate;
@@ -318,8 +367,31 @@ function speakSynth(bn: string, rate: number) {
  * Uses a recorded clip when there is one (the speaker's voice, or the one chosen in Settings → Voice),
  * else a device Bengali voice. Returns false when neither is (or may become) available.
  */
-export function speak(bn: string, { slow = false, letter = false, speaker, onDevice }: SpeakOptions = {}): boolean {
+export function speak(bn: string, opts: SpeakOptions = {}): boolean {
   if (typeof window === "undefined") return false;
+  // The wanted voice's index is not in memory yet (not prefetched, e.g. the learner just picked Male):
+  // load it first (at most ~1.5 s), then play in that voice. Meanwhile report what can sound now.
+  const need = pendingVoice(bn, opts.letter ?? false, opts.speaker);
+  if (need) {
+    const now = resolveSpeech(bn, opts.letter ?? false, { speaker: opts.speaker }).file !== undefined || !!synth();
+    void Promise.race([ensureVoice(need), new Promise((r) => window.setTimeout(r, LOAD_WAIT_MS))]).then(() => speakNow(bn, opts));
+    return now;
+  }
+  return speakNow(bn, opts);
+}
+
+/** How long a tap waits for a voice index that is still loading before playing what is available. */
+const LOAD_WAIT_MS = 1500;
+
+/** The non-default voice this text wants whose index is not loaded yet (and can be), if any. */
+function pendingVoice(bn: string, letter: boolean, speaker?: string): VoiceName | undefined {
+  const k = audioKey(bn);
+  if (letter && letterName(k)) return undefined;
+  const want = speaker ? castVoice(speaker) : voiceForChoice(currentChoice(), k);
+  return want !== DEFAULT_VOICE && !voiceReady(want) && voiceIndexUrl(want) ? want : undefined;
+}
+
+function speakNow(bn: string, { slow = false, letter = false, speaker, onDevice }: SpeakOptions): boolean {
   const speed = progressStore.get().settings.ttsSpeed;
   const synthRate = TTS_RATES[speed] * (slow ? 0.7 : 1);
   const { file, text } = resolveSpeech(bn, letter, { speaker });
@@ -403,6 +475,14 @@ export function speakQueue(
       }, 100);
     });
   void (async () => {
+    // Make sure every speaker's voice is loaded before the first line (usually already prefetched).
+    const missing = lines
+      .map((l) => (typeof l === "string" ? undefined : l.speaker))
+      .map((sp) => (sp ? castVoice(sp) : DEFAULT_VOICE))
+      .filter((v) => !voiceReady(v) && voiceIndexUrl(v));
+    if (missing.length > 0) {
+      await Promise.race([Promise.all([...new Set(missing)].map(ensureVoice)), new Promise((r) => window.setTimeout(r, LOAD_WAIT_MS))]);
+    }
     for (let i = 0; i < lines.length && !stopped; i++) {
       onLine?.(i);
       const line = typeof lines[i] === "string" ? { bn: lines[i] as string, speaker: undefined } : (lines[i] as { bn: string; speaker?: string });
@@ -463,6 +543,11 @@ function useVoiceChoice(): VoiceChoice {
 export function useCanSpeak(bn: string, { letter = false, speaker }: { letter?: boolean; speaker?: string } = {}): AudioAvailability {
   const voice = useBengaliVoice();
   const choice = useVoiceChoice();
+  useSyncExternalStore(subscribeIndex, () => indexVersion, () => 0); // re-resolve once a voice index arrives
+  useEffect(() => {
+    if (speaker) prefetchSpeakerVoices([speaker]);
+    else if (!letter) prefetchForChoice(choice);
+  }, [speaker, letter, choice]);
   return resolveSpeech(bn, letter, { speaker, choice }).file ? "yes" : voice;
 }
 

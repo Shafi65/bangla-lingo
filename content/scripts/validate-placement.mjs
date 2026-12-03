@@ -6,7 +6,9 @@
 // Checks: schema; exactly one correct answer per item; every Bengali word is already in the
 // course (lexicon, assumed lists, lessons, plans); every audio / sentence / reading line has a
 // recorded clip; and that every adaptive path through the test has enough items per band,
-// score group and skill. Exit code 1 on any error.
+// score group and skill. Also the reading check (reading-probe.json, config readerProbe and
+// routes.heritageReader): passages, questions, the formal-word check and its made-up words.
+// Exit code 1 on any error.
 import fs from "node:fs";
 import path from "node:path";
 import { BENGALI, ROOT, blankOccurrences, readJson, rel, tokenize } from "./lib.mjs";
@@ -102,7 +104,9 @@ if (cfg) {
   if (!BLOCKS.includes(es.top?.block) || !Number.isInteger(es.top?.minTotal)) err("config earlyStop.top: block/minTotal missing");
   const sc = cfg.scoring ?? {};
   if (!(sc.passRatio > 0 && sc.passRatio <= 1) || !Number.isInteger(sc.minItems)) err("config scoring: passRatio (0..1] and minItems needed");
-  for (const [k, v] of Object.entries(cfg.routes ?? {})) for (const b of Object.values(v)) if (!BANDS.includes(b)) err(`config routes.${k}: bad band ${b}`);
+  for (const [k, v] of Object.entries(cfg.routes ?? {})) {
+    for (const [f, b] of Object.entries(v)) if (/(AtLeast|Below)$/.test(f) && typeof b === "string" && !BANDS.includes(b)) err(`config routes.${k}.${f}: bad band ${b}`);
+  }
   const qs = cfg.background?.questions ?? [];
   const qIds = new Set();
   for (const q of qs) {
@@ -272,6 +276,212 @@ if (cfg && !errors.some((e) => e.startsWith("config"))) {
   }
 }
 
+// ---------------------------------------------------------------- reading check (reading-probe.json)
+// Stricter than the bank: every real word must be a form in content/lexicon/ or an assumed list
+// (bridge, heritage-oral), with the lexicon's tr word by word. The everyday passage may use only
+// Section 1–2 / script words; the formal passage may add Reading-track words; neither may use
+// I-track-only words (the Reading track's own rule). Made-up words carry `fake: true` and must
+// not occur anywhere in the course content.
+let probeSummary = "";
+{
+  const probeFile = path.join(dir, "reading-probe.json");
+  const probe = fs.existsSync(probeFile) ? load("reading-probe.json") : undefined;
+  const rp = cfg?.readerProbe;
+  const hr = cfg?.routes?.heritageReader;
+  if (probe || rp || hr) {
+    const P = (m) => err(`reading-probe ${m}`);
+    if (!probe) P("file reading-probe.json missing (config has readerProbe / routes.heritageReader)");
+    if (!rp) P("config readerProbe missing");
+    if (!hr) P("config routes.heritageReader missing");
+    const qs = cfg?.background?.questions ?? [];
+    const isNum = (v) => typeof v === "number" && Number.isFinite(v);
+
+    // config
+    if (rp) {
+      const rules = rp.runWhen?.background;
+      if (!Array.isArray(rules) || !rules.length) P("config readerProbe.runWhen.background: list of rules needed");
+      for (const r of rules ?? []) {
+        if (!r || !Object.keys(r).length) P("config readerProbe.runWhen.background: empty rule");
+        for (const [qid, vals] of Object.entries(r ?? {})) {
+          const q = qs.find((x) => x.id === qid);
+          if (!q) P(`config readerProbe.runWhen.background: unknown question ${qid}`);
+          else for (const v of vals) if (!q.options.some((o) => o.id === v)) P(`config readerProbe.runWhen.background: ${qid} has no option ${v}`);
+        }
+      }
+      for (const k of ["listeningAtLeast", "readingAtLeast"]) if (!BANDS.includes(rp.runWhen?.[k])) P(`config readerProbe.runWhen.${k}: band needed`);
+      if (!(isNum(rp.timing?.maxPlausibleWpm) && rp.timing.maxPlausibleWpm > 0)) P("config readerProbe.timing.maxPlausibleWpm: positive number needed");
+      if (!(isNum(rp.timing?.maxReadSeconds) && rp.timing.maxReadSeconds > 0)) P("config readerProbe.timing.maxReadSeconds: positive number needed");
+      if (!(Number.isInteger(rp.passages?.minCorrectToCountRate) && rp.passages.minCorrectToCountRate >= 0)) P("config readerProbe.passages.minCorrectToCountRate: integer ≥ 0 needed");
+      if (!(isNum(rp.vocab?.notSureCredit) && rp.vocab.notSureCredit >= 0 && rp.vocab.notSureCredit <= 1)) P("config readerProbe.vocab.notSureCredit: 0..1 needed");
+      if (!(Number.isInteger(rp.vocab?.meaningCheckSample) && rp.vocab.meaningCheckSample >= 0)) P("config readerProbe.vocab.meaningCheckSample: integer ≥ 0 needed");
+    }
+    if (hr) {
+      for (const k of ["listeningAtLeast", "readingAtLeast"]) if (!BANDS.includes(hr[k])) P(`config routes.heritageReader.${k}: band needed`);
+      if (!(isNum(hr.formalWpmBelow) && hr.formalWpmBelow > 0)) P("config routes.heritageReader.formalWpmBelow: positive number needed");
+      if (!(isNum(hr.vocabScoreBelow) && hr.vocabScoreBelow > 0 && hr.vocabScoreBelow <= 1)) P("config routes.heritageReader.vocabScoreBelow: 0..1 needed");
+      const u = (course.units ?? []).find((x) => x.id === hr.startUnit);
+      if (!u) P(`config routes.heritageReader.startUnit ${hr.startUnit} is not in course.json`);
+      else if (u.strand !== "reading") P(`config routes.heritageReader.startUnit ${hr.startUnit} is not a Reading-track unit`);
+    }
+
+    // where each form comes from, and its transliteration(s)
+    const src = new Map(); // token -> Set of unit ids / assumed names
+    const trOf = new Map(); // token -> Set of tr words
+    const strip = (s) => s.normalize("NFC").replace(/[।॥?!,.;:"“”'‘’()—–]/g, " ").trim();
+    const addForm = (bn, tr, from) => {
+      if (typeof bn !== "string" || !BENGALI.test(bn)) return;
+      const b = tokenize(bn);
+      const t = typeof tr === "string" ? strip(tr).toLowerCase().split(/\s+/).filter(Boolean) : [];
+      b.forEach((w, i) => {
+        (src.get(w) ?? src.set(w, new Set()).get(w)).add(from);
+        if (t.length === b.length) (trOf.get(w) ?? trOf.set(w, new Set()).get(w)).add(t[i]);
+      });
+    };
+    for (const f of jsonIn(path.join(ROOT, "lexicon"))) {
+      const d = readJson(f);
+      for (const e of d.entries ?? []) addForm(e.bn, e.tr, `unit:${d.unit}`);
+    }
+    for (const f of jsonIn(path.join(ROOT, "assumed"))) {
+      const d = readJson(f);
+      for (const e of d.entries ?? []) addForm(e.bn, e.tr, `assumed:${d.name}`);
+    }
+    const units = new Map((course.units ?? []).map((u) => [u.id, u]));
+    // everyday: Sections 1–2 and the script track; formal: also the Reading track. Never I-track-only words.
+    const allowed = (kind, from) => {
+      if (from.startsWith("assumed:")) return true;
+      const u = units.get(from.slice(5));
+      if (!u) return true; // supplementary lexicon (family-extra), not in the course order
+      if (u.strand === "reading") return kind === "formal";
+      return u.level !== "intermediate";
+    };
+    const checkText = (where, t, kind) => {
+      const toks = tokenize(t.bn);
+      for (const w of toks) {
+        const from = src.get(w);
+        if (!from) P(`${where}: "${w}" is not a form in content/lexicon/ or an assumed list`);
+        else if (![...from].some((f) => allowed(kind, f)))
+          P(`${where}: "${w}" is only taught in ${[...from].map((f) => f.slice(5)).join(", ")} (${kind} text: ${kind === "formal" ? "Sections 1–2, script, Reading track" : "Sections 1–2 and script"} words only)`);
+      }
+      const trs = strip(t.tr).toLowerCase().split(/\s+/).filter(Boolean);
+      if (trs.length !== toks.length) P(`${where}: tr has ${trs.length} words, bn has ${toks.length}`);
+      else toks.forEach((w, i) => {
+        const ok = trOf.get(w);
+        if (ok && !ok.has(trs[i])) P(`${where}: tr "${trs[i]}" for "${w}" does not match the lexicon (${[...ok].join(" / ")})`);
+      });
+      return toks;
+    };
+    const checkChoice = (where, q) => {
+      if (!isStr(q.question)) P(`${where}: question missing`);
+      const o = q.options;
+      if (!Array.isArray(o) || o.length < 3 || o.length > 5 || !o.every(isStr)) return P(`${where}: 3–5 options needed`);
+      if (o.some((x) => BENGALI.test(x))) P(`${where}: options are English (the meaning, not the script)`);
+      if (new Set(o.map((x) => x.toLowerCase().trim())).size !== o.length) P(`${where}: options repeat`);
+      if (!Number.isInteger(q.answer) || q.answer < 0 || q.answer >= o.length) P(`${where}: answer index out of range`);
+    };
+
+    // all Bengali tokens anywhere in the course (a made-up word must not be one of them)
+    const everywhere = new Set(tokens);
+    const walkAll = (d) => {
+      for (const f of fs.readdirSync(d)) {
+        const p = path.join(d, f);
+        if (fs.statSync(p).isDirectory()) {
+          if (!["placement", "audio", "scripts"].includes(f)) walkAll(p);
+        } else if (f.endsWith(".json")) {
+          const stack = [readJson(p)];
+          while (stack.length) {
+            const o = stack.pop();
+            if (Array.isArray(o)) stack.push(...o);
+            else if (o && typeof o === "object") stack.push(...Object.values(o));
+            else if (typeof o === "string" && BENGALI.test(o)) for (const t of tokenize(o)) everywhere.add(t);
+          }
+        }
+      }
+    };
+    walkAll(ROOT);
+
+    if (probe) {
+      if (probe.version !== 1) P("version must be 1");
+      const ids = new Set();
+      const id = (where, v) => {
+        if (!isStr(v) || !/^rp-[a-z0-9-]+$/.test(v)) P(`${where}: id must look like rp-…`);
+        if (ids.has(v)) P(`${where}: duplicate id ${v}`);
+        ids.add(v);
+      };
+      const passages = Array.isArray(probe.passages) ? probe.passages : [];
+      const kinds = passages.map((p) => p.kind).sort().join(",");
+      if (kinds !== "everyday,formal") P(`passages: need exactly one "everyday" and one "formal" passage (got ${kinds || "none"})`);
+      const passageTokens = new Set();
+      const words = {};
+      for (const p of passages) {
+        const where = `passage ${p.id ?? "?"}`;
+        id(where, p.id);
+        if (!["everyday", "formal"].includes(p.kind)) P(`${where}: kind must be everyday or formal`);
+        if (!isStr(p.context)) P(`${where}: context (what the text is, in English) missing`);
+        if (p.sender !== undefined) {
+          if (!isBnText(p.sender)) P(`${where}: sender needs bn, tr, en`);
+          else checkText(`${where} sender`, p.sender, "everyday");
+        }
+        if (!Array.isArray(p.lines) || p.lines.length < 3 || p.lines.length > 14 || !p.lines.every(isBnText)) {
+          P(`${where}: 3–14 lines with bn, tr, en`);
+          continue;
+        }
+        let n = 0;
+        p.lines.forEach((l, i) => {
+          const toks = checkText(`${where} line ${i + 1}`, l, p.kind === "formal" ? "formal" : "everyday");
+          n += toks.length;
+          toks.forEach((t) => passageTokens.add(t));
+        });
+        words[p.kind] = n;
+        if (n < 50 || n > 100) P(`${where}: ${n} words (keep it about 60–90)`);
+        else if (n < 60 || n > 90) warn(`reading-probe ${where}: ${n} words (aim for 60–90)`);
+        const qsP = Array.isArray(p.questions) ? p.questions : [];
+        if (qsP.length < 2 || qsP.length > 5) P(`${where}: 2–5 questions needed`);
+        if (rp && qsP.length < (rp.passages?.minCorrectToCountRate ?? 0)) P(`${where}: fewer questions than readerProbe.passages.minCorrectToCountRate`);
+        qsP.forEach((q, i) => {
+          id(`${where} question ${i + 1}`, q.id);
+          checkChoice(`${where} question ${q.id ?? i + 1}`, q);
+        });
+      }
+
+      const vocab = Array.isArray(probe.vocab) ? probe.vocab : [];
+      const real = vocab.filter((v) => v.fake !== true);
+      const fakes = vocab.filter((v) => v.fake === true);
+      const bands = {};
+      for (const v of vocab) {
+        const where = `vocab ${v.id ?? "?"}`;
+        id(where, v.id);
+        if (v.fake !== undefined && v.fake !== true) P(`${where}: fake must be true or absent`);
+        if (!isBnText(v)) {
+          P(`${where}: bn, tr, en needed`);
+          continue;
+        }
+        const toks = tokenize(v.bn);
+        if (toks.length !== 1) P(`${where}: one word only`);
+        const w = toks[0];
+        if (v.fake === true) {
+          if (everywhere.has(w) || src.has(w)) P(`${where}: made-up word "${w}" is a real form in the course content`);
+          if (passageTokens.has(w)) P(`${where}: made-up word "${w}" appears in a passage`);
+          if (v.check || v.band) P(`${where}: a made-up word has no band and no meaning check`);
+          if (v.review !== "ok") warn(`reading-probe ${where}: made-up word "${w}" awaits native review (set "review": "ok" once a bn-BD speaker confirms it is not a word)`);
+        } else {
+          checkText(where, v, "formal");
+          if (!["high", "mid", "low"].includes(v.band)) P(`${where}: band must be high, mid or low`);
+          bands[v.band] = (bands[v.band] ?? 0) + 1;
+          if (!v.check) P(`${where}: meaning check (check.options, check.answer) missing`);
+          else checkChoice(`${where} check`, { question: "meaning", ...v.check });
+          if (passageTokens.has(w)) warn(`reading-probe ${where}: "${w}" also appears in a passage (primes the word check)`);
+        }
+      }
+      if (real.length < 6) P(`vocab: at least 6 real words needed (got ${real.length})`);
+      if (fakes.length < 3) P(`vocab: at least 3 made-up words needed (got ${fakes.length})`);
+      if (real.length !== 18 || fakes.length !== 6) warn(`reading-probe vocab: ${real.length} real + ${fakes.length} made-up (blueprint: 18 + 6)`);
+      for (const b of ["high", "mid", "low"]) if ((bands[b] ?? 0) !== real.length / 3) warn(`reading-probe vocab: ${bands[b] ?? 0} ${b}-frequency words (spread them evenly)`);
+      if (rp && rp.vocab?.meaningCheckSample > real.length) P("config readerProbe.vocab.meaningCheckSample is more than the real words");
+      probeSummary = `Reading check: passages ${Object.entries(words).map(([k, n]) => `${k} ${n} words`).join(", ")}; formal-word check ${real.length} real (${["high", "mid", "low"].map((b) => `${b} ${bands[b] ?? 0}`).join(", ")}) + ${fakes.length} made-up`;
+    }
+  }
+}
+
 // ---------------------------------------------------------------- report
 const table = {};
 for (const it of items) {
@@ -279,6 +489,7 @@ for (const it of items) {
   table[it.band][it.skill]++;
 }
 console.log(`Placement bank: ${items.length} items, ${paths} adaptive paths checked`);
+if (probeSummary) console.log(probeSummary);
 console.log(["band", ...SKILLS].map((s) => s.padEnd(15)).join(""));
 for (const b of BANDS) console.log([b, ...SKILLS.map((s) => String(table[b]?.[s] ?? 0))].map((s) => s.padEnd(15)).join(""));
 for (const w of warnings) console.log(`warning: ${w}`);

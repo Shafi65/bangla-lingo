@@ -15,4 +15,4 @@ export const shellCacheName = (buildId: string) => SHELL_PREFIX + sanitizeBuildI
 /** The script URL to register: one URL per build so a deploy always installs a fresh worker. */
 export const swUrl = (buildId: string) => `${SW_PATH}?b=${encodeURIComponent(sanitizeBuildId(buildId))}`;
 
-export const audioUrl = (file: string) => `/audio/${file}`;
+export { audioUrl } from "@/lib/audio-url";

@@ -40,6 +40,7 @@ export function Intro({ headingRef, onBegin }: { headingRef: RefObject<HTMLHeadi
 
       <ul className="flex flex-col gap-2 rounded-[var(--radius-card)] bg-surface p-4 font-semibold text-ink shadow-[var(--shadow-lift)]">
         <li>About 8 minutes, with listening and reading.</li>
+        <li>If you grew up hearing Bengali or understand it well, a short reading check follows (about 3 minutes).</li>
         <li>You can&apos;t fail. A wrong answer just tells us where to start.</li>
         <li>No hearts and no XP, and nothing counts against you.</li>
         <li>Stop whenever you like and you&apos;ll get a result from what you answered.</li>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { audioUrl } from "@/lib/audio-url";
 import { nativeWave, waveFromBuffer, type Wave } from "@/lib/speak/audio";
 import { itemKey, type SpeakItem } from "@/lib/speak/items";
 import { RATING_LABELS, useSpeakHistory, type Rating } from "@/lib/speak/history";
@@ -136,7 +137,7 @@ export function ShadowCard({
       stopPlayback();
       let a: HTMLAudioElement;
       if (which === "native") {
-        a = nativeAudio.current ??= new Audio(`/audio/${item.clip}`);
+        a = nativeAudio.current ??= new Audio(audioUrl(item.clip));
         a.playbackRate = slow ? SLOW_RATE : 1;
       } else {
         if (!urlRef.current) return;

@@ -8,6 +8,7 @@ import { recordExerciseResult } from "@/lib/memory";
 import { firstTryNeeded, testOutPassed, type TestOutInfo } from "@/lib/checkpoint";
 import { progressStore, todayXp } from "@/lib/progress";
 import { playSfx, preloadSfx } from "@/lib/sfx";
+import { prefetchForChoice, prefetchSpeakerVoices } from "@/lib/speech";
 import { readGame, recordGameEvent } from "@/lib/game/storage";
 import { boostActive, COMBO_EVERY } from "@/lib/game/engine";
 import type { Exercise, Lesson } from "@/lib/types";
@@ -114,6 +115,13 @@ function LessonRun({
   const runCoins = useRef(0);
 
   useEffect(() => preloadSfx(), []);
+  // Load the recorded voices this lesson will use (speaker lines; the male voice if chosen) before they are needed.
+  useEffect(() => {
+    prefetchForChoice(progressStore.get().settings.voice);
+    const speakers: (string | undefined)[] = [];
+    for (const e of lesson.exercises) if (e.type === "reading") for (const l of e.lines) speakers.push(l.speaker);
+    prefetchSpeakerVoices(speakers);
+  }, [lesson]);
 
   const [tipOpen, setTipOpen] = useState(false);
   const [footerRef, footerH] = useElementHeight<HTMLElement>(120);

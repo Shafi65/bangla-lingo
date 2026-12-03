@@ -176,3 +176,53 @@ describe("speak()", () => {
     delete (window as { speechSynthesis?: unknown }).speechSynthesis;
   });
 });
+
+describe("lazy male voice index", () => {
+  const URL_ = "/audio-index/pradeep.abc.json";
+  async function loadLazy() {
+    vi.resetModules();
+    vi.stubEnv("BL_AUDIO_MANIFEST", JSON.stringify({ voice: "bn-BD-NabanitaNeural", items: MANIFEST.items }));
+    vi.stubEnv("BL_AUDIO_VOICES", JSON.stringify({ pradeep: { url: URL_, count: 2 } }));
+    vi.stubEnv("BL_AUDIO_CAST", JSON.stringify(CAST));
+    vi.stubEnv("BL_LETTER_NAMES", "{}");
+    return import("../src/lib/speech");
+  }
+
+  it("is not in memory until asked for, then resolves male clips; fetched once", async () => {
+    const speech = await loadLazy();
+    const fetchMock = vi.fn(async () => new Response(JSON.stringify({ voice: P, items: { "আমি": "p-ami.mp3" } })));
+    vi.stubGlobal("fetch", fetchMock);
+    expect(speech.recordedClipCounts.pradeep).toBe(2);
+    expect(speech.voiceReady("pradeep")).toBe(false);
+    expect(speech.resolveClip("আমি", false, { choice: "male" })).toMatchObject({ file: "n-ami.mp3", voice: "nabanita" });
+    expect(fetchMock).not.toHaveBeenCalled();
+    await Promise.all([speech.ensureVoice("pradeep"), speech.ensureVoice("pradeep")]);
+    speech.prefetchSpeakerVoices(["Rafi"]);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledWith(URL_);
+    expect(speech.resolveClip("আমি", false, { choice: "male" })).toMatchObject({ file: "p-ami.mp3", voice: "pradeep" });
+    vi.unstubAllGlobals();
+  });
+
+  it("only fetches for Male/Mix or a male speaker, never for the default voice", async () => {
+    const speech = await loadLazy();
+    const fetchMock = vi.fn(async () => new Response(JSON.stringify({ items: {} })));
+    vi.stubGlobal("fetch", fetchMock);
+    speech.prefetchForChoice("female");
+    speech.prefetchSpeakerVoices(["Nadia", undefined, "Stranger"]);
+    expect(fetchMock).not.toHaveBeenCalled();
+    speech.prefetchSpeakerVoices(["Rafi"]);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    vi.unstubAllGlobals();
+  });
+
+  it("a failed fetch falls back to the default voice and can be retried", async () => {
+    const speech = await loadLazy();
+    vi.stubGlobal("fetch", vi.fn(async () => new Response("", { status: 500 })));
+    expect(await speech.ensureVoice("pradeep")).toBe(false);
+    expect(speech.resolveClip("আমি", false, { choice: "male" }).file).toBe("n-ami.mp3");
+    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify({ items: { "আমি": "p-ami.mp3" } }))));
+    expect(await speech.ensureVoice("pradeep")).toBe(true);
+    vi.unstubAllGlobals();
+  });
+});
