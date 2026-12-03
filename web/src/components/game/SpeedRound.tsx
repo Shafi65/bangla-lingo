@@ -9,7 +9,7 @@ import { CountUp } from "@/components/motion/CountUp";
 import { useReviewData } from "@/components/review/useReviewData";
 import { celebrate } from "@/lib/celebrate";
 import { matchPoints, multiplier, nextWord, SPEED_MIN_WORDS, SPEED_PAIRS, SPEED_SECONDS, speedPool } from "@/lib/game/speed";
-import { SPEED_DAILY_COINS } from "@/lib/game/engine";
+import { ARCADE_DAILY_COINS } from "@/lib/game/engine";
 import { recordGameEvent, useGame } from "@/lib/game/storage";
 import { coreMeaning } from "@/lib/review/session";
 import type { WordIndex } from "@/lib/review/targets";
@@ -272,7 +272,7 @@ export function SpeedRound({ words, index }: { words: ReviewWord[]; index: WordI
               </p>
             )}
             {result?.capped && (
-              <p className="text-sm font-bold text-muted">Today&apos;s speed-round coins are used up ({SPEED_DAILY_COINS}). Play for fun, or come back tomorrow.</p>
+              <p className="text-sm font-bold text-muted">Today&apos;s arcade coins are used up ({ARCADE_DAILY_COINS}). Play for fun, or come back tomorrow.</p>
             )}
             <div className="flex w-full max-w-sm flex-col gap-3">
               <button type="button" autoFocus onClick={start} className="btn btn-primary w-full">
