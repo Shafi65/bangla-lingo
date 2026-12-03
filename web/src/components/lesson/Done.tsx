@@ -35,6 +35,8 @@ export interface DoneSummary {
   goalReached?: number;
   /** XP was doubled by a review boost. */
   boosted?: boolean;
+  /** A slipped streak was earned back by this run (its length before today), or 0. */
+  earnedBack?: number;
 }
 
 const PETAL_COLORS = ["#006a4e", "#f42a41", "#ffb300", "#2f9e78"];
@@ -200,7 +202,9 @@ export function Done({
           >
             <FlameIcon />
           </motion.span>
-          {streakGrew
+          {summary.earnedBack
+            ? `Streak earned back: ${streak} days and counting`
+            : streakGrew
             ? streak === 1
               ? "Streak started: come back tomorrow for day 2"
               : `${streak}-day streak, up from ${streak - 1}`

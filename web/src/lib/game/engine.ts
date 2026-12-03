@@ -118,8 +118,15 @@ export interface GameState {
   /** Market days bought / used (each doubles the coins of one bazaar visit). */
   marketBought: number;
   marketUsed: number;
-  /** Set when a freeze has just saved the streak; shown once, then cleared. */
-  notice: { kind: "freeze-used"; days: number; day: string } | null;
+  /** Day a lost streak was last earned back (see lib/game/comeback.ts); null = never. */
+  earnBackDay: string | null;
+  /** Last day a weekend pass covers (inclusive); null = no pass bought. */
+  weekendUntil: string | null;
+  /**
+   * Set when freezes or a weekend pass have just saved the streak; shown once, then cleared.
+   * `days` = freezes used, `weekend` = days the weekend pass covered.
+   */
+  notice: { kind: "freeze-used"; days: number; day: string; weekend?: number } | null;
 }
 
 export const EMPTY_STATS: GameStats = Object.freeze({
@@ -153,6 +160,8 @@ export function emptyGame(): GameState {
     boostUntil: 0,
     marketBought: 0,
     marketUsed: 0,
+    earnBackDay: null,
+    weekendUntil: null,
   };
 }
 
@@ -204,8 +213,12 @@ export function sanitizeGame(v: unknown): GameState {
   g.boostUntil = count(v.boostUntil);
   g.marketBought = count(v.marketBought);
   g.marketUsed = Math.min(count(v.marketUsed), g.marketBought);
+  g.earnBackDay = isDay(v.earnBackDay) ? v.earnBackDay : null;
+  g.weekendUntil = isDay(v.weekendUntil) ? v.weekendUntil : null;
   if (isObj(v.notice) && v.notice.kind === "freeze-used" && isDay(v.notice.day)) {
-    g.notice = { kind: "freeze-used", days: Math.max(1, count(v.notice.days)), day: v.notice.day };
+    const weekend = count(v.notice.weekend);
+    const days = count(v.notice.days);
+    if (days || weekend) g.notice = { kind: "freeze-used", days, day: v.notice.day, ...(weekend ? { weekend } : {}) };
   }
   return g;
 }
@@ -229,7 +242,7 @@ export function setStreakGoal(g: GameState, target: number, today: string): Game
 
 // ------------------------------------------------------------------ shop
 
-export type ShopKind = "freeze" | "boost" | "market" | "lamp";
+export type ShopKind = "freeze" | "boost" | "market" | "lamp" | "weekend";
 
 export interface ShopItem {
   id: string;
@@ -243,10 +256,43 @@ export interface ShopItem {
 
 /** Minutes of doubled review XP a boost gives. */
 export const BOOST_MINUTES = 15;
+/** Days one weekend pass lasts (four weekends), and the most that can be banked ahead. */
+export const WEEKEND_PASS_DAYS = 28;
+export const WEEKEND_PASS_MAX_AHEAD = 56;
+export const WEEKEND_PASS_PRICE = 120;
+
+/** Local calendar day of an epoch-ms time, YYYY-MM-DD. */
+export function dayKeyAt(now: number): string {
+  const d = new Date(now);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+
+const dayNum = (key: string) => {
+  const [y, m, d] = key.split("-").map(Number);
+  return Math.round(Date.UTC(y, m - 1, d) / 86_400_000);
+};
+/** `key` moved by `n` days. */
+export function addDays(key: string, n: number): string {
+  const t = new Date((dayNum(key) + n) * 86_400_000);
+  return `${t.getUTCFullYear()}-${String(t.getUTCMonth() + 1).padStart(2, "0")}-${String(t.getUTCDate()).padStart(2, "0")}`;
+}
+/** Days from `a` to `b` (negative if `b` is earlier). */
+export const dayGap = (a: string, b: string) => dayNum(b) - dayNum(a);
+
+/** Days of weekend pass left after `today` (0 when none or expired). */
+export const weekendPassLeft = (g: GameState, today: string) =>
+  g.weekendUntil ? Math.max(0, dayGap(today, g.weekendUntil)) : 0;
 
 export const SHOP: readonly ShopItem[] = [
   { id: "freeze", kind: "freeze", title: "Streak freeze", body: "Covers one day you miss. Used by itself.", price: FREEZE_PRICE },
   { id: "boost", kind: "boost", title: "Review boost", body: `Double XP for practice sessions for ${BOOST_MINUTES} minutes.`, price: 40 },
+  {
+    id: "weekend-pass",
+    kind: "weekend",
+    title: "Weekend pass",
+    body: "For the next four weekends, a missed Saturday or Sunday won't break your streak. Freezes stay untouched.",
+    price: WEEKEND_PASS_PRICE,
+  },
   { id: "market-day", kind: "market", title: "Market day", body: "Your next bazaar visit pays double coins.", price: 30 },
   { id: "lamp-kantha", kind: "lamp", title: "Kantha red lamp", body: "A red streak flame, like kantha thread.", price: 80, color: "var(--color-accent)" },
   { id: "lamp-leaf", kind: "lamp", title: "Banana-leaf lamp", body: "A green streak flame.", price: 80, color: "var(--color-brand)" },
@@ -268,6 +314,9 @@ export function buy(g: GameState, id: string, now: number): ShopResult {
   if (!item) return { ok: false, reason: "unknown" };
   if (item.kind === "freeze" && freezesHeld(g) >= MAX_FREEZES) return { ok: false, reason: "full" };
   if (item.kind === "lamp" && g.owned.includes(id)) return { ok: false, reason: "owned" };
+  if (item.kind === "weekend" && weekendPassLeft(g, dayKeyAt(now)) > WEEKEND_PASS_MAX_AHEAD - WEEKEND_PASS_DAYS) {
+    return { ok: false, reason: "full" };
+  }
   if (coinBalance(g) < item.price) return { ok: false, reason: "coins" };
   const paid = { ...g, spent: { ...g.spent, [id]: (g.spent[id] ?? 0) + item.price } };
   switch (item.kind) {
@@ -280,6 +329,12 @@ export function buy(g: GameState, id: string, now: number): ShopResult {
       return { ok: true, state: { ...paid, marketBought: g.marketBought + 1 } };
     case "lamp":
       return { ok: true, state: { ...paid, owned: [...g.owned, id], lamp: id } };
+    case "weekend": {
+      // A second pass while one runs extends it; today counts as the first day.
+      const today = dayKeyAt(now);
+      const from = g.weekendUntil && g.weekendUntil >= today ? addDays(g.weekendUntil, 1) : today;
+      return { ok: true, state: { ...paid, weekendUntil: addDays(from, WEEKEND_PASS_DAYS - 1) } };
+    }
   }
 }
 
@@ -490,15 +545,19 @@ export function claimChest(g: GameState): { state: GameState; coins: number } {
   };
 }
 
-/** Record that `days` freezes were used to cover missed days. */
-export function spendFreezes(g: GameState, days: number, today: string): GameState {
+/**
+ * Record that `days` freezes were used to cover missed days (and `weekend` days were covered by the
+ * weekend pass, which costs nothing more).
+ */
+export function spendFreezes(g: GameState, days: number, today: string, weekend = 0): GameState {
   const n = Math.min(Math.max(0, Math.floor(days)), freezesHeld(g));
-  if (!n) return g;
+  const w = Math.max(0, Math.floor(weekend));
+  if (!n && !w) return g;
   return {
     ...g,
     freezesUsed: g.freezesUsed + n,
     stats: { ...g.stats, freezesSaved: g.stats.freezesSaved + n },
-    notice: { kind: "freeze-used", days: n, day: today },
+    notice: { kind: "freeze-used", days: n, day: today, ...(w ? { weekend: w } : {}) },
   };
 }
 
@@ -559,6 +618,8 @@ export function mergeGame(local: GameState, remote: GameState): GameState {
     boostUntil: Math.max(local.boostUntil, remote.boostUntil),
     marketBought,
     marketUsed: Math.min(Math.max(local.marketUsed, remote.marketUsed), marketBought),
+    earnBackDay: [local.earnBackDay, remote.earnBackDay].filter(isDay).sort().pop() ?? null,
+    weekendUntil: [local.weekendUntil, remote.weekendUntil].filter(isDay).sort().pop() ?? null,
     // A notice is for this device only.
     notice: local.notice,
   };

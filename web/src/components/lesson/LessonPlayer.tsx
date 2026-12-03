@@ -9,7 +9,8 @@ import { firstTryNeeded, testOutPassed, type TestOutInfo } from "@/lib/checkpoin
 import { progressStore, todayXp } from "@/lib/progress";
 import { playSfx, preloadSfx } from "@/lib/sfx";
 import { prefetchForChoice, prefetchSpeakerVoices } from "@/lib/speech";
-import { readGame, recordGameEvent } from "@/lib/game/storage";
+import { EARN_BACK_COINS } from "@/lib/game/comeback";
+import { readGame, recordGameEvent, redeemEarnBack } from "@/lib/game/storage";
 import { boostActive, COMBO_EVERY } from "@/lib/game/engine";
 import type { Exercise, Lesson } from "@/lib/types";
 import { BnText } from "@/components/BnText";
@@ -196,6 +197,8 @@ function LessonRun({
       const boosted = mode === "practice" && boostActive(readGame(), Date.now());
       const xp = ((mode === "practice" ? XP_PRACTICE : XP_COMPLETE) + firstTry * XP_PER_FIRST_TRY) * (boosted ? 2 : 1);
       const accuracy = total ? firstTry / total : 1;
+      // A streak that slipped in the last 48 hours comes back with today's first finished run.
+      const earnedBack = redeemEarnBack();
       const before = progressStore.get();
       const xpBefore = todayXp(before);
       const after =
@@ -213,7 +216,8 @@ function LessonRun({
         goalJustMet: xpBefore < after.settings.dailyGoal && todayXp(after) >= after.settings.dailyGoal,
         streak: after.streak,
         streakGrew,
-        coins: runCoins.current + (game?.coins ?? 0),
+        coins: runCoins.current + (game?.coins ?? 0) + (earnedBack ? EARN_BACK_COINS : 0),
+        earnedBack,
         questsDone: game?.questsDone ?? [],
         freeFreeze: game?.freeFreeze ?? false,
         bestCombo,

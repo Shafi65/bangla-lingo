@@ -136,3 +136,15 @@ test("the letter sky offers a review of flickering letters", async ({ page }) =>
   await page.getByRole("button", { name: /light the sky \(1 flickering\)/i }).click();
   await expect(page.getByRole("button", { name: /^check$/i })).toBeVisible();
 });
+
+test("the shop sells a weekend pass", async ({ page }) => {
+  await seed(page, {
+    [GAME_KEY]: { v: 1, coinsEarned: 200, spent: {}, freezesEarned: 0, freezesUsed: 0, lastFreeFreezeDay: null, today: null, stats: {}, notice: null },
+  });
+  await page.goto("/shop");
+  const card = page.getByRole("listitem").filter({ has: page.getByRole("heading", { name: "Weekend pass" }) });
+  await card.getByRole("button", { name: /buy/i }).click();
+  await expect(card.getByText(/^Active: 28 days left$/)).toBeVisible();
+  const game = await read(page, GAME_KEY);
+  expect(game.weekendUntil).toBe(daysAgo(-27));
+});
