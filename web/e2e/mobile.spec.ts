@@ -16,6 +16,7 @@ const PAGES = [
   "/translate",
   "/profile",
   "/settings",
+  "/credits",
   "/welcome",
   "/placement",
   "/offline",
