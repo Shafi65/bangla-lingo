@@ -315,12 +315,13 @@ export function StreakCard({ className = "" }: { className?: string }) {
 export function FreezeNotice() {
   const g = useGame();
   const n = g.notice?.kind === "freeze-used" ? g.notice.days : 0;
+  const w = g.notice?.kind === "freeze-used" ? (g.notice.weekend ?? 0) : 0;
   useEffect(() => {
-    if (n) playSfx("freeze");
-  }, [n]);
+    if (n || w) playSfx("freeze");
+  }, [n, w]);
   return (
     <AnimatePresence>
-      {n > 0 && (
+      {n + w > 0 && (
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
@@ -330,7 +331,7 @@ export function FreezeNotice() {
         >
           <FreezeIcon size={26} />
           <span className="flex-1">
-            {n === 1 ? "A streak freeze covered the day you missed." : `${n} streak freezes covered the days you missed.`} Your streak is safe.
+            {freezeNoticeText(n, w)}
           </span>
           <button type="button" onClick={dismissNotice} className="min-h-11 rounded-xl px-3 font-extrabold hover:bg-surface/60">
             OK
@@ -353,4 +354,19 @@ export function CoinBadge() {
       </motion.span>
     </span>
   );
+}
+
+/** What covered the missed days: freezes, the weekend pass, or both. */
+export function freezeNoticeText(freezes: number, weekend: number): string {
+  const pass = weekend === 1 ? "Your weekend pass covered the day you missed" : `Your weekend pass covered ${weekend} weekend days`;
+  const frz = freezes === 1 ? "a streak freeze" : `${freezes} streak freezes`;
+  const lead =
+    weekend && freezes
+      ? `${pass}, and ${frz} covered the rest.`
+      : weekend
+        ? `${pass}.`
+        : freezes === 1
+          ? "A streak freeze covered the day you missed."
+          : `${freezes} streak freezes covered the days you missed.`;
+  return `${lead} Your streak is safe.`;
 }

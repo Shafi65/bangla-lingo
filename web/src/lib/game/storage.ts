@@ -1,7 +1,8 @@
 // Browser storage for the game layer (coins, freezes, quests) plus the actions the UI calls.
 // Signed-in learners sync it through the user_features document (lib/sync/adapters.ts).
 import { useSyncExternalStore } from "react";
-import { freezePlan, localDateKey, progressStore, type ProgressState } from "../progress";
+import { localDateKey, progressStore, type ProgressState } from "../progress";
+import { coverPlan, EARN_BACK_COINS, earnBackOffer } from "./comeback";
 import {
   applyEvent,
   buy,
@@ -10,7 +11,6 @@ import {
   emptyGame,
   ensureToday,
   equipLamp,
-  freezesHeld,
   setStreakGoal,
   sanitizeGame,
   spendFreezes,
@@ -117,17 +117,37 @@ export function commitToStreak(target: number, today = localDateKey()): void {
 }
 
 /**
- * If the learner missed days and holds enough freezes, spend them so the streak survives. Called
- * when the app opens. Returns how many were used.
+ * If the learner missed days and the weekend pass plus held freezes cover them all, use them so the
+ * streak survives. Called when the app opens. Returns how many days were covered.
  */
 export function applyStreakFreezes(today = localDateKey()): number {
   try {
     const g = readGame();
-    const days = freezePlan(progressStore.get(), freezesHeld(g), today);
+    const plan = coverPlan(progressStore.get(), g, today);
+    if (plan.uncovered.length) return 0;
+    const days = [...plan.weekend, ...plan.freeze];
     if (!days.length) return 0;
     progressStore.freezeDays(days);
-    writeGame(spendFreezes(g, days.length, today));
+    writeGame(spendFreezes(g, plan.freeze.length, today, plan.weekend.length));
     return days.length;
+  } catch {
+    return 0;
+  }
+}
+
+/**
+ * Earn back a streak that slipped (see earnBackOffer): call just before today's first lesson or
+ * practice is recorded, so the missed days are bridged before the streak would restart at 1.
+ * Returns the streak that was restored, or 0.
+ */
+export function redeemEarnBack(today = localDateKey()): number {
+  try {
+    const g = readGame();
+    const offer = earnBackOffer(progressStore.get(), g, today);
+    if (!offer) return 0;
+    progressStore.freezeDays(offer.days);
+    writeGame({ ...g, earnBackDay: today, coinsEarned: g.coinsEarned + EARN_BACK_COINS });
+    return offer.streak;
   } catch {
     return 0;
   }

@@ -180,3 +180,41 @@ test("a small typo in a typed answer counts as right and shows the correct spell
   await expect(status).toContainText(target!);
   await page.screenshot({ path: "node_modules/.cache/typo-feedback.png" });
 });
+
+test("a slipped streak is earned back by finishing a lesson, with a coach line", async ({ page }) => {
+  const key = (n: number) => {
+    const d = new Date();
+    d.setDate(d.getDate() - n);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  };
+  await page.addInitScript(
+    ([last]) => {
+      if (sessionStorage.getItem("e2e-seeded")) return;
+      sessionStorage.setItem("e2e-seeded", "1");
+      localStorage.setItem("banglalingo.onboarding.v1", JSON.stringify({ version: 1, completed: true, skipped: false, reason: "travel" }));
+      localStorage.setItem(
+        "banglalingo.progress.v1",
+        JSON.stringify({ version: 1, xp: 200, streak: 12, lastActiveDate: last, completed: {}, daily: { [last]: 20 }, settings: {} }),
+      );
+    },
+    [key(2)],
+  );
+  await page.goto("/");
+  const line = page.getByTestId("comeback-line");
+  await expect(line).toHaveAttribute("data-kind", "earn-back");
+  await expect(line).toContainText("Your 12-day streak slipped");
+
+  await startLesson(page);
+  for (const ex of lesson.exercises) {
+    await answerCorrectly(page, ex);
+    await page.getByRole("button", { name: /^check$/i }).click();
+    await expect(page.getByRole("status")).toBeVisible();
+    await page.getByRole("button", { name: /^continue$/i }).click();
+  }
+  await expect(page.getByRole("heading", { name: /lesson complete/i })).toBeVisible();
+  await expect(page.getByText("Streak earned back: 13 days and counting")).toBeVisible();
+  await expect(page.getByTestId("coach-line")).toContainText("one less phrase to fumble in Dhaka");
+  const after = await page.evaluate(() => JSON.parse(localStorage.getItem("banglalingo.progress.v1")!));
+  expect(after.streak).toBe(13);
+  expect(after.frozen).toEqual([key(1)]);
+});
