@@ -1,7 +1,8 @@
 # Third-party notices
 
-Code and designs from other projects that BanglaLingo adapts (npm dependencies carry their own
-licence files in `node_modules`). Every item here allows commercial use.
+Full licence texts for code and designs that BanglaLingo adapts. The credit list for everything
+third-party (fonts, libraries, services, imported material) is `content/sources/app-credits.json`,
+shown in the app at `/credits`. Every item allows commercial use.
 
 ## word pluck — game design for Word rain
 
