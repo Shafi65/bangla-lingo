@@ -6,6 +6,8 @@ import { useEffect, type ComponentType, type ReactNode } from "react";
 import { applyStreakFreezes } from "@/lib/game/storage";
 import { CoinBadge } from "./game/GamePanel";
 import { BookIcon, GearIcon, GuideIcon, PathIcon, RepeatIcon, SearchBookIcon } from "./icons";
+import { setReviewBadge } from "@/lib/install";
+import { useInstalled } from "@/lib/offline/hooks";
 import { useDueCount } from "@/lib/review";
 import { TranslateIcon } from "./translate/TranslateIcon";
 import { Logo } from "./Logo";
@@ -71,6 +73,11 @@ export function AppShell({
 }) {
   const pathname = usePathname();
   const due = useDueCount();
+  const installed = useInstalled();
+  // Reviews due, on the installed app's icon (where the platform supports badges).
+  useEffect(() => {
+    if (installed) setReviewBadge(due);
+  }, [installed, due]);
   // Spend held streak freezes on days missed since the last visit (idempotent).
   useEffect(() => {
     applyStreakFreezes();
