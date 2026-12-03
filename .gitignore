@@ -7,3 +7,5 @@ out/
 *.log
 # Letter-name audition clips (npm run gen:audio:audition), local only
 /audio-audition/
+# Raw downloaded source datasets/files (too large to commit)
+research/staging/raw/
