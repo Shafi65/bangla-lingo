@@ -15,7 +15,7 @@ import { ROOT } from "./lib.mjs";
 export const LIBRARY_KINDS = ["stories", "words", "audio", "media"];
 export const CREATOR_ROLES = ["author", "illustrator", "translator", "reader", "photographer", "compiler", "designer", "editor"];
 export const VARIETIES = ["bd", "in", "both"];
-const APP_CREDIT_KINDS = ["font", "model", "service", "data"];
+const APP_CREDIT_KINDS = ["font", "library", "model", "service", "data"];
 const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 /**

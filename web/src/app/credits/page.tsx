@@ -43,7 +43,7 @@ export default function CreditsPage() {
         )}
 
         <section className="card p-5" data-testid="credits-app">
-          <h2 className="text-lg font-black">Fonts and services</h2>
+          <h2 className="text-lg font-black">Fonts, libraries and services</h2>
           <ul className="mt-2 flex flex-col gap-3">
             {app.map((c) => {
               const lic = c.licence ? licences.get(c.licence) : undefined;

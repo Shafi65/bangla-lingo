@@ -52,7 +52,7 @@ export interface LibraryCredit {
 
 export interface AppCredit {
   id: string;
-  kind: "font" | "model" | "service" | "data";
+  kind: "font" | "library" | "model" | "service" | "data";
   title: string;
   creators?: Creator[];
   url: string;

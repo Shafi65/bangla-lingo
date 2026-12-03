@@ -5,7 +5,12 @@
       "id": "font-noto-sans-bengali",
       "kind": "font",
       "title": "Noto Sans Bengali",
-      "creators": [{ "name": "The Noto Project Authors", "role": "designer" }],
+      "creators": [
+        {
+          "name": "The Noto Project Authors",
+          "role": "designer"
+        }
+      ],
       "url": "https://github.com/notofonts/bengali",
       "licence": "OFL-1.1"
     },
@@ -13,14 +18,47 @@
       "id": "font-nunito",
       "kind": "font",
       "title": "Nunito",
-      "creators": [{ "name": "The Nunito Project Authors", "role": "designer" }],
+      "creators": [
+        {
+          "name": "The Nunito Project Authors",
+          "role": "designer"
+        }
+      ],
       "url": "https://github.com/googlefonts/nunito",
       "licence": "OFL-1.1"
     },
     {
+      "id": "lib-harfbuzzjs",
+      "kind": "library",
+      "title": "harfbuzzjs",
+      "creators": [
+        {
+          "name": "The HarfBuzz project",
+          "role": "author"
+        }
+      ],
+      "url": "https://github.com/harfbuzz/harfbuzzjs",
+      "licence": "MIT",
+      "note": "Shapes Bengali text on share cards."
+    },
+    {
+      "id": "lib-bn-unicode-normalizer",
+      "kind": "library",
+      "title": "bnUnicodeNormalizer (rules adapted)",
+      "creators": [
+        {
+          "name": "Nazmuddoha Ansary",
+          "role": "author"
+        }
+      ],
+      "url": "https://github.com/mnansary/bnUnicodeNormalizer",
+      "licence": "MIT",
+      "note": "Some of its rules are used to compare typed Bengali answers."
+    },
+    {
       "id": "service-azure-tts",
       "kind": "service",
-      "title": "Microsoft Azure Text to Speech (voice bn-BD Nabanita)",
+      "title": "Microsoft Azure Text to Speech (voices bn-BD Nabanita and Pradeep)",
       "note": "All recorded audio is computer-generated.",
       "url": "https://learn.microsoft.com/azure/ai-services/speech-service/"
     },
