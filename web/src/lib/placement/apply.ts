@@ -15,6 +15,8 @@ export interface StoredPlacement {
   levels: Record<Group, Band | null>;
   answered: number;
   background: Background;
+  /** Reading-check figures, when it ran (kept to recalibrate the estimated thresholds). */
+  reader?: { everydayWpm: number | null; formalWpm: number | null; vocabScore: number | null };
 }
 
 /** Parse a stored blob; anything malformed is null. */
@@ -38,6 +40,8 @@ export function readStoredPlacement(): StoredPlacement | null {
   }
 }
 
+const roundOrNull = (n: number | null | undefined) => (n === null || n === undefined ? null : Math.round(n));
+
 export function toStored(p: Placement, bg: Background, accepted: boolean, now = new Date()): StoredPlacement {
   const levels = Object.fromEntries(p.groups.map((g) => [g.group, g.level])) as Record<Group, Band | null>;
   return {
@@ -49,6 +53,15 @@ export function toStored(p: Placement, bg: Background, accepted: boolean, now = 
     levels,
     answered: p.answered,
     background: bg,
+    ...(p.reader
+      ? {
+          reader: {
+            everydayWpm: roundOrNull(p.reader.everyday?.rate),
+            formalWpm: roundOrNull(p.reader.formal?.rate),
+            vocabScore: p.reader.vocab.score === null ? null : Math.round(p.reader.vocab.score * 100) / 100,
+          },
+        }
+      : {}),
   };
 }
 

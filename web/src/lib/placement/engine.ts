@@ -6,11 +6,14 @@
 //   routing  7 items, everyone          -> block A / B / C by routing score
 //   block    9 items (3 L, 3 R, 3 G)     -> final band by routing + block total (out of 16)
 //   final    9 items (3 L, 3 R, 3 G)
+//   [reading check: two timed passages + a formal-word check (reader.ts), only for learners who
+//    read the script and grew up hearing Bengali or listened well]
 // Early stop: a very low routing score with no listening right ends the test; a perfect
 // routing + block C ends it at the top. The background answers only decide whether the
-// script check runs; they never change a score.
+// script check and the reading check run; they never change a score.
 import {
   BANDS,
+  type StopReason,
   GROUPS,
   SKILLS,
   type AnswerRecord,
@@ -25,10 +28,12 @@ import {
   type PlacementConfig,
   type PlacementItem,
   type PlacementUnit,
+  type ReaderProbe,
   type SessionState,
   type Slot,
   type StageId,
 } from "./types";
+import { initReader, readerFinished, readerSignals, shouldRunReader, stepReader, summarizeReader, type ReaderInput } from "./reader";
 
 export const bandIndex = (b: Band | null | undefined): number => (b ? BANDS.indexOf(b) : -1);
 
@@ -123,13 +128,27 @@ function enterStage(
   return ids.length ? next : advance(next, bank, cfg);
 }
 
+/** The background matches one of the reading check's background rules (grew up hearing Bengali). */
+export function readerByBackground(bg: Background, cfg: PlacementConfig): boolean {
+  return (cfg.readerProbe?.runWhen.background ?? []).some((r) => matchesRule(bg, r));
+}
+
 export function createSession(bank: ItemBank, cfg: PlacementConfig, bg: Background, seed: number): SessionState {
-  const empty: SessionState = { seed, stage: "routing", queue: [], index: 0, answers: [], used: [], fallbacks: 0 };
+  const empty: SessionState = {
+    seed,
+    stage: "routing",
+    queue: [],
+    index: 0,
+    answers: [],
+    used: [],
+    fallbacks: 0,
+    ...(readerByBackground(bg, cfg) ? { readerByBackground: true } : {}),
+  };
   return enterStage(empty, firstStage(bg, cfg), "A0", bank, cfg);
 }
 
 export function currentItem(s: SessionState, bank: ItemBank): PlacementItem | undefined {
-  if (s.stage === "done") return undefined;
+  if (s.stage === "done" || s.stage === "reader") return undefined;
   const id = s.queue[s.index];
   return bank.items.find((i) => i.id === id);
 }
@@ -149,6 +168,21 @@ export function finalBandFor(block: BlockId, total: number, cfg: PlacementConfig
   return (cuts.find((c) => total <= c.maxTotal) ?? cuts[cuts.length - 1]).band;
 }
 
+/** Levels of listening and reading from the answers so far. */
+function levelsOf(answers: readonly AnswerRecord[], cfg: PlacementConfig) {
+  const g = scoreAnswers(answers, cfg);
+  const lv = (x: Group) => g.find((r) => r.group === x)?.level ?? null;
+  return { listening: lv("listening"), reading: lv("reading") };
+}
+
+/** The adaptive stages are over: run the reading check if it applies, else finish. */
+function finishAdaptive(s: SessionState, reason: StopReason, bank: ItemBank, cfg: PlacementConfig): SessionState {
+  const done: SessionState = { ...s, stage: "done", queue: [], index: 0, stopReason: reason };
+  if (reason === "early-bottom" || !shouldRunReader(levelsOf(s.answers, cfg), !!s.readerByBackground, cfg.readerProbe, bank.reader)) return done;
+  const reader = initReader(bank.reader as ReaderProbe, rng(s.seed + 104729));
+  return { ...s, stage: "reader", queue: [], index: 0, reader, pendingStop: reason };
+}
+
 /** Move past the end of the current stage. */
 function advance(s: SessionState, bank: ItemBank, cfg: PlacementConfig): SessionState {
   switch (s.stage) {
@@ -158,7 +192,7 @@ function advance(s: SessionState, bank: ItemBank, cfg: PlacementConfig): Session
       const r = correctIn(s.answers, "routing");
       const bottom = cfg.earlyStop.bottom;
       if (r <= bottom.maxRoutingCorrect && correctIn(s.answers, "routing", "listening") <= bottom.maxRoutingListeningCorrect) {
-        return { ...s, stage: "done", queue: [], index: 0, stopReason: "early-bottom" };
+        return finishAdaptive(s, "early-bottom", bank, cfg);
       }
       const block = blockFor(r, cfg);
       return enterStage({ ...s, block }, "block", cfg.stages.blocks[block].band, bank, cfg);
@@ -168,13 +202,13 @@ function advance(s: SessionState, bank: ItemBank, cfg: PlacementConfig): Session
       const block = s.block ?? "A";
       const top = cfg.earlyStop.top;
       if (block === top.block && total >= top.minTotal) {
-        return { ...s, stage: "done", queue: [], index: 0, stopReason: "early-top" };
+        return finishAdaptive(s, "early-top", bank, cfg);
       }
       const finalBand = finalBandFor(block, total, cfg);
       return enterStage({ ...s, finalBand }, "final", finalBand, bank, cfg);
     }
     case "final":
-      return { ...s, stage: "done", queue: [], index: 0, stopReason: "complete" };
+      return finishAdaptive(s, "complete", bank, cfg);
     default:
       return s;
   }
@@ -189,7 +223,7 @@ export function answerCurrent(
   skipped = false,
 ): SessionState {
   const item = currentItem(s, bank);
-  if (!item || s.stage === "done") return s;
+  if (!item || s.stage === "done" || s.stage === "reader") return s;
   const rec: AnswerRecord = {
     itemId: item.id,
     band: item.band,
@@ -203,15 +237,43 @@ export function answerCurrent(
   return next.index < next.queue.length ? next : advance(next, bank, cfg);
 }
 
-/** The learner chose to stop: keep what they answered. */
+/** The current step of the reading check, if it is running. */
+export function currentReaderStep(s: SessionState) {
+  return s.stage === "reader" && s.reader ? s.reader.steps[s.reader.index] : undefined;
+}
+
+/** Record an input for the current reading-check step; finishes the session after the last one. */
+export function answerReader(s: SessionState, bank: ItemBank, cfg: PlacementConfig, input: ReaderInput): SessionState {
+  if (s.stage !== "reader" || !s.reader || !bank.reader || !cfg.readerProbe) return s;
+  // Re-derived per step so the meaning-check sample depends only on the seed and the answers.
+  const reader = stepReader(s.reader, bank.reader, cfg.readerProbe, input, rng(s.seed + 15485863));
+  if (!readerFinished(reader)) return { ...s, reader };
+  return { ...s, reader, stage: "done", stopReason: s.pendingStop ?? "complete" };
+}
+
+/**
+ * The learner chose to stop: keep what they answered. Stopping during the reading check keeps
+ * the adaptive result whole (not partial); the reading check is marked stopped.
+ */
 export function stopSession(s: SessionState): SessionState {
-  return s.stage === "done" ? s : { ...s, stage: "done", queue: [], index: 0, stopReason: "user" };
+  if (s.stage === "done") return s;
+  if (s.stage === "reader" && s.reader) {
+    return { ...s, stage: "done", reader: { ...s.reader, stopped: true }, stopReason: s.pendingStop ?? "complete" };
+  }
+  return { ...s, stage: "done", queue: [], index: 0, stopReason: "user" };
 }
 
 /** Rough progress for the UI: answered and expected total (shrinks or ends with early stops). */
 export function progressOf(s: SessionState, cfg: PlacementConfig): { answered: number; expected: number } {
-  const answered = s.answers.length;
+  const answered = s.answers.length + (s.reader?.index ?? 0);
   if (s.stage === "done") return { answered, expected: answered };
+  if (s.stage === "reader") {
+    const r = s.reader;
+    if (!r) return { answered, expected: answered };
+    const words = r.steps.filter((x) => x.kind === "vocab").length;
+    const checks = r.checksAdded ? 0 : Math.min(cfg.readerProbe?.vocab.meaningCheckSample ?? 0, words);
+    return { answered, expected: answered + (r.steps.length - r.index) + checks };
+  }
   const later: Record<StageId, number> = {
     script: cfg.stages.routing.slots.length + 2 * cfg.stages.blockSlots.length,
     routing: 2 * cfg.stages.blockSlots.length,
@@ -340,13 +402,53 @@ function lessonsBefore(
 }
 
 /**
- * Turn answers into a placement. Routes (from the blueprint):
+ * Turn answers into a placement. Routes, checked in this order:
+ *  - heritage reader: listening ≥ A2b, reading ≥ A1, and the reading check showed slow formal
+ *    reading OR a low formal-word score            -> Reading track (r01); the main-path result is
+ *    kept as the alternative and its marked lessons are still marked (see placeLearner)
  *  - grammar ≥ A2b and reading ≥ A2a                  -> intermediate track
  *  - listening ≥ A2a but reading below A1             -> fast lane: alphabet first, easier main units marked done
  *  - otherwise the band after min(reading, grammar)   -> that band's first unit
  *  - nothing passed: Unit 1, or the alphabet if they said they can't read yet and the script check didn't show otherwise
  */
 export function placeLearner(
+  s: Pick<SessionState, "answers" | "stopReason" | "reader">,
+  bg: Background,
+  units: readonly PlacementUnit[],
+  cfg: PlacementConfig,
+  probe?: ReaderProbe,
+): Placement {
+  // Placement never marks a Reading-track lesson done, whatever the route.
+  const readingLessons = new Set(units.filter((u) => u.strand === "reading").flatMap((u) => u.lessons));
+  const main = placeMain(s, bg, units, cfg);
+  const base: Placement = { ...main, completeLessonIds: main.completeLessonIds.filter((id) => !readingLessons.has(id)) };
+  if (!s.reader || !probe || !cfg.readerProbe) return base;
+  const reader = summarizeReader(s.reader, probe, cfg.readerProbe);
+  const withReader: Placement = { ...base, reader };
+  const hr = cfg.routes.heritageReader;
+  const unit = hr && units.find((u) => u.id === hr.startUnit && u.strand === "reading" && u.lessons.length > 0);
+  if (!hr || !unit) return withReader;
+  const g = scoreAnswers(s.answers, cfg);
+  const lv = (x: Group) => g.find((r) => r.group === x)?.level ?? null;
+  const sig = readerSignals({ listening: lv("listening"), reading: lv("reading") }, reader, hr);
+  if (!sig.fires || !readsScript(g, cfg)) return withReader;
+  const next = sig.slow && sig.words ? "reading speed and formal written words are" : sig.slow ? "reading speed, especially on formal text, is" : "formal written words are";
+  return {
+    ...withReader,
+    route: "heritage-reader",
+    kind: "reader",
+    startUnitId: unit.id,
+    startLessonId: unit.lessons[0],
+    startLabel: unitLabel(units, unit.id),
+    // Same lessons as the main-path result: only what the adaptive test showed, so the learner
+    // isn't sent back through Unit 1, and nothing more than the evidence supports.
+    completeLessonIds: withReader.completeLessonIds,
+    explanation: `You understand spoken Bengali well; ${next} your next step. The Reading track trains exactly that, starting with signs and notices.`,
+    alternative: withReader,
+  };
+}
+
+function placeMain(
   s: Pick<SessionState, "answers" | "stopReason">,
   bg: Background,
   units: readonly PlacementUnit[],

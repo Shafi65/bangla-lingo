@@ -10,6 +10,9 @@ import { readSpeakHistory, recordRating } from "@/lib/speak/history";
 import { PLACEMENT_KEY, readStoredPlacement } from "@/lib/placement/apply";
 import { ONBOARDING_KEY, readOnboarding } from "@/lib/onboarding/storage";
 import type { SyncTable } from "@/lib/sync/adapters";
+import { PLAN_KEY, readPlanRecord, removePlan, writePlan, type PracticePlan } from "@/lib/plan";
+import { parseSettingsDoc } from "@/lib/sync/codec";
+import { mergeSettingsDoc } from "@/lib/sync/merge";
 
 let store: LocalStorageProgressStore;
 
@@ -73,6 +76,63 @@ describe("settings adapter", () => {
     expect(a.read().stamps).toEqual({ ttsSpeed: 2000, theme: 1500 });
     expect(readOnboarding()?.completed).toBe(true);
     off();
+  });
+});
+
+describe("settings adapter: practice plan", () => {
+  const plan = (time: string): PracticePlan => ({ id: "p1", preset: "tea", time, days: "everyday", customDays: [], anchor: "" });
+
+  it("is absent until a plan exists, then reads it and subscribes to it", () => {
+    const a = settingsAdapter(store, () => 1);
+    expect(a.read()).not.toHaveProperty("plan");
+    const cb = vi.fn();
+    const off = a.subscribe(cb);
+    writePlan(plan("07:30"), 500);
+    expect(cb).toHaveBeenCalled();
+    expect(a.read().plan).toEqual({ version: 1, updatedAt: 500, plan: plan("07:30") });
+    off();
+  });
+
+  it("applies the newer remote plan, keeps a newer local one, and syncs removals (last writer wins)", () => {
+    const a = settingsAdapter(store, () => 1);
+    const base = a.read();
+    writePlan(plan("07:30"), 1000);
+    // Older remote: local stays.
+    let merged = a.merge(a.read(), { ...base, plan: { version: 1, updatedAt: 400, plan: plan("06:00") } });
+    a.write(merged);
+    expect(readPlanRecord()?.plan?.time).toBe("07:30");
+    // Newer remote: replaces it.
+    merged = a.merge(a.read(), { ...base, plan: { version: 1, updatedAt: 2000, plan: plan("21:00") } });
+    a.write(merged);
+    expect(readPlanRecord()).toEqual({ version: 1, updatedAt: 2000, plan: plan("21:00") });
+    // Newer removal on another device removes it here.
+    merged = a.merge(a.read(), { ...base, plan: { version: 1, updatedAt: 3000, plan: null } });
+    a.write(merged);
+    expect(readPlanRecord()).toEqual({ version: 1, updatedAt: 3000, plan: null });
+    // A local removal beats an older remote plan.
+    removePlan(4000);
+    merged = a.merge(a.read(), { ...base, plan: { version: 1, updatedAt: 3500, plan: plan("08:00") } });
+    a.write(merged);
+    expect(readPlanRecord()?.plan).toBeNull();
+  });
+
+  it("adopts a plan on a device that has none", () => {
+    expect(window.localStorage.getItem(PLAN_KEY)).toBeNull();
+    const a = settingsAdapter(store, () => 1);
+    a.write(a.merge(a.read(), { ...a.read(), plan: { version: 1, updatedAt: 10, plan: plan("12:30") } }));
+    expect(readPlanRecord()?.plan?.time).toBe("12:30");
+  });
+
+  it("parses the server document, dropping a malformed plan", () => {
+    const good = parseSettingsDoc({ settings: {}, stamps: {}, onboarding: null, plan: { version: 1, updatedAt: 7, plan: plan("07:30") } });
+    expect(good?.plan).toEqual({ version: 1, updatedAt: 7, plan: plan("07:30") });
+    expect(parseSettingsDoc({ settings: {}, stamps: {}, plan: { version: 1, updatedAt: 7, plan: { time: "99:99" } } })).not.toHaveProperty("plan");
+    expect(parseSettingsDoc({ settings: {}, stamps: {} })).not.toHaveProperty("plan");
+  });
+
+  it("merging two docs without plans adds no plan key", () => {
+    const a = settingsAdapter(store, () => 1).read();
+    expect(mergeSettingsDoc(a, a)).not.toHaveProperty("plan");
   });
 });
 

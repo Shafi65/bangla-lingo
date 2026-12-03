@@ -4,7 +4,9 @@ import path from "node:path";
 import { getCourse, getLesson } from "@/lib/content";
 import { getGuideUnits } from "@/lib/guide/data";
 import { letterAudioKey, letterName } from "@/lib/letterNames";
-import { buildAudioPacks, collectStrings, type AudioPackData } from "./audio-packs";
+import { buildAudioPacks, collectSpeakerLines, collectStrings, type AudioPackData } from "./audio-packs";
+import { getStories } from "@/lib/stories/load";
+import { AZURE_VOICES, castVoiceIn, parseCast } from "@/lib/cast";
 import { pageRoutesFromManifest, shellRoutes } from "./routes";
 
 const WEB_ROOT = process.cwd();
@@ -36,9 +38,12 @@ export function getShellRoutes(): string[] {
 /** Per-unit audio packs from content/audio/manifest.json, matched through the lessons' text. */
 export function getAudioPacks(): AudioPackData {
   let items: Record<string, string> = {};
+  let maleItems: Record<string, string> = {};
   try {
     const m = JSON.parse(fs.readFileSync(path.join(contentDir(), "audio", "manifest.json"), "utf8"));
     if (m && typeof m.items === "object" && m.items) items = m.items;
+    const mv = m?.voices?.[AZURE_VOICES.pradeep]?.items;
+    if (mv && typeof mv === "object") maleItems = mv;
   } catch {
     // No recorded audio: the panel shows nothing to download.
   }
@@ -53,18 +58,33 @@ export function getAudioPacks(): AudioPackData {
   // Drop clips whose file is not shipped, so a download never 404s.
   const shipped: Record<string, string> = {};
   for (const [k, f] of Object.entries(items)) if (sizeOf(f) > 0) shipped[k] = f;
+  const shippedMale: Record<string, string> = {};
+  for (const [k, f] of Object.entries(maleItems)) if (sizeOf(f) > 0) shippedMale[k] = f;
+  const cast = parseCast(JSON.parse(process.env.BL_AUDIO_CAST || "{}"));
+  const isMale = (speaker: string) => castVoiceIn(cast, speaker) === "pradeep";
 
   const units = getCourse().units.map((u) => {
     const texts = new Set<string>();
+    const speakerTexts = new Set<string>();
     for (const l of u.lessons) {
       const lesson = getLesson(l.id);
-      if (lesson) collectStrings(lesson, texts);
+      if (lesson) {
+        collectStrings(lesson, texts);
+        collectSpeakerLines(lesson, isMale, speakerTexts);
+      }
     }
     // Script lessons play a lone letter by its name clip ("letter:ক"), so those belong to the unit too.
     if (u.track === "script") for (const t of [...texts]) if (letterName(t)) texts.add(letterAudioKey(t));
-    return { id: u.id, title: u.title, texts };
+    return { id: u.id, title: u.title, texts, speakerTexts };
   });
-  return buildAudioPacks(units, shipped, sizeOf);
+  // Story lines belong to no unit; their male-cast lines go into the "extras" pack.
+  const storyLines = new Set<string>();
+  try {
+    for (const st of getStories()) collectSpeakerLines(st, isMale, storyLines);
+  } catch {
+    // no stories
+  }
+  return buildAudioPacks(units, shipped, sizeOf, { items: shippedMale, otherSpeakerTexts: storyLines });
 }
 
 export function getBuildId(): string {

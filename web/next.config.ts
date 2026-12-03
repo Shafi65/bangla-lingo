@@ -1,31 +1,30 @@
 import fs from "node:fs";
 import path from "node:path";
 import type { NextConfig } from "next";
+import { parseManifest, voiceIndexes, voiceIndexSummary, writeVoiceIndexes, type ManifestParts } from "./src/lib/audio-index";
 import { buildLetterNames } from "./src/lib/letterNames";
 
 /**
- * Pre-generated audio manifest (content/audio/manifest.json, written by
- * `npm run gen:audio`). Inlined into the client bundle at build time; a
- * missing or invalid file just means "no recorded audio".
+ * Pre-generated audio manifest (content/audio/manifest.json, written by `npm run gen:audio`).
+ * Only the default voice's `items` are inlined into the client bundle (BL_AUDIO_MANIFEST). Every other
+ * voice is written as its own static JSON under public/audio-index/ and fetched on demand
+ * (BL_AUDIO_VOICES says where; see src/lib/audio-index.ts and src/lib/speech.ts). A missing or invalid
+ * file just means "no recorded audio".
  */
-function audioManifest(): string {
+function loadAudioManifest(): ManifestParts {
   const contentDir = process.env.CONTENT_DIR
     ? path.resolve(process.env.CONTENT_DIR)
     : path.join(process.cwd(), "..", "content");
   try {
-    const m = JSON.parse(fs.readFileSync(path.join(contentDir, "audio", "manifest.json"), "utf8"));
-    const items = m && typeof m.items === "object" && m.items ? m.items : {};
-    // `voices`: clips of the other voices ({ "<azure voice>": { items } }); absent until a second voice exists.
-    const voices: Record<string, { items: Record<string, string> }> = {};
-    for (const [id, v] of Object.entries(m && typeof m.voices === "object" && m.voices ? m.voices : {})) {
-      const it = (v as { items?: unknown } | null)?.items;
-      if (it && typeof it === "object") voices[id] = { items: it as Record<string, string> };
-    }
-    return JSON.stringify({ voice: typeof m.voice === "string" ? m.voice : null, items, voices });
+    return parseManifest(JSON.parse(fs.readFileSync(path.join(contentDir, "audio", "manifest.json"), "utf8")));
   } catch {
-    return JSON.stringify({ voice: null, items: {}, voices: {} });
+    return parseManifest({});
   }
 }
+
+const AUDIO_MANIFEST = loadAudioManifest();
+const VOICE_INDEXES = voiceIndexes(AUDIO_MANIFEST);
+writeVoiceIndexes(VOICE_INDEXES, path.join(process.cwd(), "public"));
 
 /**
  * Cast (content/audio/cast.json): which recorded voice says each speaker's lines in dialogues and stories.
@@ -82,13 +81,22 @@ const SECURITY_HEADERS = [
   { key: "X-Frame-Options", value: "DENY" },
 ];
 
+const TRACE_EXCLUDES = [
+  "./node_modules/sharp/**/*",
+  "./node_modules/@img/**/*",
+  "./public/audio/**/*",
+  "./public/audio-index/**/*",
+  "../content/audio/*.mp3",
+];
+
 const nextConfig: NextConfig = {
   // The e2e suite builds the demo-fixture variant into its own folder (e2e/servers.mjs).
   ...(process.env.NEXT_DIST_DIR ? { distDir: process.env.NEXT_DIST_DIR } : {}),
   cacheComponents: true,
   partialPrefetching: true,
   env: {
-    BL_AUDIO_MANIFEST: audioManifest(),
+    BL_AUDIO_MANIFEST: JSON.stringify({ voice: AUDIO_MANIFEST.voice, items: AUDIO_MANIFEST.items }),
+    BL_AUDIO_VOICES: JSON.stringify(voiceIndexSummary(VOICE_INDEXES)),
     BL_AUDIO_CAST: audioCast(),
     BL_LETTER_NAMES: letterNames(),
   },
@@ -120,6 +128,15 @@ const nextConfig: NextConfig = {
       "./node_modules/@fontsource/nunito/files/nunito-latin-900-normal.woff",
       "./node_modules/harfbuzzjs/dist/harfbuzz.wasm",
     ],
+  },
+  // Keep big files that no function reads out of the serverless bundles. The app never uses next/image
+  // (so sharp and its ~45 MB of native libvips builds are dead weight), and the audio clips and the
+  // generated per-voice indexes are static files served from the CDN, never read with fs. See
+  // docs/DEPLOY.md, "Keeping deployment storage low".
+  outputFileTracingExcludes: {
+    "/*": TRACE_EXCLUDES,
+    // The shared server trace (next-server.js.nft.json) is matched by this key, not by "/*".
+    "next-server": TRACE_EXCLUDES,
   },
   async headers() {
     return [

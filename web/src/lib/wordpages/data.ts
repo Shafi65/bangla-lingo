@@ -157,12 +157,23 @@ export function getWordPages(): WordPage[] {
   return (cache ??= build()).pages;
 }
 
+/** How many word pages (and share cards) are prerendered at build time; the rest render on first visit. */
+export const PRERENDER_WORD_COUNT = 50;
+
 /**
- * Params for the /bengali/[slug] routes. Cache Components needs at least one, so a course with no
- * lexicon (the demo fixture) gets a placeholder that renders the not-found page.
+ * Params for the /bengali/[slug] routes at build time: only the first words of the course (greetings,
+ * the first unit's basics), so a deployment stores about 50 pages instead of ~970. Every other
+ * word renders on its first request and is then served from the ISR cache (see docs/DEPLOY.md). Cache
+ * Components needs at least one param, so a course with no lexicon (the demo fixture) gets a placeholder
+ * that renders the not-found page. The sitemap lists every word regardless (it uses getWordPages).
  */
 export function wordPageParams(): { slug: string }[] {
-  const pages = getWordPages();
+  // Words a lesson teaches, in course order (unit 1 first); the extra family words come after them.
+  const unitOrder = new Map(getCourse().units.map((u, i) => [u.id, i]));
+  const taught = getWordPages()
+    .filter((p) => p.lesson && p.unit)
+    .sort((a, b) => unitOrder.get(a.unit!.id)! - unitOrder.get(b.unit!.id)!); // stable: lexicon order within a unit
+  const pages = (taught.length ? taught : getWordPages()).slice(0, PRERENDER_WORD_COUNT);
   return pages.length ? pages.map((p) => ({ slug: p.slug })) : [{ slug: "none" }];
 }
 

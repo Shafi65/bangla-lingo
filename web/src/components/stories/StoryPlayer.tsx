@@ -6,6 +6,7 @@ import { DraftNotice } from "@/components/DraftNotice";
 import { LockIcon } from "@/components/icons";
 import { Translit } from "@/components/Translit";
 import { useProgress } from "@/lib/progress";
+import { prefetchSpeakerVoices } from "@/lib/speech";
 import { buildSteps, isStoryUnlocked, scoreMessage, shuffledOrder } from "@/lib/stories/engine";
 import { readStories, recordFinish, writeStories } from "@/lib/stories/storage";
 import type { Story, StorySummary } from "@/lib/stories/types";
@@ -21,6 +22,7 @@ const useHydrated = () => useSyncExternalStore(noop, () => true, () => false);
  * lesson progress changes.
  */
 export function StoryPlayer({ story, next }: { story: Story; next?: StorySummary }) {
+  useEffect(() => prefetchSpeakerVoices(story.lines.map((l) => l.speaker)), [story]);
   const progress = useProgress();
   const hydrated = useHydrated();
   const steps = useMemo(() => buildSteps(story), [story]);

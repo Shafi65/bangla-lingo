@@ -7,6 +7,7 @@ import { sanitize as sanitizeWrite } from "../write/storage";
 import { parseHistory as parseSpeak } from "../speak/history";
 import { parseStoredPlacement } from "../placement/apply";
 import { parseOnboarding } from "../onboarding/storage";
+import { sanitizePlanRecord } from "../plan/model";
 import { sanitizeGame } from "../game/engine";
 import { isDayKey, SETTING_KEYS, type FeaturesDoc, type ProgressCore, type SettingStamps, type SettingsDoc } from "./merge";
 
@@ -109,10 +110,12 @@ export function sanitizeStamps(v: unknown): SettingStamps {
 
 export function parseSettingsDoc(data: unknown): SettingsDoc | null {
   if (!isObj(data)) return null;
+  const plan = sanitizePlanRecord(data.plan);
   return {
     settings: sanitizeSettings(data.settings),
     stamps: sanitizeStamps(data.stamps),
     onboarding: data.onboarding ? parseOnboarding(JSON.stringify(data.onboarding)) : null,
+    ...(plan ? { plan } : {}),
   };
 }
 

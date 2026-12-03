@@ -8,6 +8,7 @@ import { readStore as readFormality, subscribeStore as subscribeFormality, write
 import { readWriteProgress, replaceWriteProgress, subscribeWrite } from "../write/storage";
 import { readSpeakHistory, replaceSpeakHistory, subscribeSpeak } from "../speak/history";
 import { readStoredPlacement, writeStoredPlacement } from "../placement/apply";
+import { readPlanRecord, replacePlanRecord, subscribePlan } from "../plan/storage";
 import { readOnboarding, subscribeOnboarding, writeOnboarding } from "../onboarding/storage";
 import { emptyStore as emptyFormality } from "../formality/engine";
 import { isFreshGame } from "../game/engine";
@@ -149,7 +150,8 @@ export function settingsAdapter(store: ProgressStore = progressStore, now: () =>
     table: "user_settings",
     read() {
       const meta = refresh();
-      return { settings: store.get().settings, stamps: meta.stamps, onboarding: readOnboarding() };
+      const plan = readPlanRecord();
+      return { settings: store.get().settings, stamps: meta.stamps, onboarding: readOnboarding(), ...(plan ? { plan } : {}) };
     },
     write(next) {
       const cur = store.get().settings;
@@ -161,6 +163,8 @@ export function settingsAdapter(store: ProgressStore = progressStore, now: () =>
         void _v;
         writeOnboarding(rest);
       }
+      // The plan is last-writer-wins on its own change time (already merged), so just apply what differs.
+      if (next.plan && stableStringify(readPlanRecord()) !== stableStringify(next.plan)) replacePlanRecord(next.plan);
     },
     encode: (v) => v,
     parse: parseSettingsDoc,
@@ -172,9 +176,11 @@ export function settingsAdapter(store: ProgressStore = progressStore, now: () =>
       };
       const a = store.subscribe(onChange);
       const b = subscribeOnboarding(cb);
+      const c = subscribePlan(cb);
       return () => {
         a();
         b();
+        c();
       };
     },
   };

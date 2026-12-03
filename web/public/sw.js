@@ -7,12 +7,15 @@
  *   bl-shell-<build id>  app shell: pages, hashed static assets, fonts, RSC payloads
  *                        (deleted on activate when the build id changes)
  *   bl-audio-v1          downloaded audio packs, filled by the page (never precached;
- *                        survives updates, only removed by the user)
+ *                        survives updates, only removed by the user). Also holds the male-voice
+ *                        index (/audio-index/...) when it was downloaded with a pack.
  *
  * Strategies (same-origin GET only; everything else is left to the browser):
  *   page navigations    network first (3.5 s timeout when a copy exists), cache fallback, else redirect to /offline
  *   RSC payloads        network first, cache fallback (soft navigations)
  *   /_next/static/*     cache first (content-hashed)
+ *   /audio-index/*      per-voice clip index (content-hashed): shell cache, then audio cache, then network
+ *                       (stored in the shell cache, so it is fetched once per build and works offline)
  *   /audio/*            downloaded cache first (with Range support), else network, never stored here
  *   everything else     network first, cache fallback
  */
@@ -54,7 +57,7 @@ function pageKey(url) {
 }
 
 /**
- * What to do with a request: "skip" (let the browser handle it), "audio", "static", "rsc", "nav" or "other".
+ * What to do with a request: "skip" (let the browser handle it), "audio", "index", "static", "rsc", "nav" or "other".
  * `headers` only needs a get(name) method.
  */
 function classify(method, urlString, mode, headers, origin) {
@@ -68,6 +71,7 @@ function classify(method, urlString, mode, headers, origin) {
   if (u.origin !== origin || (u.protocol !== "http:" && u.protocol !== "https:")) return "skip";
   var p = u.pathname;
   if (p === "/sw.js" || p === MANIFEST_URL || p.indexOf("/api/") === 0) return "skip";
+  if (p.indexOf("/audio-index/") === 0) return "index";
   if (p.indexOf("/audio/") === 0) return "audio";
   if (p.indexOf("/_next/static/") === 0) return "static";
   if (mode === "navigate") return "nav";
@@ -305,6 +309,20 @@ async function cacheFirst(event) {
     return res;
   }
 
+  async function voiceIndex(event) {
+    var url = event.request.url;
+    var shell = await openShell();
+    var hit = await shell.match(url, { ignoreVary: true });
+    if (hit) return hit;
+    if (await caches.has(AUDIO_CACHE)) {
+      var saved = await (await caches.open(AUDIO_CACHE)).match(url, { ignoreVary: true });
+      if (saved) return saved;
+    }
+    var res = await fetch(event.request);
+    if (okToStore(res)) event.waitUntil(shell.put(url, res.clone()).catch(function () {}));
+    return res;
+  }
+
   async function audio(request) {
     var cache = await caches.open(AUDIO_CACHE);
     var hit = await cache.match(request.url, { ignoreVary: true });
@@ -332,6 +350,7 @@ async function cacheFirst(event) {
     var kind = classify(req.method, req.url, req.mode, req.headers, self.location.origin);
     if (kind === "skip") return;
     if (kind === "audio") return event.respondWith(audio(req));
+    if (kind === "index") return event.respondWith(voiceIndex(event));
     if (kind === "static") return event.respondWith(cacheFirst(event));
     if (kind === "nav") return event.respondWith(navigate(event));
     if (kind === "rsc") return event.respondWith(networkFirst(event, req.url, null, NAV_TIMEOUT_MS));

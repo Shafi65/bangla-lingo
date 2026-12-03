@@ -1,4 +1,5 @@
 // Browser-only audio helpers: decode a clip or a recording and reduce it to trimmed waveform peaks.
+import { audioUrl } from "@/lib/audio-url";
 import { peaks, toMono, trimSilence } from "./trim";
 
 export interface Wave {
@@ -40,7 +41,7 @@ const nativeCache = new Map<string, Promise<Wave>>();
 export function nativeWave(clip: string): Promise<Wave> {
   let p = nativeCache.get(clip);
   if (!p) {
-    p = fetch(`/audio/${clip}`)
+    p = fetch(audioUrl(clip))
       .then((r) => {
         if (!r.ok) throw new Error(`clip ${r.status}`);
         return r.arrayBuffer();
