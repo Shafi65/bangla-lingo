@@ -7,6 +7,7 @@ import type { WordIndex } from "@/lib/review/targets";
 import type { ReviewWord } from "@/lib/review/types";
 import { AppShell } from "./AppShell";
 import { SpeakButton } from "./SpeakButton";
+import { DeckExport } from "./review/DeckExport";
 import { StrengthMeter } from "./review/StrengthMeter";
 import { useReviewData } from "./review/useReviewData";
 
@@ -91,6 +92,9 @@ export function WordList({ words, index }: { words: ReviewWord[]; index: WordInd
               Review {dueCount} {dueCount === 1 ? "word" : "words"} now
             </Link>
           )}
+          <div className="mt-4">
+            <DeckExport words={mine} />
+          </div>
           <div className="mt-6 flex flex-col gap-3">
             <label className="block">
               <span className="sr-only">Search your words</span>
