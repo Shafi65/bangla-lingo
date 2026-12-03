@@ -43,6 +43,113 @@ export interface PlacementItem {
 export interface ItemBank {
   version: 1;
   items: PlacementItem[];
+  /** The reading check (content/placement/reading-probe.json), when present. */
+  reader?: ReaderProbe;
+}
+
+// ---------------------------------------------------------------------------
+// Reading check (heritage-reader probes)
+
+export interface BnLine {
+  bn: string;
+  tr: string;
+  en: string;
+}
+
+export interface ProbeQuestion {
+  id: string;
+  question: string;
+  options: string[];
+  answer: number;
+}
+
+export type PassageKind = "everyday" | "formal";
+
+export interface ProbePassage {
+  id: string;
+  kind: PassageKind;
+  /** What the text is, in English (shown above it). */
+  context: string;
+  /** Chat sender, for a message. */
+  sender?: BnLine;
+  lines: BnLine[];
+  questions: ProbeQuestion[];
+}
+
+export interface VocabItem {
+  id: string;
+  bn: string;
+  tr: string;
+  en: string;
+  /** Frequency band of a real word. */
+  band?: "high" | "mid" | "low";
+  /** A made-up word (catches guessing). */
+  fake?: true;
+  /** Meaning check for a real word the learner says they know. */
+  check?: { options: string[]; answer: number };
+}
+
+export interface ReaderProbe {
+  version: 1;
+  passages: ProbePassage[];
+  vocab: VocabItem[];
+}
+
+export type VocabAnswer = "know" | "unsure" | "no";
+
+export type ReaderStep =
+  | { kind: "read"; passage: string }
+  | { kind: "question"; passage: string; question: number }
+  | { kind: "vocab"; item: string }
+  | { kind: "check"; item: string };
+
+export interface ReaderState {
+  steps: ReaderStep[];
+  index: number;
+  /** Milliseconds from showing a passage to "Done reading", by passage id. */
+  readMs: Record<string, number>;
+  /** Question id -> right. */
+  answers: Record<string, boolean>;
+  vocab: Record<string, VocabAnswer>;
+  /** Meaning checks: vocab id -> right. */
+  checks: Record<string, boolean>;
+  /** The meaning checks have been appended (after the last word). */
+  checksAdded: boolean;
+  /** The learner stopped during the reading check. */
+  stopped?: boolean;
+}
+
+export interface PassageResult {
+  id: string;
+  kind: PassageKind;
+  words: number;
+  ms: number | null;
+  /** "ok": timed; "too-fast" / "too-slow": outside the plausible window, so no rate; "missing": not read. */
+  timing: "ok" | "too-fast" | "too-slow" | "missing";
+  /** Words per minute, when the time is plausible. */
+  wpm: number | null;
+  correct: number;
+  total: number;
+  /** The rate used for routing: wpm when enough questions are right, else 0; null when not timed. */
+  rate: number | null;
+}
+
+export interface VocabResult {
+  /** Estimated share of the real words known, 0..1 (null until every word is answered). */
+  score: number | null;
+  hitRate: number;
+  falseAlarmRate: number;
+  checked: number;
+  verified: number;
+  answered: number;
+  total: number;
+}
+
+export interface ReaderSummary {
+  everyday: PassageResult | null;
+  formal: PassageResult | null;
+  vocab: VocabResult;
+  stopped: boolean;
 }
 
 /** One position in a stage: an item of this group (and skill, if given) at this band. */
@@ -88,8 +195,23 @@ export interface PlacementConfig {
   };
   scoring: { passRatio: number; minItems: number };
   routes: {
+    /** Checked first. Thresholds are estimates. */
+    heritageReader?: {
+      listeningAtLeast: Band;
+      readingAtLeast: Band;
+      formalWpmBelow: number;
+      vocabScoreBelow: number;
+      startUnit: string;
+    };
     intermediate: { grammarAtLeast: Band; readingAtLeast: Band };
     fastLane: { listeningAtLeast: Band; readingBelow: Band };
+  };
+  /** The reading check: who gets it and how it is scored (all thresholds are estimates). */
+  readerProbe?: {
+    runWhen: { background: BackgroundRule[]; listeningAtLeast: Band; readingAtLeast: Band };
+    timing: { maxPlausibleWpm: number; maxReadSeconds: number };
+    passages: { minCorrectToCountRate: number };
+    vocab: { notSureCredit: number; meaningCheckSample: number };
   };
   background: {
     questions: BackgroundQuestion[];
@@ -116,7 +238,8 @@ export type StopReason = "complete" | "early-bottom" | "early-top" | "user";
 
 export interface SessionState {
   seed: number;
-  stage: StageId | "done";
+  /** "reader": the reading check, after the adaptive stages (see reader.ts). */
+  stage: StageId | "reader" | "done";
   /** Item ids of the current stage, in order. */
   queue: string[];
   index: number;
@@ -128,6 +251,11 @@ export interface SessionState {
   stopReason?: StopReason;
   /** Slots that had to borrow an item from another band (a thin bank). */
   fallbacks: number;
+  /** The background matched a readerProbe.runWhen.background rule. */
+  readerByBackground?: boolean;
+  reader?: ReaderState;
+  /** Why the adaptive stages ended, kept while the reading check runs. */
+  pendingStop?: StopReason;
 }
 
 /** The course as the placement needs it: units in course order. */
@@ -150,12 +278,12 @@ export interface GroupResult {
   byBand: Partial<Record<Band, { correct: number; total: number }>>;
 }
 
-export type RouteKind = "start" | "alphabet" | "fast-lane" | "standard" | "intermediate";
+export type RouteKind = "start" | "alphabet" | "fast-lane" | "standard" | "intermediate" | "heritage-reader";
 
 export interface Placement {
   route: RouteKind;
   /** What the learner is placed at, in plain words. */
-  kind: "alphabet" | "beginner" | "intermediate";
+  kind: "alphabet" | "beginner" | "intermediate" | "reader";
   startUnitId: string;
   startLessonId: string;
   /** e.g. "Unit 6: At the bazaar". */
@@ -169,4 +297,8 @@ export interface Placement {
   heritage: boolean;
   partial: boolean;
   answered: number;
+  /** Reading-check results, when it ran. */
+  reader?: ReaderSummary;
+  /** For the heritage-reader route: the main-path placement, offered as the alternative. */
+  alternative?: Placement;
 }

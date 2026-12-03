@@ -7,9 +7,10 @@ import { readOnboarding, writeOnboarding } from "@/lib/onboarding";
 import { progressStore } from "@/lib/progress";
 import { applyPlacement, toStored, writeStoredPlacement } from "@/lib/placement/apply";
 import { createSession, placeLearner } from "@/lib/placement/engine";
-import type { Background, ItemBank, PlacementConfig, PlacementUnit, SessionState } from "@/lib/placement/types";
+import type { Background, ItemBank, Placement, PlacementConfig, PlacementUnit, SessionState } from "@/lib/placement/types";
 import { BackgroundForm } from "./BackgroundForm";
 import { Intro } from "./Intro";
+import { ReaderProbe } from "./ReaderProbe";
 import { Results } from "./Results";
 import { TestRunner } from "./TestRunner";
 
@@ -31,8 +32,8 @@ export function PlacementApp({ bank, config, units }: { bank: ItemBank; config: 
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   const placement = useMemo(
-    () => (session && session.stage === "done" ? placeLearner(session, bg, units, config) : null),
-    [session, bg, units, config],
+    () => (session && session.stage === "done" ? placeLearner(session, bg, units, config, bank.reader) : null),
+    [session, bg, units, config, bank.reader],
   );
   const shownPhase: Phase = phase === "test" && placement ? "results" : phase;
   const firstLessonId = units.find((u) => u.track === "main" && u.lessons.length)?.lessons[0] ?? "";
@@ -55,13 +56,14 @@ export function PlacementApp({ bank, config, units }: { bank: ItemBank; config: 
     setPhase("test");
   };
 
-  const accept = () => {
-    if (!placement) return;
+  /** Accept the recommendation, or (heritage-reader route) the main-path alternative. */
+  const accept = (chosen: Placement | undefined = placement ?? undefined) => {
+    if (!chosen) return;
     setBusy(true);
-    applyPlacement(progressStore, placement);
-    writeStoredPlacement(toStored(placement, bg, true));
+    applyPlacement(progressStore, chosen);
+    writeStoredPlacement(toStored(chosen, bg, true));
     markIntroDone();
-    router.push(`/lesson/${encodeURIComponent(placement.startLessonId)}`);
+    router.push(`/lesson/${encodeURIComponent(chosen.startLessonId)}`);
   };
   const decline = () => {
     if (placement) writeStoredPlacement(toStored(placement, bg, false));
@@ -85,7 +87,12 @@ export function PlacementApp({ bank, config, units }: { bank: ItemBank; config: 
         {shownPhase === "background" && (
           <BackgroundForm headingRef={headingRef} questions={config.background.questions} value={bg} onChange={setBg} onContinue={begin} />
         )}
-        {shownPhase === "test" && session && <TestRunner bank={bank} config={config} session={session} onSession={setSession} />}
+        {shownPhase === "test" && session && session.stage === "reader" && (
+          <ReaderProbe bank={bank} config={config} session={session} onSession={setSession} />
+        )}
+        {shownPhase === "test" && session && session.stage !== "reader" && (
+          <TestRunner bank={bank} config={config} session={session} onSession={setSession} />
+        )}
         {shownPhase === "results" && placement && (
           <Results
             headingRef={headingRef}
@@ -93,7 +100,8 @@ export function PlacementApp({ bank, config, units }: { bank: ItemBank; config: 
             config={config}
             units={units}
             firstLessonId={firstLessonId}
-            onAccept={accept}
+            onAccept={() => accept()}
+            onAcceptAlternative={() => accept(placement.alternative)}
             onDecline={decline}
             onRetake={() => {
               setSession(null);

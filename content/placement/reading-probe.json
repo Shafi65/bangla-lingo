@@ -1,0 +1,524 @@
+{
+  "version": 1,
+  "about": "Heritage-reader probes for the placement test (runs only for some learners; see config.json readerProbe). Two silent timed reads with meaning questions asked after the text is hidden, then a yes/no formal-vocabulary check with made-up words to correct for guessing. Status: draft, native review pending (passage wording, the made-up words and the frequency bands).",
+  "status": "draft",
+  "passages": [
+    {
+      "id": "rp-everyday",
+      "kind": "everyday",
+      "context": "A message in the family group chat",
+      "sender": {
+        "bn": "আম্মু",
+        "tr": "ammu",
+        "en": "Mum"
+      },
+      "lines": [
+        {
+          "bn": "আসসালামু আলাইকুম সবাই।",
+          "tr": "assalamu alaikum shobai.",
+          "en": "Hello, everyone."
+        },
+        {
+          "bn": "আগামী শুক্রবার তোমাদের নানু ঢাকায় আসবে।",
+          "tr": "agami shukrobar tomader nanu dhakay ashbe.",
+          "en": "Next Friday your Nanu (grandma) is coming to Dhaka."
+        },
+        {
+          "bn": "দুপুরে আমাদের বাসায় সবার দাওয়াত।",
+          "tr": "dupure amader bashay shobar dawat.",
+          "en": "Everyone is invited to our home for lunch."
+        },
+        {
+          "bn": "আমি বিরিয়ানি আর মুরগি রান্না করব, আর তোমাদের খালা সেমাই রান্না করবে।",
+          "tr": "ami biriyani ar murgi ranna korbo, ar tomader khala shemai ranna korbe.",
+          "en": "I'll cook biryani and chicken, and your aunt (khala) will make shemai."
+        },
+        {
+          "bn": "রাফি, তুমি সকালে বাজার থেকে মিষ্টি আর ফল কিনবে।",
+          "tr": "rafi, tumi shokale bajar theke mishti ar fol kinbe.",
+          "en": "Rafi, you'll buy sweets and fruit at the market in the morning."
+        },
+        {
+          "bn": "নাদিয়া, তোমার পরীক্ষা শেষ হলে বিকালে এসো।",
+          "tr": "nadiya, tomar porikkha shesh hole bikale esho.",
+          "en": "Nadia, come in the afternoon when your exam is over."
+        },
+        {
+          "bn": "নানু এখন সুস্থ, কিন্তু ঝাল খাবার খায় না।",
+          "tr": "nanu ekhon shustho, kintu jhal khabar khay na.",
+          "en": "Nanu is well now, but she doesn't eat spicy food."
+        },
+        {
+          "bn": "সবাই তাড়াতাড়ি এসো, কারণ নানু তোমাদের সবাইকে দেখতে চায়।",
+          "tr": "shobai taratari esho, karon nanu tomader shobaike dekhte chay.",
+          "en": "Everyone come early, because Nanu wants to see you all."
+        },
+        {
+          "bn": "আজ রাতে মেসেজ দিয়ে জানাও কে কে আসবে।",
+          "tr": "aj rate mesej diye janao ke ke ashbe.",
+          "en": "Message me tonight to say who is coming."
+        }
+      ],
+      "questions": [
+        {
+          "id": "rp-everyday-q1",
+          "question": "What is happening on Friday?",
+          "options": [
+            "A family lunch at home",
+            "A wedding in the village",
+            "A trip to the doctor",
+            "A school prize-giving"
+          ],
+          "answer": 0
+        },
+        {
+          "id": "rp-everyday-q2",
+          "question": "What should Rafi buy?",
+          "options": [
+            "Chicken and rice",
+            "Sweets and fruit",
+            "Fish and vegetables",
+            "Tea and milk"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "rp-everyday-q3",
+          "question": "When should Nadia come?",
+          "options": [
+            "Early in the morning",
+            "At night",
+            "In the afternoon, after her exam",
+            "On Saturday"
+          ],
+          "answer": 2
+        }
+      ]
+    },
+    {
+      "id": "rp-formal",
+      "kind": "formal",
+      "context": "A notice in the lobby of a block of flats",
+      "lines": [
+        {
+          "bn": "সর্বসাধারণের অবগতির জন্য জানানো যাচ্ছে যে আগামী শুক্রবার এবং শনিবার ভবনের প্রধান ফটক বন্ধ থাকবে।",
+          "tr": "shorboshadharoner obogotir jonno janano jachchhe je agami shukrobar ebong shonibar bhoboner prodhan fotok bondho thakbe.",
+          "en": "For the information of all residents: the main gate of the building will be closed next Friday and Saturday."
+        },
+        {
+          "bn": "উক্ত সময়ে পাশের গেট ব্যবহার করুন।",
+          "tr": "ukto shomoye pasher get byabohar korun.",
+          "en": "During that time, please use the side gate."
+        },
+        {
+          "bn": "বৈদ্যুতিক কাজের জন্য লিফট চালু থাকবে না, তাই সিঁড়ি ব্যবহার করুন।",
+          "tr": "boiddutik kajer jonno lift chalu thakbe na, tai shi~ri byabohar korun.",
+          "en": "Because of electrical work the lift will not be running, so please use the stairs."
+        },
+        {
+          "bn": "অনুমতি ব্যতীত কাজের স্থানে প্রবেশ নিষেধ।",
+          "tr": "onumoti byatito kajer sthane probesh nishedh.",
+          "en": "No entry to the work area without permission."
+        },
+        {
+          "bn": "গাড়ি রাখার স্থান শনিবার পর্যন্ত বন্ধ থাকবে।",
+          "tr": "gari rakhar sthan shonibar porjonto bondho thakbe.",
+          "en": "The car park will be closed until Saturday."
+        },
+        {
+          "bn": "রবিবার সকাল থেকে সব সেবা আবার চালু হবে।",
+          "tr": "robibar shokal theke shob sheba abar chalu hobe.",
+          "en": "All services will run again from Sunday morning."
+        },
+        {
+          "bn": "কোনো সমস্যা হলে নিচে অভ্যর্থনা কাউন্টারে আসুন।",
+          "tr": "kono shomossha hole niche obbhorthona kauntare ashun.",
+          "en": "If there is any problem, please come to the reception counter downstairs."
+        },
+        {
+          "bn": "সাময়িক অসুবিধার জন্য আমরা দুঃখিত।",
+          "tr": "shamoyik oshubidhar jonno amra dukkhito.",
+          "en": "We are sorry for the temporary inconvenience."
+        },
+        {
+          "bn": "ভবন কর্তৃপক্ষ",
+          "tr": "bhobon kortripokkho",
+          "en": "The building management"
+        }
+      ],
+      "questions": [
+        {
+          "id": "rp-formal-q1",
+          "question": "On Friday and Saturday, how do people get in and out?",
+          "options": [
+            "Through the main gate",
+            "Through the side gate",
+            "Through the car park",
+            "Only through reception"
+          ],
+          "answer": 1
+        },
+        {
+          "id": "rp-formal-q2",
+          "question": "Why will the lift not be running?",
+          "options": [
+            "It is reserved for older people",
+            "To save power at night",
+            "Because of electrical work",
+            "Because it is being replaced"
+          ],
+          "answer": 2
+        },
+        {
+          "id": "rp-formal-q3",
+          "question": "When will all services run again?",
+          "options": [
+            "On Sunday morning",
+            "On Friday afternoon",
+            "On Saturday night",
+            "Next month"
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  ],
+  "vocab": [
+    {
+      "id": "rp-v-proyojon",
+      "bn": "প্রয়োজন",
+      "tr": "proyojon",
+      "en": "need (formal)",
+      "band": "high",
+      "check": {
+        "options": [
+          "need",
+          "entry",
+          "permission",
+          "danger"
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "rp-v-nishiddho",
+      "bn": "নিষিদ্ধ",
+      "tr": "nishiddho",
+      "en": "prohibited; banned",
+      "band": "high",
+      "check": {
+        "options": [
+          "reserved",
+          "prohibited; banned",
+          "open to all",
+          "postponed"
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "rp-v-onurodh",
+      "bn": "অনুরোধ",
+      "tr": "onurodh",
+      "en": "request",
+      "band": "high",
+      "check": {
+        "options": [
+          "warning",
+          "branch",
+          "request",
+          "receipt"
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "id": "rp-v-nirdishto",
+      "bn": "নির্দিষ্ট",
+      "tr": "nirdishto",
+      "en": "designated; set",
+      "band": "high",
+      "check": {
+        "options": [
+          "dangerous",
+          "temporary",
+          "weekly",
+          "designated; set"
+        ],
+        "answer": 3
+      }
+    },
+    {
+      "id": "rp-v-nirapotta",
+      "bn": "নিরাপত্তা",
+      "tr": "nirapotta",
+      "en": "safety; security",
+      "band": "high",
+      "check": {
+        "options": [
+          "safety; security",
+          "inconvenience",
+          "reception",
+          "service"
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "rp-v-batil",
+      "bn": "বাতিল",
+      "tr": "batil",
+      "en": "cancelled",
+      "band": "high",
+      "check": {
+        "options": [
+          "electrical",
+          "cancelled",
+          "main; chief",
+          "clean; tidy"
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "rp-v-biggopti",
+      "bn": "বিজ্ঞপ্তি",
+      "tr": "biggopti",
+      "en": "notice; announcement",
+      "band": "mid",
+      "check": {
+        "options": [
+          "permission",
+          "timetable",
+          "notice; announcement",
+          "queue"
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "id": "rp-v-onugroho",
+      "bn": "অনুগ্রহ",
+      "tr": "onugroho",
+      "en": "kindness; favour (অনুগ্রহ করে = please, formal)",
+      "band": "mid",
+      "check": {
+        "options": [
+          "danger",
+          "branch",
+          "exit",
+          "kindness; favour (as in a formal 'please')"
+        ],
+        "answer": 3
+      }
+    },
+    {
+      "id": "rp-v-sthogito",
+      "bn": "স্থগিত",
+      "tr": "sthogito",
+      "en": "postponed; suspended",
+      "band": "mid",
+      "check": {
+        "options": [
+          "postponed; suspended",
+          "prohibited",
+          "safe",
+          "weekly"
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "rp-v-nirdharito",
+      "bn": "নির্ধারিত",
+      "tr": "nirdharito",
+      "en": "scheduled; fixed",
+      "band": "mid",
+      "check": {
+        "options": [
+          "dangerous",
+          "scheduled; fixed",
+          "tidy",
+          "electrical"
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "rp-v-shongrokkhito",
+      "bn": "সংরক্ষিত",
+      "tr": "shongrokkhito",
+      "en": "reserved; restricted",
+      "band": "mid",
+      "check": {
+        "options": [
+          "weekly",
+          "temporary",
+          "reserved; restricted",
+          "main; chief"
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "id": "rp-v-bipojjonok",
+      "bn": "বিপজ্জনক",
+      "tr": "bipojjonok",
+      "en": "dangerous",
+      "band": "mid",
+      "check": {
+        "options": [
+          "tidy",
+          "weekly",
+          "government",
+          "dangerous"
+        ],
+        "answer": 3
+      }
+    },
+    {
+      "id": "rp-v-prosthan",
+      "bn": "প্রস্থান",
+      "tr": "prosthan",
+      "en": "exit; departure",
+      "band": "low",
+      "check": {
+        "options": [
+          "exit; departure",
+          "entry",
+          "permission",
+          "service"
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "rp-v-ouponnashik",
+      "bn": "ঔপন্যাসিক",
+      "tr": "ouponnashik",
+      "en": "novelist",
+      "band": "low",
+      "check": {
+        "options": [
+          "doctor",
+          "novelist",
+          "lawyer",
+          "farmer"
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "rp-v-shouchagar",
+      "bn": "শৌচাগার",
+      "tr": "shouchagar",
+      "en": "toilet (formal)",
+      "band": "low",
+      "check": {
+        "options": [
+          "kitchen",
+          "office",
+          "toilet",
+          "reception"
+        ],
+        "answer": 2
+      }
+    },
+    {
+      "id": "rp-v-usha",
+      "bn": "ঊষা",
+      "tr": "usha",
+      "en": "dawn",
+      "band": "low",
+      "check": {
+        "options": [
+          "storm",
+          "river",
+          "moon",
+          "dawn"
+        ],
+        "answer": 3
+      }
+    },
+    {
+      "id": "rp-v-bohirgomon",
+      "bn": "বহির্গমন",
+      "tr": "bohirgomon",
+      "en": "exit (way out)",
+      "band": "low",
+      "check": {
+        "options": [
+          "exit (way out)",
+          "lift",
+          "reception",
+          "car park"
+        ],
+        "answer": 0
+      }
+    },
+    {
+      "id": "rp-v-adeshkrome",
+      "bn": "আদেশক্রমে",
+      "tr": "adeshkrome",
+      "en": "by order (of)",
+      "band": "low",
+      "check": {
+        "options": [
+          "for your information",
+          "by order (of)",
+          "with permission",
+          "in a queue"
+        ],
+        "answer": 1
+      }
+    },
+    {
+      "id": "rp-f-niragomon",
+      "bn": "নিরাগমন",
+      "tr": "niragomon",
+      "en": "(made-up word)",
+      "fake": true,
+      "review": "pending"
+    },
+    {
+      "id": "rp-f-pronibesh",
+      "bn": "প্রণিবেশ",
+      "tr": "pronibesh",
+      "en": "(made-up word)",
+      "fake": true,
+      "review": "pending"
+    },
+    {
+      "id": "rp-f-shongsthogito",
+      "bn": "সংস্থগিত",
+      "tr": "shongsthogito",
+      "en": "(made-up word)",
+      "fake": true,
+      "review": "pending"
+    },
+    {
+      "id": "rp-f-biprobesh",
+      "bn": "বিপ্রবেশ",
+      "tr": "biprobesh",
+      "en": "(made-up word)",
+      "fake": true,
+      "review": "pending"
+    },
+    {
+      "id": "rp-f-nirobogoto",
+      "bn": "নিরবগত",
+      "tr": "nirobogoto",
+      "en": "(made-up word)",
+      "fake": true,
+      "review": "pending"
+    },
+    {
+      "id": "rp-f-shongbiponno",
+      "bn": "সংবিপন্ন",
+      "tr": "shongbiponno",
+      "en": "(made-up word)",
+      "fake": true,
+      "review": "pending"
+    }
+  ]
+}
