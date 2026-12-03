@@ -17,6 +17,8 @@ import { StreakCalendar } from "./StreakCalendar";
 import { StrengthBar } from "./StrengthBar";
 import { UnitList } from "./UnitList";
 import { XpChart } from "./XpChart";
+import { YearCard } from "./YearCard";
+import { hasYear, yearCardYear, yearInReview } from "@/lib/profile/year";
 import { useGame } from "@/lib/game/storage";
 
 /**
@@ -32,7 +34,10 @@ export function ProfileView({ words, index, course }: { words: ReviewWord[]; ind
     if (!now) return null;
     const today = localDateKey(new Date(now));
     const stats = profileStats({ progress, memory, words, course, today, now, game: game.stats });
+    const yr = yearCardYear(today);
+    const year = yr === null ? null : yearInReview({ year: yr, progress, memory, words, today });
     return {
+      year: year && hasYear(year) ? year : null,
       stats,
       badges: achievements(stats),
       series: xpSeries(progress, today, 30),
@@ -56,6 +61,7 @@ export function ProfileView({ words, index, course }: { words: ReviewWord[]; ind
           <>
             <Header s={view.stats} />
             <Achievements list={view.badges} />
+            {view.year && <YearCard year={view.year} />}
             <h2 className="mt-10 text-xl font-black">Activity</h2>
             <XpChart series={view.series} goal={progress.settings.dailyGoal} />
             <StreakCalendar weeks={view.weeks} goal={progress.settings.dailyGoal} streak={view.stats.streak} best={view.stats.bestStreak} />
