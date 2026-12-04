@@ -1,0 +1,590 @@
+{
+  "id": "i03-l06",
+  "unit": "i03-must-should-may",
+  "title": "May I? Let me!",
+  "status": "draft",
+  "tip": "**পারা** means 'can', and in a question it asks **permission**: **আমি কি ভিতরে আসতে পারি?** 'May I come in?' Answer with **অবশ্যই** or **হ্যাঁ, আসুন / এসো**.\n\nTo give permission: **আপনি এখানে বসতে পারেন** 'You may sit here.'\n\n**Let** = infinitive + **দেওয়া**: **আমাকে যেতে দাও** 'Let me go', **ওকে ঢুকতে দাও** 'Let him in'. The person let in takes **-কে**. Polite: **যেতে দিন**.\n\nAt most homes and every mosque, shoes come off at the door: **জুতা খুলে ভিতরে আসুন** 'Please take off your shoes and come in.'",
+  "vocab": [
+    {
+      "id": "juta-khule",
+      "bn": "জুতা খুলে",
+      "tr": "juta khule",
+      "en": "taking off (your) shoes",
+      "notes": "জুতা 'shoes' (Kolkata জুতো). Shoes come off at the door of most homes and every mosque."
+    },
+    {
+      "id": "khule",
+      "bn": "খুলে",
+      "tr": "khule",
+      "en": "having taken off",
+      "notes": "Participle of খোলা 'open; take off'."
+    },
+    {
+      "id": "dhukte",
+      "bn": "ঢুকতে",
+      "tr": "dhukte",
+      "en": "to enter"
+    },
+    {
+      "id": "tulte",
+      "bn": "তুলতে",
+      "tr": "tulte",
+      "en": "to take (a photo)",
+      "notes": "ছবি তুলতে 'to take photos'."
+    },
+    {
+      "id": "rakhte",
+      "bn": "রাখতে",
+      "tr": "rakhte",
+      "en": "to put",
+      "notes": "ব্যাগ রাখতে 'to put (down) a bag'."
+    },
+    {
+      "id": "jete-dao",
+      "bn": "যেতে দাও",
+      "tr": "jete dao",
+      "en": "let (me) go",
+      "notes": "Infinitive + দেওয়া = 'let': ওকে ঢুকতে দাও 'let him in'. Polite: যেতে দিন."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "e01",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "আমাদের সাতটায় পৌঁছানোর কথা।",
+        "tr": "amader shattay pou~chhanor kotha.",
+        "en": "We're supposed to arrive at seven."
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "আমাদের সাতটায় পৌঁছানোর দরকার নেই।",
+        "আমরা সাতটায় পৌঁছালাম।",
+        "আমাদের সাতটায় পৌঁছানোর কথা।",
+        "আমাদের সাতটায় আসার কথা ছিল।"
+      ],
+      "answer": 2,
+      "why": "**পৌঁছানোর কথা** 'supposed to arrive'."
+    },
+    {
+      "id": "e02",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "দরকার নেই",
+        "tr": "dorkar nei",
+        "en": "no need"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "কথা",
+        "বাকি",
+        "শুরু",
+        "দরকার নেই"
+      ],
+      "answer": 3,
+      "why": "**দরকার নেই** 'no need'."
+    },
+    {
+      "id": "e03",
+      "type": "reading",
+      "title": "At the door",
+      "lines": [
+        {
+          "speaker": "Rafi",
+          "bn": "আসসালামু আলাইকুম, আন্টি। আমি কি ভিতরে আসতে পারি?",
+          "tr": "assalamu alaikum, anti. ami ki bhitore ashte pari?",
+          "en": "Assalamu alaikum, Auntie. May I come in?"
+        },
+        {
+          "speaker": "Auntie",
+          "bn": "ওয়ালাইকুম আসসালাম। অবশ্যই, এসো।",
+          "tr": "walaikum assalam. oboshshoi, esho.",
+          "en": "Walaikum assalam. Of course, come in."
+        },
+        {
+          "speaker": "Rafi",
+          "bn": "আমাকে কি জুতা খুলে ঢুকতে হবে?",
+          "tr": "amake ki juta khule dhukte hobe?",
+          "en": "Do I have to take my shoes off to come in?"
+        },
+        {
+          "speaker": "Auntie",
+          "bn": "হ্যাঁ, জুতা খুলে ভিতরে এসো।",
+          "tr": "hya~, juta khule bhitore esho.",
+          "en": "Yes, take off your shoes and come in."
+        },
+        {
+          "speaker": "Rafi",
+          "bn": "আমি কি ব্যাগ এখানে রাখতে পারি?",
+          "tr": "ami ki byag ekhane rakhte pari?",
+          "en": "Can I put my bag here?"
+        },
+        {
+          "speaker": "Auntie",
+          "bn": "হ্যাঁ, রাখো। বসো, আমি চা নিয়ে আসছি।",
+          "tr": "hya~, rakho. bosho, ami cha niye ashchhi.",
+          "en": "Yes, put it there. Sit down, I'll bring some tea."
+        }
+      ],
+      "question": "What does Rafi have to do before coming in?",
+      "options": [
+        "Take off his shoes",
+        "Wash his hands",
+        "Charge his phone"
+      ],
+      "answer": 0,
+      "why": "**জুতা খুলে ভিতরে এসো** 'take off your shoes and come in'."
+    },
+    {
+      "id": "e04",
+      "type": "reading",
+      "title": "At the door",
+      "lines": [
+        {
+          "speaker": "Rafi",
+          "bn": "আসসালামু আলাইকুম, আন্টি। আমি কি ভিতরে আসতে পারি?",
+          "tr": "assalamu alaikum, anti. ami ki bhitore ashte pari?",
+          "en": "Assalamu alaikum, Auntie. May I come in?"
+        },
+        {
+          "speaker": "Auntie",
+          "bn": "ওয়ালাইকুম আসসালাম। অবশ্যই, এসো।",
+          "tr": "walaikum assalam. oboshshoi, esho.",
+          "en": "Walaikum assalam. Of course, come in."
+        },
+        {
+          "speaker": "Rafi",
+          "bn": "আমাকে কি জুতা খুলে ঢুকতে হবে?",
+          "tr": "amake ki juta khule dhukte hobe?",
+          "en": "Do I have to take my shoes off to come in?"
+        },
+        {
+          "speaker": "Auntie",
+          "bn": "হ্যাঁ, জুতা খুলে ভিতরে এসো।",
+          "tr": "hya~, juta khule bhitore esho.",
+          "en": "Yes, take off your shoes and come in."
+        },
+        {
+          "speaker": "Rafi",
+          "bn": "আমি কি ব্যাগ এখানে রাখতে পারি?",
+          "tr": "ami ki byag ekhane rakhte pari?",
+          "en": "Can I put my bag here?"
+        },
+        {
+          "speaker": "Auntie",
+          "bn": "হ্যাঁ, রাখো। বসো, আমি চা নিয়ে আসছি।",
+          "tr": "hya~, rakho. bosho, ami cha niye ashchhi.",
+          "en": "Yes, put it there. Sit down, I'll bring some tea."
+        }
+      ],
+      "question": "What does Auntie go to get?",
+      "options": [
+        "Sweets",
+        "Water",
+        "Tea"
+      ],
+      "answer": 2,
+      "why": "**আমি চা নিয়ে আসছি** 'I'm bringing tea'."
+    },
+    {
+      "id": "e05",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "এখানে কি ছবি তুলতে পারি?",
+        "tr": "ekhane ki chhobi tulte pari?",
+        "en": "Can I take photos here?"
+      },
+      "options": [
+        "Can you take my photo?",
+        "There are photos here.",
+        "I can't take photos here.",
+        "Can I take photos here?"
+      ],
+      "answer": 3,
+      "why": "**ছবি তুলতে পারি?** 'may I take photos?'"
+    },
+    {
+      "id": "e06",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "আম্মু আমাকে রাতে বাইরে যেতে দেন না।",
+        "tr": "ammu amake rate baire jete den na.",
+        "en": "Mum doesn't let me go out at night."
+      },
+      "options": [
+        "Mum doesn't let me go out at night.",
+        "Mum doesn't go out at night.",
+        "Mum lets me go out at night.",
+        "Mum told me to go out."
+      ],
+      "answer": 0,
+      "why": "**যেতে দেন না** 'doesn't let (me) go'."
+    },
+    {
+      "id": "e07",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "দরজা খুলে আমাকে ভিতরে ঢুকতে দাও।",
+        "tr": "dorja khule amake bhitore dhukte dao.",
+        "en": "Open the door and let me in."
+      },
+      "options": [
+        "Close the door and go out.",
+        "Open the door and let me in.",
+        "I opened the door and went in.",
+        "Don't let him in."
+      ],
+      "answer": 1,
+      "why": "**খুলে** 'having opened'; **ঢুকতে দাও** 'let (me) in'."
+    },
+    {
+      "id": "e08",
+      "type": "match_pairs",
+      "pairs": [
+        {
+          "bn": "জুতা খুলে",
+          "tr": "juta khule",
+          "en": "taking off (your) shoes"
+        },
+        {
+          "bn": "ঢুকতে",
+          "tr": "dhukte",
+          "en": "to enter"
+        },
+        {
+          "bn": "তুলতে",
+          "tr": "tulte",
+          "en": "to take (a photo)"
+        },
+        {
+          "bn": "রাখতে",
+          "tr": "rakhte",
+          "en": "to put"
+        },
+        {
+          "bn": "যেতে দাও",
+          "tr": "jete dao",
+          "en": "let (me) go"
+        }
+      ]
+    },
+    {
+      "id": "e09",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "আমি কি এখানে ব্যাগ রাখতে পারি?",
+        "tr": "ami ki ekhane byag rakhte pari?",
+        "en": "May I put my bag here?"
+      },
+      "blank": "পারি",
+      "options": [
+        "চাই",
+        "হবে",
+        "পারি",
+        "দাও"
+      ],
+      "answer": 2,
+      "why": "Asking permission: **কি + infinitive + পারি?**"
+    },
+    {
+      "id": "e10",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "আমাকে যেতে দাও।",
+        "tr": "amake jete dao.",
+        "en": "Let me go."
+      },
+      "blank": "দাও",
+      "options": [
+        "হবে",
+        "দাও",
+        "পারো",
+        "চাও"
+      ],
+      "answer": 1,
+      "why": "'Let' = infinitive + **দাও**. আমাকে যেতে হবে is 'I have to go'."
+    },
+    {
+      "id": "e11",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "আপনি এখানে বসতে পারেন।",
+        "tr": "apni ekhane boshte paren.",
+        "en": "You may sit here."
+      },
+      "options": [
+        "You have to sit here.",
+        "Can I sit here?",
+        "You may sit here.",
+        "You sat here."
+      ],
+      "answer": 2,
+      "why": "**বসতে পারেন** 'you may sit'."
+    },
+    {
+      "id": "e12",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "ওকে ভিতরে ঢুকতে দাও।",
+        "tr": "oke bhitore dhukte dao.",
+        "en": "Let him come in."
+      },
+      "blank": "ওকে",
+      "options": [
+        "ও",
+        "ওর",
+        "আমি",
+        "ওকে"
+      ],
+      "answer": 3,
+      "why": "The person you let in takes **-কে**: **ওকে**."
+    },
+    {
+      "id": "e13",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "জুতা খুলে ভিতরে আসুন।",
+        "tr": "juta khule bhitore ashun.",
+        "en": "Please take off your shoes and come in."
+      },
+      "blank": "খুলে",
+      "accepted": [
+        "খুলে",
+        "khule",
+        "khulee"
+      ],
+      "why": "**খুলে** 'having taken off'."
+    },
+    {
+      "id": "e14",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "আমি কি ভিতরে আসতে পারি?",
+        "tr": "ami ki bhitore ashte pari?",
+        "en": "May I come in?"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "আমি কি ভিতরে আসতে চাই?",
+        "আমি কি ভিতরে আসতে পারি?",
+        "আমাকে কি ভিতরে আসতে হবে?",
+        "আপনি কি ভিতরে আসতে পারেন?"
+      ],
+      "answer": 1,
+      "why": "'May I' = **আমি কি … পারি?**"
+    },
+    {
+      "id": "e15",
+      "type": "word_bank",
+      "prompt": {
+        "bn": "এখানে জুতা খুলে ঢুকতে হয়।",
+        "tr": "ekhane juta khule dhukte hoy.",
+        "en": "Here you have to take off your shoes to go in."
+      },
+      "direction": "en_to_bn",
+      "tiles": [
+        "জুতা",
+        "ঢুকতে",
+        "খুলতে",
+        "পারি",
+        "দাও",
+        "এখানে",
+        "হয়",
+        "খুলে"
+      ],
+      "answer": [
+        "এখানে",
+        "জুতা",
+        "খুলে",
+        "ঢুকতে",
+        "হয়"
+      ],
+      "why": "**জুতা খুলে ঢুকতে হয়** 'you have to go in with shoes off'."
+    },
+    {
+      "id": "e16",
+      "type": "word_bank",
+      "prompt": {
+        "bn": "এখানে কি ছবি তুলতে পারি?",
+        "tr": "ekhane ki chhobi tulte pari?",
+        "en": "Can I take photos here?"
+      },
+      "direction": "en_to_bn",
+      "tiles": [
+        "কি",
+        "পারি",
+        "দাও",
+        "হবে",
+        "ছবি",
+        "তুমি",
+        "তুলতে",
+        "এখানে"
+      ],
+      "answer": [
+        "এখানে",
+        "কি",
+        "ছবি",
+        "তুলতে",
+        "পারি"
+      ],
+      "alt": [
+        [
+          "এখানে",
+          "ছবি",
+          "তুলতে",
+          "পারি",
+          "কি"
+        ]
+      ],
+      "why": "**ছবি তুলতে পারি?**"
+    },
+    {
+      "id": "e17",
+      "type": "type_translation",
+      "prompt": {
+        "bn": "আমাকে যেতে দাও।",
+        "tr": "amake jete dao.",
+        "en": "Let me go."
+      },
+      "direction": "en_to_bn",
+      "accepted": [
+        "আমাকে যেতে দাও",
+        "আমাকে যেতে দিন",
+        "আমাকে যেতে দেন",
+        "amake jete dao",
+        "amake jete din",
+        "amake jete den"
+      ],
+      "why": "**আমাকে** + **যেতে দাও**."
+    },
+    {
+      "id": "e18",
+      "type": "type_translation",
+      "prompt": {
+        "bn": "আমি কি এখানে ব্যাগ রাখতে পারি?",
+        "tr": "ami ki ekhane byag rakhte pari?",
+        "en": "May I put my bag here?"
+      },
+      "direction": "en_to_bn",
+      "accepted": [
+        "আমি কি এখানে ব্যাগ রাখতে পারি",
+        "এখানে কি ব্যাগ রাখতে পারি",
+        "আমি কি ব্যাগ এখানে রাখতে পারি",
+        "আমি কি এখানে ব্যাগটা রাখতে পারি",
+        "ami ki ekhane byag rakhte pari",
+        "ekhane ki byag rakhte pari",
+        "ami ki byag ekhane rakhte pari",
+        "ami ki ekhane rakhte pari"
+      ],
+      "why": "**রাখতে পারি?** 'may I put?'"
+    },
+    {
+      "id": "r01",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "অনুষ্ঠান কখন শুরু হবে?",
+        "tr": "onushthan kokhon shuru hobe?",
+        "en": "When will the event start?"
+      },
+      "blank": "অনুষ্ঠান",
+      "options": [
+        "অনুষ্ঠান",
+        "দরকার",
+        "বছরের",
+        "ছাত্র"
+      ],
+      "answer": 0,
+      "recycle": true
+    },
+    {
+      "id": "r02",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "দেখা করা",
+        "tr": "dekha kora",
+        "en": "meeting (someone)"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "কেটে গেছে",
+        "দেখা করা",
+        "চেষ্টা করা",
+        "তাই না"
+      ],
+      "answer": 1,
+      "recycle": true
+    },
+    {
+      "id": "r03",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "চেষ্টা করা",
+        "tr": "cheshta kora",
+        "en": "trying"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "ঈদ মোবারক",
+        "মনে পড়ে",
+        "কখনো না",
+        "চেষ্টা করা"
+      ],
+      "answer": 3,
+      "recycle": true
+    },
+    {
+      "id": "r04",
+      "type": "match_pairs",
+      "pairs": [
+        {
+          "bn": "শোনা",
+          "tr": "shona",
+          "en": "listening"
+        },
+        {
+          "bn": "থাকা",
+          "tr": "thaka",
+          "en": "living"
+        },
+        {
+          "bn": "শেখা",
+          "tr": "shekha",
+          "en": "learning"
+        },
+        {
+          "bn": "শেষে",
+          "tr": "sheshe",
+          "en": "at the end"
+        }
+      ],
+      "recycle": true
+    },
+    {
+      "id": "r05",
+      "type": "match_pairs",
+      "pairs": [
+        {
+          "bn": "অবশেষে",
+          "tr": "obosheshe",
+          "en": "finally"
+        },
+        {
+          "bn": "পড়া",
+          "tr": "pora",
+          "en": "studying"
+        },
+        {
+          "bn": "এরপর",
+          "tr": "erpor",
+          "en": "after this"
+        },
+        {
+          "bn": "যাওয়া",
+          "tr": "jawa",
+          "en": "going"
+        }
+      ],
+      "recycle": true
+    }
+  ]
+}

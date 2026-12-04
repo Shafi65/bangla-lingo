@@ -423,55 +423,52 @@
     },
     {
       "id": "r01",
-      "type": "select_translation",
-      "prompt": {
-        "bn": "পরিচ্ছন্ন",
-        "tr": "porichchhonno",
-        "en": "clean; tidy"
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "মসজিদ পরিচ্ছন্ন রাখুন।",
+        "tr": "moshjid porichchhonno rakhun.",
+        "en": "Keep the mosque clean."
       },
-      "direction": "bn_to_en",
       "options": [
-        "elderly",
-        "old (of people)",
-        "clean; tidy",
-        "careful!; beware"
+        "Keep the mosque clean.",
+        "What time do you go to bed?",
+        "It's got very hot now.",
+        "What is your name?"
       ],
-      "answer": 2,
+      "answer": 0,
       "recycle": true
     },
     {
       "id": "r02",
-      "type": "listen_select",
-      "audio": {
+      "type": "select_translation",
+      "prompt": {
         "bn": "নির্দিষ্ট",
         "tr": "nirdishto",
         "en": "designated; set"
       },
+      "direction": "en_to_bn",
       "options": [
-        "পাতলা",
+        "মজার",
+        "সুন্দর",
         "নির্দিষ্ট",
-        "হলুদ",
-        "হালকা"
+        "জরুরি"
       ],
-      "answer": 1,
+      "answer": 2,
       "recycle": true
     },
     {
       "id": "r03",
       "type": "fill_blank",
       "sentence": {
-        "bn": "ময়লা নির্দিষ্ট স্থানে ফেলুন।",
-        "tr": "moyla nirdishto sthane felun.",
-        "en": "Put rubbish in the place provided."
+        "bn": "এই স্থানে ধূমপান নিষেধ।",
+        "tr": "ei sthane dhumpan nishedh.",
+        "en": "Smoking is not allowed in this place."
       },
       "blank": "স্থানে",
-      "options": [
-        "অনুমতি",
+      "accepted": [
         "স্থানে",
-        "স্বামী",
-        "বার"
+        "sthane"
       ],
-      "answer": 1,
       "recycle": true
     },
     {
@@ -479,24 +476,24 @@
       "type": "match_pairs",
       "pairs": [
         {
-          "bn": "আগামীকাল",
-          "tr": "agamikal",
-          "en": "tomorrow"
-        },
-        {
           "bn": "নব্বই",
           "tr": "nobboi",
           "en": "ninety"
         },
         {
+          "bn": "রাখি",
+          "tr": "rakhi",
+          "en": "I keep"
+        },
+        {
+          "bn": "ঘুমালাম",
+          "tr": "ghumalam",
+          "en": "I slept"
+        },
+        {
           "bn": "আড়াই",
           "tr": "arai",
           "en": "two and a half"
-        },
-        {
-          "bn": "বস",
-          "tr": "bosh",
-          "en": "sit (intimate)"
         }
       ],
       "recycle": true
@@ -506,24 +503,24 @@
       "type": "match_pairs",
       "pairs": [
         {
-          "bn": "কে",
-          "tr": "ke",
-          "en": "who"
+          "bn": "খায়",
+          "tr": "khay",
+          "en": "(he/she/they) eats"
         },
         {
-          "bn": "সাধারণত",
-          "tr": "shadharonoto",
-          "en": "usually"
+          "bn": "থাকব",
+          "tr": "thakbo",
+          "en": "I will stay"
         },
         {
-          "bn": "জানাও",
-          "tr": "janao",
-          "en": "let (me) know (familiar)"
+          "bn": "পেয়েছি",
+          "tr": "peyechhi",
+          "en": "I have got"
         },
         {
-          "bn": "যেতে",
-          "tr": "jete",
-          "en": "to go"
+          "bn": "নন",
+          "tr": "non",
+          "en": "is not / are not (polite)"
         }
       ],
       "recycle": true

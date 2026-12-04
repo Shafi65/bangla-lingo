@@ -441,35 +441,35 @@
     },
     {
       "id": "r01",
-      "type": "listen_meaning",
-      "audio": {
-        "bn": "বাড়ি ভাড়া দেওয়া হইবে।",
-        "tr": "bari bhara deoa hoibe.",
-        "en": "House to let."
+      "type": "select_translation",
+      "prompt": {
+        "bn": "হইবে",
+        "tr": "hoibe",
+        "en": "will be (sadhu)"
       },
+      "direction": "bn_to_en",
       "options": [
-        "I read and write Bengali.",
-        "The film was very good.",
-        "At Eid we go to the village.",
-        "House to let."
+        "will be (sadhu)",
+        "let's",
+        "(you/he/she, polite) eat",
+        "I was"
       ],
-      "answer": 3,
+      "answer": 0,
       "recycle": true
     },
     {
       "id": "r02",
-      "type": "select_translation",
-      "prompt": {
+      "type": "listen_select",
+      "audio": {
         "bn": "সর্বসাধারণের",
         "tr": "shorboshadharoner",
         "en": "of the general public"
       },
-      "direction": "en_to_bn",
       "options": [
-        "লিফট",
-        "জায়গা",
+        "পূজা",
+        "দাম",
         "সর্বসাধারণের",
-        "প্রশ্ন"
+        "মেলায়"
       ],
       "answer": 2,
       "recycle": true
@@ -483,10 +483,13 @@
         "en": "Put rubbish in the place provided."
       },
       "blank": "ফেলুন",
-      "accepted": [
-        "ফেলুন",
-        "felun"
+      "options": [
+        "আসতে",
+        "করেননি",
+        "বলল",
+        "ফেলুন"
       ],
+      "answer": 3,
       "recycle": true
     },
     {
@@ -494,24 +497,24 @@
       "type": "match_pairs",
       "pairs": [
         {
-          "bn": "অনুরোধ",
-          "tr": "onurodh",
-          "en": "request"
-        },
-        {
-          "bn": "খুলুন",
-          "tr": "khulun",
-          "en": "please take off; open (standard)"
-        },
-        {
           "bn": "স্থানে",
           "tr": "sthane",
           "en": "in the place; at the place"
         },
         {
+          "bn": "অনুরোধ",
+          "tr": "onurodh",
+          "en": "request"
+        },
+        {
           "bn": "নির্দিষ্ট",
           "tr": "nirdishto",
           "en": "designated; set"
+        },
+        {
+          "bn": "খুলুন",
+          "tr": "khulun",
+          "en": "please take off; open (standard)"
         }
       ],
       "recycle": true
@@ -521,24 +524,24 @@
       "type": "match_pairs",
       "pairs": [
         {
-          "bn": "তোমাকে",
-          "tr": "tomake",
-          "en": "you (familiar, object)"
-        },
-        {
-          "bn": "পরিচ্ছন্ন",
-          "tr": "porichchhonno",
-          "en": "clean; tidy"
-        },
-        {
           "bn": "স্থান",
           "tr": "sthan",
           "en": "place"
         },
         {
-          "bn": "পরশু",
-          "tr": "porshu",
-          "en": "the day after tomorrow"
+          "bn": "উঠি",
+          "tr": "uthi",
+          "en": "I get up"
+        },
+        {
+          "bn": "জানাবেন",
+          "tr": "janaben",
+          "en": "please let (me) know (polite)"
+        },
+        {
+          "bn": "পরিচ্ছন্ন",
+          "tr": "porichchhonno",
+          "en": "clean; tidy"
         }
       ],
       "recycle": true

@@ -414,35 +414,35 @@
     },
     {
       "id": "r01",
-      "type": "listen_meaning",
-      "audio": {
-        "bn": "সবাইকে ঈদের শুভেচ্ছা।",
-        "tr": "shobaike ider shubhechchha.",
-        "en": "Eid greetings to everyone."
+      "type": "select_translation",
+      "prompt": {
+        "bn": "খাবি",
+        "tr": "khabi",
+        "en": "will you eat (intimate)"
       },
+      "direction": "bn_to_en",
       "options": [
-        "Today is Friday.",
-        "Eid greetings to everyone.",
-        "Please speak a little louder.",
-        "How are you guys?"
+        "you (polite) / he, she (polite) will do",
+        "will you eat (intimate)",
+        "bought",
+        "will you come (intimate)"
       ],
       "answer": 1,
       "recycle": true
     },
     {
       "id": "r02",
-      "type": "select_translation",
-      "prompt": {
-        "bn": "সবার",
-        "tr": "shobar",
-        "en": "everyone's; of all"
+      "type": "listen_select",
+      "audio": {
+        "bn": "ওইটা",
+        "tr": "oita",
+        "en": "that one"
       },
-      "direction": "en_to_bn",
       "options": [
-        "তুই",
-        "তোমাদের",
-        "কোন",
-        "সবার"
+        "কিছু",
+        "সে",
+        "ওনাকে",
+        "ওইটা"
       ],
       "answer": 3,
       "recycle": true
@@ -451,15 +451,18 @@
       "id": "r03",
       "type": "fill_blank",
       "sentence": {
-        "bn": "তুই কি রান্না করতে পারিস?",
-        "tr": "tui ki ranna korte parish?",
-        "en": "Can you cook? (intimate)"
+        "bn": "আমি কি এটা নিতে পারি?",
+        "tr": "ami ki eta nite pari?",
+        "en": "May I take this?"
       },
-      "blank": "পারিস",
-      "accepted": [
-        "পারিস",
-        "parish"
+      "blank": "নিতে",
+      "options": [
+        "করব",
+        "নিতে",
+        "করবি",
+        "বলো"
       ],
+      "answer": 1,
       "recycle": true
     },
     {
@@ -467,24 +470,24 @@
       "type": "match_pairs",
       "pairs": [
         {
-          "bn": "দিলাম",
-          "tr": "dilam",
-          "en": "I gave"
+          "bn": "লেগেছে",
+          "tr": "legechhe",
+          "en": "has come on (felt)"
         },
         {
-          "bn": "অবশ্যই",
-          "tr": "oboshshoi",
-          "en": "of course"
+          "bn": "বসুন",
+          "tr": "boshun",
+          "en": "please sit (standard)"
         },
         {
-          "bn": "ত্রিশ",
-          "tr": "trish",
-          "en": "thirty"
+          "bn": "এলে",
+          "tr": "ele",
+          "en": "you came (familiar)"
         },
         {
-          "bn": "বছরে",
-          "tr": "bochhore",
-          "en": "in a year"
+          "bn": "বিশ",
+          "tr": "bish",
+          "en": "twenty"
         }
       ],
       "recycle": true
@@ -494,24 +497,24 @@
       "type": "match_pairs",
       "pairs": [
         {
-          "bn": "দেখছে",
-          "tr": "dekhchhe",
-          "en": "is watching"
+          "bn": "দুইটা",
+          "tr": "duita",
+          "en": "two (things)"
         },
         {
-          "bn": "বারো",
-          "tr": "baro",
-          "en": "twelve"
+          "bn": "খেলাম",
+          "tr": "khelam",
+          "en": "I ate"
         },
         {
-          "bn": "পাঠাও",
-          "tr": "pathao",
-          "en": "send (familiar)"
+          "bn": "চল",
+          "tr": "chol",
+          "en": "let's"
         },
         {
-          "bn": "কোন",
-          "tr": "kon",
-          "en": "which"
+          "bn": "সত্তর",
+          "tr": "shottor",
+          "en": "seventy"
         }
       ],
       "recycle": true

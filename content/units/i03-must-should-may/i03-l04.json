@@ -1,0 +1,599 @@
+{
+  "id": "i03-l04",
+  "unit": "i03-must-should-may",
+  "title": "You should",
+  "status": "draft",
+  "tip": "**Should** = person in the **genitive** + verbal noun + **উচিত**:\n\n**তোমার ডাক্তার দেখানো উচিত** 'You should see a doctor.'\n**আপনার আরও পানি খাওয়া উচিত** 'You should drink more water.'\n\n'Shouldn't' is **উচিত না**: **তোমার রাত জাগা উচিত না**.\n'Should have' is **উচিত ছিল**: **আমার আগে আসা উচিত ছিল** 'I should have come earlier.'\n\nCompare the two frames:\n- **আমাকে যেতে হবে** (-কে + infinitive): I must go.\n- **আমার যাওয়া উচিত** (-র + verbal noun): I should go.\n\nNever *যেতে উচিত.",
+  "vocab": [
+    {
+      "id": "uchit",
+      "bn": "উচিত",
+      "tr": "uchit",
+      "en": "should",
+      "notes": "Genitive + verbal noun + উচিত: তোমার যাওয়া উচিত 'you should go'. Negative: উচিত না (also উচিত নয়)."
+    },
+    {
+      "id": "uchit-chhilo",
+      "bn": "উচিত ছিল",
+      "tr": "uchit chhilo",
+      "en": "should have",
+      "notes": "Regret or criticism about the past: আমার আগে আসা উচিত ছিল 'I should have come earlier'."
+    },
+    {
+      "id": "poramorsho",
+      "bn": "পরামর্শ",
+      "tr": "poramorsho",
+      "en": "advice",
+      "notes": "পরামর্শ দেওয়া 'to give advice'."
+    },
+    {
+      "id": "daktar-dekhano",
+      "bn": "ডাক্তার দেখানো",
+      "tr": "daktar dekhano",
+      "en": "seeing a doctor",
+      "notes": "Lit. 'showing (yourself to) a doctor'. দেখানো is the causative of দেখা (more in I10)."
+    },
+    {
+      "id": "thikmoto",
+      "bn": "ঠিকমতো",
+      "tr": "thikmoto",
+      "en": "properly",
+      "notes": "Also spelled ঠিকমত."
+    },
+    {
+      "id": "shabdhane",
+      "bn": "সাবধানে",
+      "tr": "shabdhane",
+      "en": "carefully",
+      "notes": "Also a goodbye: সাবধানে যেও 'go safely'."
+    },
+    {
+      "id": "cheshta",
+      "bn": "চেষ্টা",
+      "tr": "cheshta",
+      "en": "attempt"
+    },
+    {
+      "id": "cheshta-kora",
+      "bn": "চেষ্টা করা",
+      "tr": "cheshta kora",
+      "en": "trying",
+      "notes": "আমি চেষ্টা করব 'I'll try'."
+    },
+    {
+      "id": "rat-jaga",
+      "bn": "রাত জাগা",
+      "tr": "rat jaga",
+      "en": "staying up late",
+      "notes": "Lit. 'night-waking'."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "e01",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "যাওয়ার আগে",
+        "tr": "jawar age",
+        "en": "before going"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "যাওয়ার পরে",
+        "যাওয়ার আগে",
+        "যাওয়ার সময়",
+        "যাওয়ার জন্য"
+      ],
+      "answer": 1,
+      "why": "**আগে** 'before'."
+    },
+    {
+      "id": "e02",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "ব্যায়াম",
+        "tr": "byayam",
+        "en": "exercise"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "বিশ্রাম",
+        "ঘুম",
+        "ব্যায়াম",
+        "কাজ"
+      ],
+      "answer": 2,
+      "why": "**ব্যায়াম** 'exercise'; **বিশ্রাম** 'rest'."
+    },
+    {
+      "id": "e03",
+      "type": "reading",
+      "title": "You look tired",
+      "lines": [
+        {
+          "speaker": "Nadia",
+          "bn": "তোমাকে খুব ক্লান্ত লাগছে।",
+          "tr": "tomake khub klanto lagchhe.",
+          "en": "You look very tired."
+        },
+        {
+          "speaker": "Rafi",
+          "bn": "হ্যাঁ, কাল সারারাত কাজ করেছি।",
+          "tr": "hya~, kal shararat kaj korechhi.",
+          "en": "Yes, I worked all night last night."
+        },
+        {
+          "speaker": "Nadia",
+          "bn": "রাত জাগা ঠিক না। তোমার ঠিকমতো ঘুমানো উচিত।",
+          "tr": "rat jaga thik na. tomar thikmoto ghumano uchit.",
+          "en": "Staying up late isn't good. You should sleep properly."
+        },
+        {
+          "speaker": "Rafi",
+          "bn": "জানি। আর আমার মাথা ব্যথা করছে।",
+          "tr": "jani. ar amar matha byatha korchhe.",
+          "en": "I know. And I've got a headache."
+        },
+        {
+          "speaker": "Nadia",
+          "bn": "তাহলে তোমার ডাক্তার দেখানো উচিত।",
+          "tr": "tahole tomar daktar dekhano uchit.",
+          "en": "Then you should see a doctor."
+        },
+        {
+          "speaker": "Rafi",
+          "bn": "ঠিক আছে, আমি চেষ্টা করব। তোমার পরামর্শ ভালো।",
+          "tr": "thik achhe, ami cheshta korbo. tomar poramorsho bhalo.",
+          "en": "OK, I'll try. Your advice is good."
+        }
+      ],
+      "question": "Why is Rafi tired?",
+      "options": [
+        "He is ill",
+        "He worked all night",
+        "He ran to work"
+      ],
+      "answer": 1,
+      "why": "**কাল সারারাত কাজ করেছি** 'I worked all night last night.'"
+    },
+    {
+      "id": "e04",
+      "type": "reading",
+      "title": "You look tired",
+      "lines": [
+        {
+          "speaker": "Nadia",
+          "bn": "তোমাকে খুব ক্লান্ত লাগছে।",
+          "tr": "tomake khub klanto lagchhe.",
+          "en": "You look very tired."
+        },
+        {
+          "speaker": "Rafi",
+          "bn": "হ্যাঁ, কাল সারারাত কাজ করেছি।",
+          "tr": "hya~, kal shararat kaj korechhi.",
+          "en": "Yes, I worked all night last night."
+        },
+        {
+          "speaker": "Nadia",
+          "bn": "রাত জাগা ঠিক না। তোমার ঠিকমতো ঘুমানো উচিত।",
+          "tr": "rat jaga thik na. tomar thikmoto ghumano uchit.",
+          "en": "Staying up late isn't good. You should sleep properly."
+        },
+        {
+          "speaker": "Rafi",
+          "bn": "জানি। আর আমার মাথা ব্যথা করছে।",
+          "tr": "jani. ar amar matha byatha korchhe.",
+          "en": "I know. And I've got a headache."
+        },
+        {
+          "speaker": "Nadia",
+          "bn": "তাহলে তোমার ডাক্তার দেখানো উচিত।",
+          "tr": "tahole tomar daktar dekhano uchit.",
+          "en": "Then you should see a doctor."
+        },
+        {
+          "speaker": "Rafi",
+          "bn": "ঠিক আছে, আমি চেষ্টা করব। তোমার পরামর্শ ভালো।",
+          "tr": "thik achhe, ami cheshta korbo. tomar poramorsho bhalo.",
+          "en": "OK, I'll try. Your advice is good."
+        }
+      ],
+      "question": "What does Nadia advise?",
+      "options": [
+        "Sleep properly and see a doctor",
+        "Work at night",
+        "Drink more tea"
+      ],
+      "answer": 0,
+      "why": "**তোমার ঠিকমতো ঘুমানো উচিত** … **তোমার ডাক্তার দেখানো উচিত**."
+    },
+    {
+      "id": "e05",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "আমার আগে আসা উচিত ছিল।",
+        "tr": "amar age asha uchit chhilo.",
+        "en": "I should have come earlier."
+      },
+      "options": [
+        "I should come earlier.",
+        "I came earlier.",
+        "I have to come earlier.",
+        "I should have come earlier."
+      ],
+      "answer": 3,
+      "why": "**উচিত ছিল** 'should have'."
+    },
+    {
+      "id": "e06",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "রাতে সাবধানে চালাতে হবে।",
+        "tr": "rate shabdhane chalate hobe.",
+        "en": "You have to drive carefully at night."
+      },
+      "options": [
+        "You have to drive carefully at night.",
+        "You shouldn't drive at night.",
+        "I drove carefully last night.",
+        "You can drive at night."
+      ],
+      "answer": 0,
+      "why": "**সাবধানে** 'carefully'."
+    },
+    {
+      "id": "e07",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "আপনার আরও পানি খাওয়া উচিত।",
+        "tr": "apnar aro pani khawa uchit.",
+        "en": "You should drink more water."
+      },
+      "options": [
+        "You drank a lot of water.",
+        "You should drink more water.",
+        "You need some water now.",
+        "You shouldn't drink so much water."
+      ],
+      "answer": 1,
+      "why": "**আপনার … খাওয়া উচিত** 'you should drink'."
+    },
+    {
+      "id": "e08",
+      "type": "match_pairs",
+      "pairs": [
+        {
+          "bn": "উচিত ছিল",
+          "tr": "uchit chhilo",
+          "en": "should have"
+        },
+        {
+          "bn": "পরামর্শ",
+          "tr": "poramorsho",
+          "en": "advice"
+        },
+        {
+          "bn": "ঠিকমতো",
+          "tr": "thikmoto",
+          "en": "properly"
+        },
+        {
+          "bn": "সাবধানে",
+          "tr": "shabdhane",
+          "en": "carefully"
+        },
+        {
+          "bn": "চেষ্টা",
+          "tr": "cheshta",
+          "en": "attempt"
+        }
+      ]
+    },
+    {
+      "id": "e09",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "তোমার ডাক্তার দেখানো উচিত।",
+        "tr": "tomar daktar dekhano uchit.",
+        "en": "You should see a doctor."
+      },
+      "blank": "তোমার",
+      "options": [
+        "তোমাকে",
+        "তুমি",
+        "তোমার",
+        "তোমরা"
+      ],
+      "answer": 2,
+      "why": "**উচিত** takes the genitive: **তোমার**. (হবে takes -কে.)"
+    },
+    {
+      "id": "e10",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "তোমার রাত জাগা উচিত না।",
+        "tr": "tomar rat jaga uchit na.",
+        "en": "You shouldn't stay up late."
+      },
+      "blank": "উচিত",
+      "options": [
+        "উচিত",
+        "হবে",
+        "পারি",
+        "চাই"
+      ],
+      "answer": 0,
+      "why": "'Shouldn't' = **উচিত না**."
+    },
+    {
+      "id": "e11",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "আমাদের আরও চেষ্টা করা উচিত।",
+        "tr": "amader aro cheshta kora uchit.",
+        "en": "We should try harder."
+      },
+      "options": [
+        "We tried hard.",
+        "We have to try again.",
+        "We should try harder.",
+        "We don't need to try."
+      ],
+      "answer": 2,
+      "why": "**চেষ্টা করা** 'trying' + **উচিত**."
+    },
+    {
+      "id": "e12",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "তোমার আগে বলা উচিত ছিল।",
+        "tr": "tomar age bola uchit chhilo.",
+        "en": "You should have said so earlier."
+      },
+      "blank": "উচিত ছিল",
+      "options": [
+        "উচিত",
+        "হবে",
+        "উচিত ছিল",
+        "হয়েছিল"
+      ],
+      "answer": 2,
+      "why": "'Should have' = **উচিত ছিল**."
+    },
+    {
+      "id": "e13",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "তোমার ঠিকমতো খাওয়া উচিত।",
+        "tr": "tomar thikmoto khawa uchit.",
+        "en": "You should eat properly."
+      },
+      "blank": "খাওয়া",
+      "accepted": [
+        "খাওয়া",
+        "khawa",
+        "khaoa"
+      ],
+      "why": "After the genitive comes the verbal noun **খাওয়া**, not খেতে."
+    },
+    {
+      "id": "e14",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "তোমার ডাক্তার দেখানো উচিত।",
+        "tr": "tomar daktar dekhano uchit.",
+        "en": "You should see a doctor."
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "তোমাকে ডাক্তার দেখাতে হবে।",
+        "তোমার ডাক্তার দেখানো উচিত।",
+        "তুমি ডাক্তার দেখাতে পারো।",
+        "তোমার ডাক্তার হওয়া উচিত।"
+      ],
+      "answer": 1,
+      "why": "Should = **-র + verbal noun + উচিত**. তোমাকে … হবে is 'you must'."
+    },
+    {
+      "id": "e15",
+      "type": "word_bank",
+      "prompt": {
+        "bn": "ঠিক আছে, আমি চেষ্টা করব।",
+        "tr": "thik achhe, ami cheshta korbo.",
+        "en": "OK, I'll try."
+      },
+      "direction": "en_to_bn",
+      "tiles": [
+        "আছে",
+        "চাই",
+        "আমি",
+        "ঠিক",
+        "হবে",
+        "করতে",
+        "চেষ্টা",
+        "করব"
+      ],
+      "answer": [
+        "ঠিক",
+        "আছে",
+        "আমি",
+        "চেষ্টা",
+        "করব"
+      ],
+      "why": "**চেষ্টা করব** 'I'll try'."
+    },
+    {
+      "id": "e16",
+      "type": "word_bank",
+      "prompt": {
+        "bn": "আমাদের আরও চেষ্টা করা উচিত।",
+        "tr": "amader aro cheshta kora uchit.",
+        "en": "We should try harder."
+      },
+      "direction": "en_to_bn",
+      "tiles": [
+        "আমাকে",
+        "হবে",
+        "আমাদের",
+        "করা",
+        "করতে",
+        "চেষ্টা",
+        "আরও",
+        "উচিত"
+      ],
+      "answer": [
+        "আমাদের",
+        "আরও",
+        "চেষ্টা",
+        "করা",
+        "উচিত"
+      ],
+      "why": "**আমাদের** (genitive) + **চেষ্টা করা উচিত**."
+    },
+    {
+      "id": "e17",
+      "type": "type_translation",
+      "prompt": {
+        "bn": "তোমার রাত জাগা উচিত না।",
+        "tr": "tomar rat jaga uchit na.",
+        "en": "You shouldn't stay up late."
+      },
+      "direction": "en_to_bn",
+      "accepted": [
+        "তোমার রাত জাগা উচিত না",
+        "তোমার রাত জাগা উচিত নয়",
+        "রাত জাগা উচিত না",
+        "tomar rat jaga uchit na",
+        "tomar rat jaga uchit noy",
+        "rat jaga uchit na"
+      ],
+      "why": "**রাত জাগা** + **উচিত না**."
+    },
+    {
+      "id": "e18",
+      "type": "type_translation",
+      "prompt": {
+        "bn": "আমার আগে আসা উচিত ছিল।",
+        "tr": "amar age asha uchit chhilo.",
+        "en": "I should have come earlier."
+      },
+      "direction": "en_to_bn",
+      "accepted": [
+        "আমার আগে আসা উচিত ছিল",
+        "আমার আরও আগে আসা উচিত ছিল",
+        "আমার আগে আসা উচিত ছিলো",
+        "amar age asha uchit chhilo",
+        "amar aro age asha uchit chhilo",
+        "amar age asha uchit"
+      ],
+      "why": "**আমার** + **আসা** + **উচিত ছিল**."
+    },
+    {
+      "id": "r01",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "দেখার",
+        "tr": "dekhar",
+        "en": "of watching"
+      },
+      "direction": "bn_to_en",
+      "options": [
+        "of learning",
+        "of watching",
+        "exam; test",
+        "being"
+      ],
+      "answer": 1,
+      "recycle": true
+    },
+    {
+      "id": "r02",
+      "type": "listen_select",
+      "audio": {
+        "bn": "আসার",
+        "tr": "ashar",
+        "en": "of coming"
+      },
+      "options": [
+        "টিকিট",
+        "মুরগি",
+        "মসজিদ",
+        "আসার"
+      ],
+      "answer": 3,
+      "recycle": true
+    },
+    {
+      "id": "r03",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "বাংলা শেখার জন্য আমি রোজ পড়ি।",
+        "tr": "bangla shekhar jonno ami roj pori.",
+        "en": "I study every day to learn Bengali."
+      },
+      "blank": "শেখার",
+      "options": [
+        "ফল",
+        "বর্ষায়",
+        "শেখার",
+        "খবরটা"
+      ],
+      "answer": 2,
+      "recycle": true
+    },
+    {
+      "id": "r04",
+      "type": "match_pairs",
+      "pairs": [
+        {
+          "bn": "হওয়ার",
+          "tr": "howar",
+          "en": "of being"
+        },
+        {
+          "bn": "করার",
+          "tr": "korar",
+          "en": "of doing"
+        },
+        {
+          "bn": "লিখতে",
+          "tr": "likhte",
+          "en": "to write"
+        },
+        {
+          "bn": "ঘুমানোর",
+          "tr": "ghumanor",
+          "en": "of sleeping"
+        }
+      ],
+      "recycle": true
+    },
+    {
+      "id": "r05",
+      "type": "match_pairs",
+      "pairs": [
+        {
+          "bn": "দেবেন",
+          "tr": "deben",
+          "en": "you (polite) will give"
+        },
+        {
+          "bn": "বস",
+          "tr": "bosh",
+          "en": "sit (intimate)"
+        },
+        {
+          "bn": "গিয়েছিল",
+          "tr": "giyechhilo",
+          "en": "had gone"
+        },
+        {
+          "bn": "চাও",
+          "tr": "chao",
+          "en": "(you, familiar) want"
+        }
+      ],
+      "recycle": true
+    }
+  ]
+}

@@ -412,6 +412,29 @@
       ]
     },
     {
+      "id": "i03-must-should-may",
+      "title": "Must, should, may",
+      "description": "Give and follow advice, rules and permissions",
+      "track": "main",
+      "level": "intermediate",
+      "section": 3,
+      "assumes": [
+        "bridge"
+      ],
+      "scriptOnly": true,
+      "lessons": [
+        "i03-l01",
+        "i03-l02",
+        "i03-l03",
+        "i03-l04",
+        "i03-l05",
+        "i03-l06",
+        "i03-l07",
+        "i03-l08",
+        "i03-c01"
+      ]
+    },
+    {
       "id": "r01-signs",
       "title": "Signs and notices",
       "description": "Read signs, notices and to-let cards: formal words, conjuncts and the written style",

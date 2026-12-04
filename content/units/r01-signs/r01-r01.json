@@ -663,17 +663,16 @@
     },
     {
       "id": "r01",
-      "type": "select_translation",
-      "prompt": {
-        "bn": "দেখতে",
-        "tr": "dekhte",
-        "en": "to see"
+      "type": "listen_select",
+      "audio": {
+        "bn": "বেড়াতে",
+        "tr": "berate",
+        "en": "to go out (on a visit or trip)"
       },
-      "direction": "en_to_bn",
       "options": [
         "বসুন",
         "হয়নি",
-        "দেখতে",
+        "বেড়াতে",
         "দেখে"
       ],
       "answer": 2,
@@ -683,33 +682,35 @@
       "id": "r02",
       "type": "fill_blank",
       "sentence": {
-        "bn": "আমার মা বাবার চেয়ে খাটো।",
-        "tr": "amar ma babar cheye khato.",
-        "en": "My mother is shorter than my father."
+        "bn": "আমি রাফির চেয়ে দুই বছরের বড়।",
+        "tr": "ami rafir cheye dui bochhorer boro.",
+        "en": "I'm two years older than Rafi."
       },
       "blank": "চেয়ে",
-      "accepted": [
+      "options": [
         "চেয়ে",
-        "cheye"
+        "আগে",
+        "দিকে",
+        "মতো"
       ],
+      "answer": 0,
       "recycle": true
     },
     {
       "id": "r03",
-      "type": "select_translation",
-      "prompt": {
-        "bn": "ডাকুন",
-        "tr": "dakun",
-        "en": "please call (standard)"
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "অ্যাম্বুলেন্স ডাকুন, এটা জরুরি!",
+        "tr": "ambulens dakun, eta joruri!",
+        "en": "Call an ambulance, it's urgent!"
       },
-      "direction": "bn_to_en",
       "options": [
-        "to sleep",
-        "I said",
-        "feel (right now)",
-        "please call (standard)"
+        "It's half past one now.",
+        "There is a shop in front of the mosque.",
+        "Call an ambulance, it's urgent!",
+        "What is your name?"
       ],
-      "answer": 3,
+      "answer": 2,
       "recycle": true
     },
     {
@@ -717,24 +718,24 @@
       "type": "match_pairs",
       "pairs": [
         {
-          "bn": "করবে",
-          "tr": "korbe",
-          "en": "you (familiar) / he, she will do"
+          "bn": "পড়েন",
+          "tr": "poren",
+          "en": "you read (polite)"
         },
         {
-          "bn": "বলতে",
-          "tr": "bolte",
-          "en": "to speak"
+          "bn": "পারবে",
+          "tr": "parbe",
+          "en": "you (familiar) / he, she will be able to"
         },
         {
-          "bn": "আসতে",
-          "tr": "ashte",
-          "en": "to come"
+          "bn": "আসলাম",
+          "tr": "ashlam",
+          "en": "I came"
         },
         {
-          "bn": "আটটায়",
-          "tr": "attay",
-          "en": "at eight o'clock"
+          "bn": "চার",
+          "tr": "char",
+          "en": "four"
         }
       ],
       "recycle": true
@@ -744,24 +745,24 @@
       "type": "match_pairs",
       "pairs": [
         {
-          "bn": "পারবেন",
-          "tr": "parben",
-          "en": "you (polite) will be able to"
+          "bn": "ওনাকে",
+          "tr": "onake",
+          "en": "him/her (polite)"
         },
         {
-          "bn": "এলে",
-          "tr": "ele",
-          "en": "you came (familiar)"
+          "bn": "সাধারণত",
+          "tr": "shadharonoto",
+          "en": "usually"
         },
         {
-          "bn": "চার",
-          "tr": "char",
-          "en": "four"
+          "bn": "এসেছি",
+          "tr": "eshechhi",
+          "en": "(I) have come"
         },
         {
-          "bn": "জোরে",
-          "tr": "jore",
-          "en": "loudly"
+          "bn": "দেখো",
+          "tr": "dekho",
+          "en": "look (familiar)"
         }
       ],
       "recycle": true

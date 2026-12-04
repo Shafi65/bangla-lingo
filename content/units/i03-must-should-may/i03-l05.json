@@ -1,0 +1,576 @@
+{
+  "id": "i03-l05",
+  "unit": "i03-must-should-may",
+  "title": "Need and 'supposed to'",
+  "status": "draft",
+  "tip": "Two more frames with the **genitive** and the verbal noun + **-র**:\n\n**দরকার** 'need': **তোমার আসার দরকার নেই** 'You don't need to come.'\n\n**কথা** 'supposed to': **আজ ওর আসার কথা** 'He's supposed to come today.' **অনুষ্ঠান সাতটায় শুরু হওয়ার কথা** 'The event is supposed to start at seven.' For the past add **ছিল**: **ওর আসার কথা ছিল** 'he was supposed to come'.\n\nThis **কথা** is the same word as **কথা** 'talk' (**কথা বলা**); the verbal noun + -র before it shows which one you mean.\n\n**দরকার নেই** 'no need' is close to **হবে না** 'don't have to', but the person is **তোমার**, not **তোমাকে**.",
+  "vocab": [
+    {
+      "id": "dorkar-nei",
+      "bn": "দরকার নেই",
+      "tr": "dorkar nei",
+      "en": "no need",
+      "notes": "Genitive + verbal noun + দরকার নেই: তোমার আসার দরকার নেই 'you don't need to come'."
+    },
+    {
+      "id": "kotha-supposed",
+      "bn": "কথা",
+      "tr": "kotha",
+      "en": "supposed to",
+      "notes": "Same spelling as কথা 'talk' (U9). Genitive + verbal noun + কথা: ওর আসার কথা 'he is supposed to come'. Past: কথা ছিল 'was supposed to'."
+    },
+    {
+      "id": "dekha-kora",
+      "bn": "দেখা করা",
+      "tr": "dekha kora",
+      "en": "meeting (someone)",
+      "notes": "With সাথে: রাফির সাথে দেখা করা 'meeting Rafi'. Compare দেখা হল '(we) met (by chance)'."
+    },
+    {
+      "id": "onushthan",
+      "bn": "অনুষ্ঠান",
+      "tr": "onushthan",
+      "en": "event"
+    },
+    {
+      "id": "shuru",
+      "bn": "শুরু",
+      "tr": "shuru",
+      "en": "start",
+      "notes": "শুরু হওয়া 'to start (by itself)', শুরু করা 'to start (something)'."
+    },
+    {
+      "id": "baki",
+      "bn": "বাকি",
+      "tr": "baki",
+      "en": "left",
+      "notes": "অনেক কাজ বাকি 'a lot of work is left'."
+    },
+    {
+      "id": "pouchhanor",
+      "bn": "পৌঁছানোর",
+      "tr": "pou~chhanor",
+      "en": "of arriving",
+      "notes": "Verbal noun পৌঁছানো + -র. Also spelled পৌঁছনোর."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "e01",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "তোমার ডাক্তার দেখানো উচিত।",
+        "tr": "tomar daktar dekhano uchit.",
+        "en": "You should see a doctor."
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "তোমার ডাক্তার হওয়া উচিত।",
+        "তোমাকে ডাক্তার দেখাতে হবে না।",
+        "তোমার ডাক্তার দেখানো উচিত।",
+        "তোমার ডাক্তার দেখানো উচিত ছিল।"
+      ],
+      "answer": 2,
+      "why": "**উচিত** 'should'; **উচিত ছিল** 'should have'."
+    },
+    {
+      "id": "e02",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "পরামর্শ",
+        "tr": "poramorsho",
+        "en": "advice"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "পরামর্শ",
+        "চেষ্টা",
+        "নিয়ম",
+        "সমস্যা"
+      ],
+      "answer": 0,
+      "why": "**পরামর্শ** 'advice'; **নিয়ম** 'rule'."
+    },
+    {
+      "id": "e03",
+      "type": "reading",
+      "title": "Messages",
+      "lines": [
+        {
+          "speaker": "Rafi",
+          "bn": "আজ আমার কখন আসার কথা?",
+          "tr": "aj amar kokhon ashar kotha?",
+          "en": "What time am I supposed to come today?"
+        },
+        {
+          "speaker": "Nadia",
+          "bn": "সাতটায়। খাওয়া আটটায় শুরু হওয়ার কথা।",
+          "tr": "shattay. khawa attay shuru howar kotha.",
+          "en": "At seven. The meal is supposed to start at eight."
+        },
+        {
+          "speaker": "Rafi",
+          "bn": "আমার কি মিষ্টি নিয়ে আসা দরকার?",
+          "tr": "amar ki mishti niye asha dorkar?",
+          "en": "Do I need to bring sweets?"
+        },
+        {
+          "speaker": "Nadia",
+          "bn": "না, কিছু নিয়ে আসার দরকার নেই।",
+          "tr": "na, kichhu niye ashar dorkar nei.",
+          "en": "No, there's no need to bring anything."
+        },
+        {
+          "speaker": "Rafi",
+          "bn": "আমার একটু কাজ বাকি, কিন্তু আমি সময়মতো আসব।",
+          "tr": "amar ektu kaj baki, kintu ami shomoymoto ashbo.",
+          "en": "I have a little work left, but I'll come on time."
+        },
+        {
+          "speaker": "Nadia",
+          "bn": "ঠিক আছে। আব্বু তোমার সাথে দেখা করতে চান।",
+          "tr": "thik achhe. abbu tomar shathe dekha korte chan.",
+          "en": "OK. Dad wants to meet you."
+        }
+      ],
+      "question": "When is Rafi supposed to come?",
+      "options": [
+        "At eight",
+        "At seven",
+        "Tomorrow"
+      ],
+      "answer": 1,
+      "why": "**সাতটায়** 'at seven'. The meal (**খাওয়া**) starts at eight."
+    },
+    {
+      "id": "e04",
+      "type": "reading",
+      "title": "Messages",
+      "lines": [
+        {
+          "speaker": "Rafi",
+          "bn": "আজ আমার কখন আসার কথা?",
+          "tr": "aj amar kokhon ashar kotha?",
+          "en": "What time am I supposed to come today?"
+        },
+        {
+          "speaker": "Nadia",
+          "bn": "সাতটায়। খাওয়া আটটায় শুরু হওয়ার কথা।",
+          "tr": "shattay. khawa attay shuru howar kotha.",
+          "en": "At seven. The meal is supposed to start at eight."
+        },
+        {
+          "speaker": "Rafi",
+          "bn": "আমার কি মিষ্টি নিয়ে আসা দরকার?",
+          "tr": "amar ki mishti niye asha dorkar?",
+          "en": "Do I need to bring sweets?"
+        },
+        {
+          "speaker": "Nadia",
+          "bn": "না, কিছু নিয়ে আসার দরকার নেই।",
+          "tr": "na, kichhu niye ashar dorkar nei.",
+          "en": "No, there's no need to bring anything."
+        },
+        {
+          "speaker": "Rafi",
+          "bn": "আমার একটু কাজ বাকি, কিন্তু আমি সময়মতো আসব।",
+          "tr": "amar ektu kaj baki, kintu ami shomoymoto ashbo.",
+          "en": "I have a little work left, but I'll come on time."
+        },
+        {
+          "speaker": "Nadia",
+          "bn": "ঠিক আছে। আব্বু তোমার সাথে দেখা করতে চান।",
+          "tr": "thik achhe. abbu tomar shathe dekha korte chan.",
+          "en": "OK. Dad wants to meet you."
+        }
+      ],
+      "question": "What does Rafi need to bring?",
+      "options": [
+        "Sweets",
+        "Some food",
+        "Nothing"
+      ],
+      "answer": 2,
+      "why": "**কিছু নিয়ে আসার দরকার নেই** 'there's no need to bring anything'."
+    },
+    {
+      "id": "e05",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "অনুষ্ঠান সাতটায় শুরু হওয়ার কথা।",
+        "tr": "onushthan shattay shuru howar kotha.",
+        "en": "The event is supposed to start at seven."
+      },
+      "options": [
+        "The event started at seven.",
+        "The event is supposed to start at seven.",
+        "The event ends at seven.",
+        "We talked about the event at seven."
+      ],
+      "answer": 1,
+      "why": "**শুরু হওয়ার কথা** 'is supposed to start'."
+    },
+    {
+      "id": "e06",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "কাল রাফির সাথে আমার দেখা করার কথা।",
+        "tr": "kal rafir shathe amar dekha korar kotha.",
+        "en": "I'm supposed to meet Rafi tomorrow."
+      },
+      "options": [
+        "I met Rafi yesterday.",
+        "I talked with Rafi yesterday.",
+        "Rafi wants to meet me tomorrow.",
+        "I'm supposed to meet Rafi tomorrow."
+      ],
+      "answer": 3,
+      "why": "**দেখা করার কথা** 'supposed to meet'. Here কথা is not 'talk'."
+    },
+    {
+      "id": "e07",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "আমাদের সাতটায় পৌঁছানোর কথা।",
+        "tr": "amader shattay pou~chhanor kotha.",
+        "en": "We're supposed to arrive at seven."
+      },
+      "options": [
+        "We're supposed to arrive at seven.",
+        "We arrived at seven.",
+        "We have to leave at seven.",
+        "We'll talk at seven."
+      ],
+      "answer": 0,
+      "why": "**পৌঁছানোর কথা** 'supposed to arrive'."
+    },
+    {
+      "id": "e08",
+      "type": "match_pairs",
+      "pairs": [
+        {
+          "bn": "দরকার নেই",
+          "tr": "dorkar nei",
+          "en": "no need"
+        },
+        {
+          "bn": "অনুষ্ঠান",
+          "tr": "onushthan",
+          "en": "event"
+        },
+        {
+          "bn": "শুরু",
+          "tr": "shuru",
+          "en": "start"
+        },
+        {
+          "bn": "বাকি",
+          "tr": "baki",
+          "en": "left"
+        },
+        {
+          "bn": "দেখা করা",
+          "tr": "dekha kora",
+          "en": "meeting (someone)"
+        }
+      ]
+    },
+    {
+      "id": "e09",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "আজ ওর আসার কথা।",
+        "tr": "aj or ashar kotha.",
+        "en": "He's supposed to come today."
+      },
+      "blank": "কথা",
+      "options": [
+        "দরকার",
+        "কথা",
+        "উচিত",
+        "সময়"
+      ],
+      "answer": 1,
+      "why": "'Supposed to' = verbal noun + -র + **কথা**. ওর আসার দরকার would be 'he needs to come'."
+    },
+    {
+      "id": "e10",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "তোমার আসার দরকার নেই।",
+        "tr": "tomar ashar dorkar nei.",
+        "en": "You don't need to come."
+      },
+      "blank": "তোমার",
+      "options": [
+        "তোমাকে",
+        "তুমি",
+        "তোমরা",
+        "তোমার"
+      ],
+      "answer": 3,
+      "why": "**দরকার** takes the genitive: **তোমার**."
+    },
+    {
+      "id": "e11",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "রাফির আসার কথা ছিল, কিন্তু সে আসেনি।",
+        "tr": "rafir ashar kotha chhilo, kintu she asheni.",
+        "en": "Rafi was supposed to come, but he hasn't come."
+      },
+      "options": [
+        "Rafi came, but he didn't talk.",
+        "Rafi said he wouldn't come.",
+        "Rafi was supposed to come, but he hasn't come.",
+        "Rafi has to come, but he can't."
+      ],
+      "answer": 2,
+      "why": "**কথা ছিল** 'was supposed to'."
+    },
+    {
+      "id": "e12",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "আর কত কাজ বাকি?",
+        "tr": "ar koto kaj baki?",
+        "en": "How much work is left?"
+      },
+      "blank": "বাকি",
+      "options": [
+        "শুরু",
+        "ভালো",
+        "বাকি",
+        "কঠিন"
+      ],
+      "answer": 2,
+      "why": "**বাকি** 'left, remaining'."
+    },
+    {
+      "id": "e13",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "আপনার কিছু করার দরকার নেই।",
+        "tr": "apnar kichhu korar dorkar nei.",
+        "en": "You don't need to do anything."
+      },
+      "blank": "দরকার নেই",
+      "accepted": [
+        "দরকার নেই",
+        "dorkar nei",
+        "dorkar nai"
+      ],
+      "why": "'No need' = **দরকার নেই**."
+    },
+    {
+      "id": "e14",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "আজ ওর আসার কথা।",
+        "tr": "aj or ashar kotha.",
+        "en": "He's supposed to come today."
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "আজ ওর আসার দরকার।",
+        "আজ ওকে আসতে হবে।",
+        "আজ ও আসবে না।",
+        "আজ ওর আসার কথা।"
+      ],
+      "answer": 3,
+      "why": "**কথা** = supposed to. ওকে আসতে হবে is 'he must come'."
+    },
+    {
+      "id": "e15",
+      "type": "word_bank",
+      "prompt": {
+        "bn": "অনুষ্ঠান কখন শুরু হবে?",
+        "tr": "onushthan kokhon shuru hobe?",
+        "en": "When will the event start?"
+      },
+      "direction": "en_to_bn",
+      "tiles": [
+        "হয়েছিল",
+        "হবে",
+        "কথা",
+        "কোথায়",
+        "অনুষ্ঠান",
+        "শুরু",
+        "কখন"
+      ],
+      "answer": [
+        "অনুষ্ঠান",
+        "কখন",
+        "শুরু",
+        "হবে"
+      ],
+      "why": "**শুরু হবে** 'will start'."
+    },
+    {
+      "id": "e16",
+      "type": "word_bank",
+      "prompt": {
+        "bn": "আমাদের সাতটায় পৌঁছানোর কথা।",
+        "tr": "amader shattay pou~chhanor kotha.",
+        "en": "We're supposed to arrive at seven."
+      },
+      "direction": "en_to_bn",
+      "tiles": [
+        "পৌঁছালাম",
+        "কথা",
+        "আমাদের",
+        "আমাকে",
+        "দরকার",
+        "সাতটায়",
+        "পৌঁছানোর"
+      ],
+      "answer": [
+        "আমাদের",
+        "সাতটায়",
+        "পৌঁছানোর",
+        "কথা"
+      ],
+      "why": "**আমাদের** + **পৌঁছানোর কথা**."
+    },
+    {
+      "id": "e17",
+      "type": "type_translation",
+      "prompt": {
+        "bn": "তোমার আসার দরকার নেই।",
+        "tr": "tomar ashar dorkar nei.",
+        "en": "You don't need to come."
+      },
+      "direction": "en_to_bn",
+      "accepted": [
+        "তোমার আসার দরকার নেই",
+        "তোমাকে আসতে হবে না",
+        "tomar ashar dorkar nei",
+        "tomake ashte hobe na"
+      ],
+      "why": "**তোমার আসার দরকার নেই** (also: তোমাকে আসতে হবে না)."
+    },
+    {
+      "id": "e18",
+      "type": "type_translation",
+      "prompt": {
+        "bn": "অনুষ্ঠান সাতটায় শুরু হওয়ার কথা।",
+        "tr": "onushthan shattay shuru howar kotha.",
+        "en": "The event is supposed to start at seven."
+      },
+      "direction": "en_to_bn",
+      "accepted": [
+        "অনুষ্ঠান সাতটায় শুরু হওয়ার কথা",
+        "অনুষ্ঠানটা সাতটায় শুরু হওয়ার কথা",
+        "onushthan shattay shuru howar kotha",
+        "shattay shuru howar kotha"
+      ],
+      "why": "**শুরু হওয়ার কথা**."
+    },
+    {
+      "id": "r01",
+      "type": "listen_select",
+      "audio": {
+        "bn": "ঠিকমতো",
+        "tr": "thikmoto",
+        "en": "properly"
+      },
+      "options": [
+        "ঠিকমতো",
+        "ইতিমধ্যে",
+        "ধীরে ধীরে",
+        "তাড়াতাড়ি"
+      ],
+      "answer": 0,
+      "recycle": true
+    },
+    {
+      "id": "r02",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "রাতে সাবধানে চালাতে হবে।",
+        "tr": "rate shabdhane chalate hobe.",
+        "en": "You have to drive carefully at night."
+      },
+      "blank": "সাবধানে",
+      "options": [
+        "অবশেষে",
+        "সাবধানে",
+        "কত",
+        "এদিকে"
+      ],
+      "answer": 1,
+      "recycle": true
+    },
+    {
+      "id": "r03",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "তোমার রাত জাগা উচিত না।",
+        "tr": "tomar rat jaga uchit na.",
+        "en": "You shouldn't stay up late."
+      },
+      "options": [
+        "You shouldn't stay up late.",
+        "Come, sit here.",
+        "Call an ambulance, it's urgent!",
+        "Speak a little more slowly (familiar)."
+      ],
+      "answer": 0,
+      "recycle": true
+    },
+    {
+      "id": "r04",
+      "type": "match_pairs",
+      "pairs": [
+        {
+          "bn": "থালাবাসন",
+          "tr": "thalabashon",
+          "en": "dishes"
+        },
+        {
+          "bn": "পড়েছে",
+          "tr": "porechhe",
+          "en": "has set in (cold, heat)"
+        },
+        {
+          "bn": "কাপড়",
+          "tr": "kapor",
+          "en": "clothes"
+        },
+        {
+          "bn": "মুছতে",
+          "tr": "muchhte",
+          "en": "to wipe"
+        }
+      ],
+      "recycle": true
+    },
+    {
+      "id": "r05",
+      "type": "match_pairs",
+      "pairs": [
+        {
+          "bn": "সোজা",
+          "tr": "shoja",
+          "en": "straight"
+        },
+        {
+          "bn": "কার",
+          "tr": "kar",
+          "en": "whose"
+        },
+        {
+          "bn": "মাত্র",
+          "tr": "matro",
+          "en": "just"
+        },
+        {
+          "bn": "পড়েন",
+          "tr": "poren",
+          "en": "you read (polite)"
+        }
+      ],
+      "recycle": true
+    }
+  ]
+}

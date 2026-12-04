@@ -1,0 +1,615 @@
+{
+  "id": "i03-l08",
+  "unit": "i03-must-should-may",
+  "title": "Review: Must, should, may",
+  "status": "draft",
+  "tip": "This review puts the unit's frames side by side. Ask two questions each time: **which case** does the person take, and **which verb form** follows?\n\n- **-কে + infinitive**: আমাকে যেতে **হবে / হয় / হয়েছিল**; ওকে যেতে **দাও**\n- **-র + verbal noun**: আমার যাওয়া **উচিত**, আমার যাওয়ার **দরকার নেই**, আমার যাওয়ার **কথা**\n- **verbal noun alone**: যাওয়া **যাবে না**\n- **কি + infinitive + পারি?**: আমি কি যেতে পারি?\n\nThe listening pack has three people talking about the rules at home, then a short chat.",
+  "vocab": [],
+  "exercises": [
+    {
+      "id": "e01",
+      "type": "reading",
+      "title": "Nadia: rules at home",
+      "lines": [
+        {
+          "speaker": "Nadia",
+          "bn": "আমাদের বাসায় অনেক নিয়ম আছে।",
+          "tr": "amader bashay onek niyom achhe.",
+          "en": "There are a lot of rules in our home."
+        },
+        {
+          "speaker": "Nadia",
+          "bn": "খাওয়ার আগে সবাইকে হাত ধুতে হয়।",
+          "tr": "khawar age shobaike hat dhute hoy.",
+          "en": "Everyone has to wash their hands before eating."
+        },
+        {
+          "speaker": "Nadia",
+          "bn": "টিভি দেখার সময় জোরে শব্দ করা যাবে না।",
+          "tr": "tibhi dekhar shomoy jore shobdo kora jabe na.",
+          "en": "You can't make loud noise while watching TV."
+        },
+        {
+          "speaker": "Nadia",
+          "bn": "আমাকে রোজ থালাবাসন ধুতে হয়, আর শুক্রবার ঘর মুছতে হয়।",
+          "tr": "amake roj thalabashon dhute hoy, ar shukrobar ghor muchhte hoy.",
+          "en": "I have to wash the dishes every day, and mop the floor on Fridays."
+        },
+        {
+          "speaker": "Nadia",
+          "bn": "গত সপ্তাহে আমাকে সব কাপড় ধুতে হয়েছিল!",
+          "tr": "goto shoptahe amake shob kapor dhute hoyechhilo!",
+          "en": "Last week I had to wash all the clothes!"
+        },
+        {
+          "speaker": "Nadia",
+          "bn": "আম্মু বলেন, সময়মতো ঘুমানো উচিত।",
+          "tr": "ammu bolen, shomoymoto ghumano uchit.",
+          "en": "Mum says one should go to sleep on time."
+        }
+      ],
+      "question": "What does Nadia have to do on Fridays?",
+      "options": [
+        "Wash all the clothes",
+        "Mop the floor",
+        "Wash the dishes"
+      ],
+      "answer": 1,
+      "why": "**শুক্রবার ঘর মুছতে হয়** 'on Fridays (I) have to mop the floor'."
+    },
+    {
+      "id": "e02",
+      "type": "reading",
+      "title": "Rafi: the doctor's advice",
+      "lines": [
+        {
+          "speaker": "Rafi",
+          "bn": "আমার আরও আগে ডাক্তার দেখানো উচিত ছিল।",
+          "tr": "amar aro age daktar dekhano uchit chhilo.",
+          "en": "I should have seen a doctor earlier."
+        },
+        {
+          "speaker": "Rafi",
+          "bn": "উনি বললেন, আমার রাত জাগা উচিত না।",
+          "tr": "uni bollen, amar rat jaga uchit na.",
+          "en": "He said I shouldn't stay up late."
+        },
+        {
+          "speaker": "Rafi",
+          "bn": "ঘুমানোর আগে ফোন দেখা ভালো না, আর ঠিকমতো খাওয়া দরকার।",
+          "tr": "ghumanor age fon dekha bhalo na, ar thikmoto khawa dorkar.",
+          "en": "Looking at the phone before bed isn't good, and I need to eat properly."
+        },
+        {
+          "speaker": "Rafi",
+          "bn": "অফিসে যাওয়ার আগে একটু ব্যায়াম করা উচিত।",
+          "tr": "ofise jawar age ektu byayam kora uchit.",
+          "en": "I should exercise a little before going to the office."
+        },
+        {
+          "speaker": "Rafi",
+          "bn": "আর সিগারেট খাওয়া উচিত না।",
+          "tr": "ar sigaret khawa uchit na.",
+          "en": "And I shouldn't smoke."
+        },
+        {
+          "speaker": "Rafi",
+          "bn": "ওনার পরামর্শ ভালো, আমার চেষ্টা করা উচিত।",
+          "tr": "onar poramorsho bhalo, amar cheshta kora uchit.",
+          "en": "His advice is good; I should try."
+        }
+      ],
+      "question": "What should Rafi do before going to the office?",
+      "options": [
+        "Look at his phone",
+        "Sleep a little",
+        "Exercise a little"
+      ],
+      "answer": 2,
+      "why": "**অফিসে যাওয়ার আগে একটু ব্যায়াম করা উচিত**."
+    },
+    {
+      "id": "e03",
+      "type": "reading",
+      "title": "Mum: tomorrow's event",
+      "lines": [
+        {
+          "speaker": "Mum",
+          "bn": "কাল আমাদের বাসায় একটা অনুষ্ঠান।",
+          "tr": "kal amader bashay ekta onushthan.",
+          "en": "Tomorrow there's an event at our home."
+        },
+        {
+          "speaker": "Mum",
+          "bn": "অনুষ্ঠান সন্ধ্যায় শুরু হওয়ার কথা।",
+          "tr": "onushthan shondhay shuru howar kotha.",
+          "en": "The event is supposed to start in the evening."
+        },
+        {
+          "speaker": "Mum",
+          "bn": "রাফির সাতটায় পৌঁছানোর কথা।",
+          "tr": "rafir shattay pou~chhanor kotha.",
+          "en": "Rafi is supposed to arrive at seven."
+        },
+        {
+          "speaker": "Mum",
+          "bn": "আমার এখনো অনেক কাজ বাকি।",
+          "tr": "amar ekhono onek kaj baki.",
+          "en": "I still have a lot of work left."
+        },
+        {
+          "speaker": "Mum",
+          "bn": "আজ আমার বাজারে যাওয়ার কথা ছিল, কিন্তু সময় নেই।",
+          "tr": "aj amar bajare jawar kotha chhilo, kintu shomoy nei.",
+          "en": "I was supposed to go to the market today, but there's no time."
+        },
+        {
+          "speaker": "Mum",
+          "bn": "রাফির কিছু নিয়ে আসার দরকার নেই।",
+          "tr": "rafir kichhu niye ashar dorkar nei.",
+          "en": "Rafi doesn't need to bring anything."
+        }
+      ],
+      "question": "Why didn't Mum go to the market today?",
+      "options": [
+        "She had no time",
+        "Rafi went instead",
+        "The market was closed"
+      ],
+      "answer": 0,
+      "why": "**যাওয়ার কথা ছিল, কিন্তু সময় নেই** 'was supposed to go, but there's no time'."
+    },
+    {
+      "id": "e04",
+      "type": "reading",
+      "title": "At the mosque",
+      "lines": [
+        {
+          "speaker": "Rafi",
+          "bn": "চাচা, আমরা কি ভিতরে ঢুকতে পারি?",
+          "tr": "chacha, amra ki bhitore dhukte pari?",
+          "en": "Uncle, may we go in?"
+        },
+        {
+          "speaker": "Uncle",
+          "bn": "জি, অবশ্যই। কিন্তু জুতা খুলে ঢুকতে হবে।",
+          "tr": "ji, oboshshoi. kintu juta khule dhukte hobe.",
+          "en": "Yes, of course. But you have to take off your shoes to go in."
+        },
+        {
+          "speaker": "Rafi",
+          "bn": "জুতা কোথায় রাখতে পারি?",
+          "tr": "juta kothay rakhte pari?",
+          "en": "Where can I put my shoes?"
+        },
+        {
+          "speaker": "Uncle",
+          "bn": "ওখানে রাখতে পারেন।",
+          "tr": "okhane rakhte paren.",
+          "en": "You can put them there."
+        },
+        {
+          "speaker": "Rafi",
+          "bn": "ভিতরে কি ছবি তুলতে পারি?",
+          "tr": "bhitore ki chhobi tulte pari?",
+          "en": "May I take photos inside?"
+        },
+        {
+          "speaker": "Uncle",
+          "bn": "না, ভিতরে ছবি তোলা যাবে না। আর ভিতরে চুপ থাকতে হবে।",
+          "tr": "na, bhitore chhobi tola jabe na. ar bhitore chup thakte hobe.",
+          "en": "No, photos aren't allowed inside. And you have to keep quiet inside."
+        },
+        {
+          "speaker": "Uncle",
+          "bn": "আর এখানে ময়লা ফেলা যাবে না।",
+          "tr": "ar ekhane moyla fela jabe na.",
+          "en": "And you can't throw rubbish here."
+        }
+      ],
+      "question": "What is not allowed inside?",
+      "options": [
+        "Wearing a hat",
+        "Taking photos",
+        "Talking to the guide"
+      ],
+      "answer": 1,
+      "why": "**ভিতরে ছবি তোলা যাবে না**."
+    },
+    {
+      "id": "e05",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "রাতে সাবধানে চালাতে হবে।",
+        "tr": "rate shabdhane chalate hobe.",
+        "en": "You have to drive carefully at night."
+      },
+      "options": [
+        "You have to drive carefully at night.",
+        "You can't drive at night.",
+        "I drove carefully last night.",
+        "You should sleep at night."
+      ],
+      "answer": 0,
+      "why": "**সাবধানে** 'carefully'."
+    },
+    {
+      "id": "e06",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "তোমার কিছু নিয়ে আসার দরকার নেই।",
+        "tr": "tomar kichhu niye ashar dorkar nei.",
+        "en": "You don't need to bring anything."
+      },
+      "options": [
+        "You should bring something.",
+        "You were supposed to bring something.",
+        "You don't need to bring anything.",
+        "Bring everything with you."
+      ],
+      "answer": 2,
+      "why": "**দরকার নেই** 'no need'."
+    },
+    {
+      "id": "e07",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "ভিতরে জোরে কথা বলা যাবে না।",
+        "tr": "bhitore jore kotha bola jabe na.",
+        "en": "You can't talk loudly inside."
+      },
+      "options": [
+        "Speak up inside, please.",
+        "You don't have to talk inside.",
+        "We talked loudly inside.",
+        "You can't talk loudly inside."
+      ],
+      "answer": 3,
+      "why": "Verbal noun **বলা** + **যাবে না**."
+    },
+    {
+      "id": "e08",
+      "type": "match_pairs",
+      "pairs": [
+        {
+          "bn": "যাওয়া",
+          "tr": "jawa",
+          "en": "going"
+        },
+        {
+          "bn": "আসা",
+          "tr": "asha",
+          "en": "coming"
+        },
+        {
+          "bn": "থাকা",
+          "tr": "thaka",
+          "en": "living"
+        },
+        {
+          "bn": "শেখা",
+          "tr": "shekha",
+          "en": "learning"
+        },
+        {
+          "bn": "করার",
+          "tr": "korar",
+          "en": "of doing"
+        }
+      ]
+    },
+    {
+      "id": "e09",
+      "type": "match_pairs",
+      "pairs": [
+        {
+          "bn": "শোনা",
+          "tr": "shona",
+          "en": "listening"
+        },
+        {
+          "bn": "পড়া",
+          "tr": "pora",
+          "en": "studying"
+        },
+        {
+          "bn": "হওয়া",
+          "tr": "howa",
+          "en": "being"
+        },
+        {
+          "bn": "দেখার",
+          "tr": "dekhar",
+          "en": "of watching"
+        },
+        {
+          "bn": "শেখার",
+          "tr": "shekhar",
+          "en": "of learning"
+        }
+      ]
+    },
+    {
+      "id": "e10",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "তোমার আরও ব্যায়াম করা উচিত।",
+        "tr": "tomar aro byayam kora uchit.",
+        "en": "You should exercise more."
+      },
+      "blank": "তোমার",
+      "options": [
+        "তোমার",
+        "তোমাকে",
+        "তুমি",
+        "তোমরা"
+      ],
+      "answer": 0,
+      "why": "Advice with **উচিত**: genitive **তোমার**."
+    },
+    {
+      "id": "e11",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "অনুষ্ঠান আটটায় শুরু হওয়ার কথা।",
+        "tr": "onushthan attay shuru howar kotha.",
+        "en": "The event is supposed to start at eight."
+      },
+      "blank": "হওয়ার",
+      "options": [
+        "হতে",
+        "হওয়া",
+        "হয়ে",
+        "হওয়ার"
+      ],
+      "answer": 3,
+      "why": "Before **কথা**: verbal noun + -র, **হওয়ার**."
+    },
+    {
+      "id": "e12",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "খাওয়ার আগে হাত ধুতে হয়।",
+        "tr": "khawar age hat dhute hoy.",
+        "en": "You have to wash your hands before eating."
+      },
+      "blank": "খাওয়ার",
+      "accepted": [
+        "খাওয়ার",
+        "khawar",
+        "khaoar"
+      ],
+      "why": "**খাওয়ার আগে** 'before eating'."
+    },
+    {
+      "id": "e13",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "আমি কি এখানে বসতে পারি?",
+        "tr": "ami ki ekhane boshte pari?",
+        "en": "May I sit here?"
+      },
+      "blank": "বসতে",
+      "accepted": [
+        "বসতে",
+        "boshte",
+        "bosote"
+      ],
+      "why": "Permission: infinitive **বসতে** + **পারি?**"
+    },
+    {
+      "id": "e14",
+      "type": "word_bank",
+      "prompt": {
+        "bn": "আমার আগে বলা উচিত ছিল।",
+        "tr": "amar age bola uchit chhilo.",
+        "en": "I should have said so earlier."
+      },
+      "direction": "en_to_bn",
+      "tiles": [
+        "আগে",
+        "আমাকে",
+        "উচিত",
+        "বলা",
+        "বলতে",
+        "ছিল",
+        "হবে",
+        "আমার"
+      ],
+      "answer": [
+        "আমার",
+        "আগে",
+        "বলা",
+        "উচিত",
+        "ছিল"
+      ],
+      "why": "**আমার** + **বলা** + **উচিত ছিল**."
+    },
+    {
+      "id": "e15",
+      "type": "word_bank",
+      "prompt": {
+        "bn": "ওকে ভিতরে যেতে দাও।",
+        "tr": "oke bhitore jete dao.",
+        "en": "Let him go in."
+      },
+      "direction": "en_to_bn",
+      "tiles": [
+        "ভিতরে",
+        "হবে",
+        "দাও",
+        "ওর",
+        "ওকে",
+        "যেতে",
+        "যাওয়া"
+      ],
+      "answer": [
+        "ওকে",
+        "ভিতরে",
+        "যেতে",
+        "দাও"
+      ],
+      "why": "'Let' = **-কে + infinitive + দাও**."
+    },
+    {
+      "id": "e16",
+      "type": "type_translation",
+      "prompt": {
+        "bn": "আমার আগে বলা উচিত ছিল।",
+        "tr": "amar age bola uchit chhilo.",
+        "en": "I should have said so earlier."
+      },
+      "direction": "en_to_bn",
+      "accepted": [
+        "আমার আগে বলা উচিত ছিল",
+        "আমার আরও আগে বলা উচিত ছিল",
+        "আমার আগে বলা উচিত ছিলো",
+        "amar age bola uchit chhilo",
+        "amar aro age bola uchit chhilo",
+        "amar age bola uchit"
+      ],
+      "why": "**উচিত ছিল** 'should have'."
+    },
+    {
+      "id": "e17",
+      "type": "type_translation",
+      "prompt": {
+        "bn": "অনুষ্ঠান আটটায় শুরু হওয়ার কথা।",
+        "tr": "onushthan attay shuru howar kotha.",
+        "en": "The event is supposed to start at eight."
+      },
+      "direction": "en_to_bn",
+      "accepted": [
+        "অনুষ্ঠান আটটায় শুরু হওয়ার কথা",
+        "অনুষ্ঠানটা আটটায় শুরু হওয়ার কথা",
+        "onushthan attay shuru howar kotha",
+        "attay shuru howar kotha"
+      ],
+      "why": "**শুরু হওয়ার কথা**."
+    },
+    {
+      "id": "e18",
+      "type": "type_translation",
+      "prompt": {
+        "bn": "কাল আমার রাফির সাথে দেখা করা দরকার।",
+        "tr": "kal amar rafir shathe dekha kora dorkar.",
+        "en": "I need to meet Rafi tomorrow."
+      },
+      "direction": "en_to_bn",
+      "accepted": [
+        "কাল আমার রাফির সাথে দেখা করা দরকার",
+        "আমার কাল রাফির সাথে দেখা করা দরকার",
+        "কাল রাফির সাথে আমার দেখা করা দরকার",
+        "kal amar rafir shathe dekha kora dorkar",
+        "amar kal rafir shathe dekha kora dorkar",
+        "kal rafir shathe amar dekha kora dorkar"
+      ],
+      "why": "**দেখা করা** 'meeting' + **দরকার**."
+    },
+    {
+      "id": "r01",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "গল্প করছিলাম",
+        "tr": "golpo korchhilam",
+        "en": "I was chatting"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "ভালো মানুষ",
+        "যাবে না",
+        "খুশি হলাম",
+        "গল্প করছিলাম"
+      ],
+      "answer": 3,
+      "recycle": true
+    },
+    {
+      "id": "r02",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "বিকালে আমি আর আমার বোন একসাথে ঘুড়ি ওড়াতাম।",
+        "tr": "bikale ami ar amar bon ekshathe ghuri oratam.",
+        "en": "In the afternoon my sister and I used to fly kites together."
+      },
+      "blank": "ঘুড়ি ওড়াতাম",
+      "accepted": [
+        "ঘুড়ি ওড়াতাম",
+        "ghuri oratam"
+      ],
+      "recycle": true
+    },
+    {
+      "id": "r03",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "এখন আর",
+        "tr": "ekhon ar",
+        "en": "(not) any more"
+      },
+      "direction": "bn_to_en",
+      "options": [
+        "Shaheed Minar",
+        "(not) any more",
+        "just then",
+        "goodbye"
+      ],
+      "answer": 1,
+      "recycle": true
+    },
+    {
+      "id": "r04",
+      "type": "match_pairs",
+      "pairs": [
+        {
+          "bn": "এগুলো",
+          "tr": "egulo",
+          "en": "these"
+        },
+        {
+          "bn": "পনেরো",
+          "tr": "ponero",
+          "en": "fifteen"
+        },
+        {
+          "bn": "পাঁচ",
+          "tr": "pa~ch",
+          "en": "five"
+        },
+        {
+          "bn": "চলো",
+          "tr": "cholo",
+          "en": "let's"
+        }
+      ],
+      "recycle": true
+    },
+    {
+      "id": "r05",
+      "type": "match_pairs",
+      "pairs": [
+        {
+          "bn": "নিচে",
+          "tr": "niche",
+          "en": "downstairs"
+        },
+        {
+          "bn": "পাচ্ছি",
+          "tr": "pachchhi",
+          "en": "I am getting"
+        },
+        {
+          "bn": "ছাড়বে",
+          "tr": "chharbe",
+          "en": "will leave"
+        },
+        {
+          "bn": "তিনটা",
+          "tr": "tinta",
+          "en": "three (o'clock)"
+        }
+      ],
+      "recycle": true
+    }
+  ]
+}

@@ -429,70 +429,59 @@
     },
     {
       "id": "r01",
-      "type": "listen_select",
-      "audio": {
+      "type": "select_translation",
+      "prompt": {
         "bn": "থাকুন",
         "tr": "thakun",
         "en": "please stay; please be (standard)"
       },
+      "direction": "en_to_bn",
       "options": [
-        "আসুন",
+        "দাও",
+        "শুনুন",
         "থাকুন",
-        "হয়",
-        "আয়"
+        "গেলাম"
       ],
-      "answer": 1,
+      "answer": 2,
       "recycle": true
     },
     {
       "id": "r02",
       "type": "fill_blank",
       "sentence": {
-        "bn": "সাবধান, পানি গরম।",
-        "tr": "shabdhan, pani gorom.",
-        "en": "Careful, the water is hot."
+        "bn": "সাবধান, এখানে কাজ চলছে।",
+        "tr": "shabdhan, ekhane kaj cholchhe.",
+        "en": "Caution, work in progress here."
       },
       "blank": "সাবধান",
-      "options": [
+      "accepted": [
         "সাবধান",
-        "হালকা",
-        "আগামী",
-        "মিষ্টি"
+        "shabdhan"
       ],
-      "answer": 0,
       "recycle": true
     },
     {
       "id": "r03",
-      "type": "listen_meaning",
-      "audio": {
-        "bn": "অনুগ্রহ করে ডাস্টবিন ব্যবহার করুন।",
-        "tr": "onugroho kore dastbin byabohar korun.",
-        "en": "Please use the bin."
+      "type": "select_translation",
+      "prompt": {
+        "bn": "অনুগ্রহ করে",
+        "tr": "onugroho kore",
+        "en": "please (formal, written)"
       },
+      "direction": "bn_to_en",
       "options": [
-        "He is my grandfather.",
-        "Mama is my mother's brother.",
-        "Please use the bin.",
-        "Not this one, that one. That one is the cheapest."
+        "(we) will meet",
+        "please (formal, written)",
+        "hello (peace be upon you)",
+        "to the Shaheed Minar"
       ],
-      "answer": 2,
+      "answer": 1,
       "recycle": true
     },
     {
       "id": "r04",
       "type": "match_pairs",
       "pairs": [
-        {
-          "bn": "বাহির",
-          "tr": "bahir",
-          "en": "way out (sign)"
-        },
-        {
-          "bn": "প্রস্থান",
-          "tr": "prosthan",
-          "en": "exit; departure"
-        },
         {
           "bn": "প্রধান",
           "tr": "prodhan",
@@ -502,6 +491,16 @@
           "bn": "প্রবেশ",
           "tr": "probesh",
           "en": "entry; way in"
+        },
+        {
+          "bn": "বাহির",
+          "tr": "bahir",
+          "en": "way out (sign)"
+        },
+        {
+          "bn": "প্রস্থান",
+          "tr": "prosthan",
+          "en": "exit; departure"
         }
       ],
       "recycle": true
@@ -511,19 +510,19 @@
       "type": "match_pairs",
       "pairs": [
         {
-          "bn": "বিকালে",
-          "tr": "bikale",
-          "en": "in the afternoon"
-        },
-        {
-          "bn": "এইটা",
-          "tr": "eita",
-          "en": "this one"
+          "bn": "পড়লাম",
+          "tr": "porlam",
+          "en": "I read"
         },
         {
           "bn": "বহির্গমন",
           "tr": "bohirgomon",
           "en": "exit (way out)"
+        },
+        {
+          "bn": "খেয়েছো",
+          "tr": "kheyechho",
+          "en": "have you eaten (familiar)"
         },
         {
           "bn": "অভ্যর্থনা",

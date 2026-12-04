@@ -448,48 +448,45 @@
         "en": "No entry without permission."
       },
       "blank": "ব্যতীত",
-      "options": [
-        "মধ্যে",
-        "উপরে",
+      "accepted": [
         "ব্যতীত",
-        "কাছে"
+        "byatito"
       ],
-      "answer": 2,
       "recycle": true
     },
     {
       "id": "r02",
-      "type": "listen_meaning",
-      "audio": {
-        "bn": "অফিসে ধূমপান নিষিদ্ধ।",
-        "tr": "ofise dhumpan nishiddho.",
-        "en": "Smoking is prohibited in the office."
+      "type": "select_translation",
+      "prompt": {
+        "bn": "নিষিদ্ধ",
+        "tr": "nishiddho",
+        "en": "prohibited; banned"
       },
+      "direction": "bn_to_en",
       "options": [
-        "Are you OK?",
-        "Smoking is prohibited in the office.",
-        "He is quite tall.",
-        "I have to get up early tomorrow."
+        "prohibited; banned",
+        "big",
+        "safe",
+        "empty; free"
       ],
-      "answer": 1,
+      "answer": 0,
       "recycle": true
     },
     {
       "id": "r03",
-      "type": "select_translation",
-      "prompt": {
+      "type": "listen_select",
+      "audio": {
         "bn": "নিষেধ",
         "tr": "nishedh",
         "en": "not allowed; forbidden"
       },
-      "direction": "en_to_bn",
       "options": [
+        "বয়স্ক",
         "নিষেধ",
-        "শুভ",
-        "পরিষ্কার",
-        "ঠান্ডা"
+        "মেঘলা",
+        "পরিষ্কার"
       ],
-      "answer": 0,
+      "answer": 1,
       "recycle": true
     },
     {
@@ -502,9 +499,9 @@
           "en": "permission"
         },
         {
-          "bn": "সংরক্ষিত",
-          "tr": "shongrokkhito",
-          "en": "reserved; restricted"
+          "bn": "ধূমপান",
+          "tr": "dhumpan",
+          "en": "smoking"
         },
         {
           "bn": "পাঠাব",
@@ -512,9 +509,9 @@
           "en": "I will send"
         },
         {
-          "bn": "ধূমপান",
-          "tr": "dhumpan",
-          "en": "smoking"
+          "bn": "সংরক্ষিত",
+          "tr": "shongrokkhito",
+          "en": "reserved; restricted"
         }
       ],
       "recycle": true
@@ -524,24 +521,24 @@
       "type": "match_pairs",
       "pairs": [
         {
+          "bn": "পারেনি",
+          "tr": "pareni",
+          "en": "he/she couldn't"
+        },
+        {
+          "bn": "তারপর",
+          "tr": "tarpor",
+          "en": "then"
+        },
+        {
           "bn": "কোথা",
           "tr": "kotha",
           "en": "where (before থেকে)"
         },
         {
-          "bn": "পড়ছি",
-          "tr": "porchhi",
-          "en": "I am reading"
-        },
-        {
-          "bn": "তোকে",
-          "tr": "toke",
-          "en": "you (intimate, object)"
-        },
-        {
-          "bn": "পারেনি",
-          "tr": "pareni",
-          "en": "he/she couldn't"
+          "bn": "কিনলাম",
+          "tr": "kinlam",
+          "en": "I bought"
         }
       ],
       "recycle": true

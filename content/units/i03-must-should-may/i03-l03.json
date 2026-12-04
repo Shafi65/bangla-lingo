@@ -1,0 +1,596 @@
+{
+  "id": "i03-l03",
+  "unit": "i03-must-should-may",
+  "title": "Before going, after eating",
+  "status": "draft",
+  "tip": "Before a postposition the verbal noun takes **-র**: **যাওয়ার আগে** 'before going', **খাওয়ার পরে** 'after eating', **শেখার জন্য** 'for learning, to learn', **দেখার সময়** 'while watching'.\n\n**অফিসে যাওয়ার আগে আমি নাস্তা করি** 'I have breakfast before going to the office.'\n\n-আনো nouns add **-র** too: **ঘুমানোর আগে** 'before bed'.\n\nTo say who does it, put the person in the genitive: **তোমার আসার আগে** 'before you come'.\n\nNever use the infinitive here: *যেতে আগে is wrong. In Kolkata you will also hear **যাবার**, **খাবার আগে**.",
+  "vocab": [
+    {
+      "id": "jawar",
+      "bn": "যাওয়ার",
+      "tr": "jawar",
+      "en": "of going",
+      "notes": "Verbal noun + -র before a postposition: যাওয়ার আগে 'before going'."
+    },
+    {
+      "id": "ashar",
+      "bn": "আসার",
+      "tr": "ashar",
+      "en": "of coming",
+      "notes": "আসার পরে 'after coming'; তোমার আসার দরকার নেই 'you needn't come'."
+    },
+    {
+      "id": "korar",
+      "bn": "করার",
+      "tr": "korar",
+      "en": "of doing",
+      "notes": "ব্যায়াম করার পরে 'after exercising'."
+    },
+    {
+      "id": "dekhar",
+      "bn": "দেখার",
+      "tr": "dekhar",
+      "en": "of watching",
+      "notes": "টিভি দেখার সময় 'while watching TV'."
+    },
+    {
+      "id": "shekhar",
+      "bn": "শেখার",
+      "tr": "shekhar",
+      "en": "of learning",
+      "notes": "বাংলা শেখার জন্য 'to learn Bengali' (lit. for learning Bengali)."
+    },
+    {
+      "id": "ghumanor",
+      "bn": "ঘুমানোর",
+      "tr": "ghumanor",
+      "en": "of sleeping",
+      "notes": "-আনো nouns add -র: ঘুমানোর আগে 'before going to sleep'."
+    },
+    {
+      "id": "howar",
+      "bn": "হওয়ার",
+      "tr": "howar",
+      "en": "of being",
+      "notes": "ডাক্তার হওয়ার জন্য 'to become a doctor'."
+    },
+    {
+      "id": "byayam",
+      "bn": "ব্যায়াম",
+      "tr": "byayam",
+      "en": "exercise",
+      "notes": "ব্যায়াম করা 'to exercise'."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "e01",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "শেখা",
+        "tr": "shekha",
+        "en": "learning"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "শিখতে",
+        "শিখছি",
+        "শেখা",
+        "পড়া"
+      ],
+      "answer": 2,
+      "why": "The verbal noun **শেখা** 'learning'; শিখতে is 'to learn'."
+    },
+    {
+      "id": "e02",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "এখন বাইরে যাওয়া ঠিক না।",
+        "tr": "ekhon baire jawa thik na.",
+        "en": "Going out now isn't a good idea."
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "এখন বাইরে যেতে হবে।",
+        "এখন বাইরে যাওয়া ঠিক না।",
+        "এখন বাইরে যাব না।",
+        "এখন বাইরে যাওয়া দরকার।"
+      ],
+      "answer": 1,
+      "why": "**যাওয়া** 'going' + **ঠিক না**."
+    },
+    {
+      "id": "e03",
+      "type": "reading",
+      "title": "At the doctor's",
+      "lines": [
+        {
+          "speaker": "Doctor",
+          "bn": "আপনাকে রোজ একটু ব্যায়াম করতে হবে।",
+          "tr": "apnake roj ektu byayam korte hobe.",
+          "en": "You'll have to exercise a little every day."
+        },
+        {
+          "speaker": "Rafi",
+          "bn": "কখন? সকালে নাকি রাতে?",
+          "tr": "kokhon? shokale naki rate?",
+          "en": "When? In the morning or at night?"
+        },
+        {
+          "speaker": "Doctor",
+          "bn": "সকালে, অফিসে যাওয়ার আগে।",
+          "tr": "shokale, ofise jawar age.",
+          "en": "In the morning, before going to the office."
+        },
+        {
+          "speaker": "Doctor",
+          "bn": "আর খাওয়ার পরে এই ওষুধ খাবেন।",
+          "tr": "ar khawar pore ei oshudh khaben.",
+          "en": "And take this medicine after meals."
+        },
+        {
+          "speaker": "Rafi",
+          "bn": "ঘুমানোর আগে কী করব?",
+          "tr": "ghumanor age ki korbo?",
+          "en": "What should I do before going to sleep?"
+        },
+        {
+          "speaker": "Doctor",
+          "bn": "ঘুমানোর আগে ফোন দেখবেন না।",
+          "tr": "ghumanor age fon dekhben na.",
+          "en": "Don't look at your phone before going to sleep."
+        }
+      ],
+      "question": "When should Rafi exercise?",
+      "options": [
+        "At night, after dinner",
+        "In the morning, before going to the office",
+        "At the office"
+      ],
+      "answer": 1,
+      "why": "**সকালে, অফিসে যাওয়ার আগে** 'in the morning, before going to the office'."
+    },
+    {
+      "id": "e04",
+      "type": "reading",
+      "title": "At the doctor's",
+      "lines": [
+        {
+          "speaker": "Doctor",
+          "bn": "আপনাকে রোজ একটু ব্যায়াম করতে হবে।",
+          "tr": "apnake roj ektu byayam korte hobe.",
+          "en": "You'll have to exercise a little every day."
+        },
+        {
+          "speaker": "Rafi",
+          "bn": "কখন? সকালে নাকি রাতে?",
+          "tr": "kokhon? shokale naki rate?",
+          "en": "When? In the morning or at night?"
+        },
+        {
+          "speaker": "Doctor",
+          "bn": "সকালে, অফিসে যাওয়ার আগে।",
+          "tr": "shokale, ofise jawar age.",
+          "en": "In the morning, before going to the office."
+        },
+        {
+          "speaker": "Doctor",
+          "bn": "আর খাওয়ার পরে এই ওষুধ খাবেন।",
+          "tr": "ar khawar pore ei oshudh khaben.",
+          "en": "And take this medicine after meals."
+        },
+        {
+          "speaker": "Rafi",
+          "bn": "ঘুমানোর আগে কী করব?",
+          "tr": "ghumanor age ki korbo?",
+          "en": "What should I do before going to sleep?"
+        },
+        {
+          "speaker": "Doctor",
+          "bn": "ঘুমানোর আগে ফোন দেখবেন না।",
+          "tr": "ghumanor age fon dekhben na.",
+          "en": "Don't look at your phone before going to sleep."
+        }
+      ],
+      "question": "What should Rafi not do before going to sleep?",
+      "options": [
+        "Take the medicine",
+        "Eat",
+        "Look at his phone"
+      ],
+      "answer": 2,
+      "why": "**ঘুমানোর আগে ফোন দেখবেন না** 'Don't look at your phone before going to sleep.'"
+    },
+    {
+      "id": "e05",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "তোমার আসার আগে আমি রান্না করব।",
+        "tr": "tomar ashar age ami ranna korbo.",
+        "en": "I'll cook before you come."
+      },
+      "options": [
+        "I'll cook after you come.",
+        "You will cook before I come.",
+        "I'll cook before you come.",
+        "I cooked before you came."
+      ],
+      "answer": 2,
+      "why": "**তোমার আসার আগে** 'before you come': the doer goes in the genitive."
+    },
+    {
+      "id": "e06",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "বাংলা শেখার জন্য আমি রোজ পড়ি।",
+        "tr": "bangla shekhar jonno ami roj pori.",
+        "en": "I study every day to learn Bengali."
+      },
+      "options": [
+        "I study every day to learn Bengali.",
+        "I learned Bengali in a day.",
+        "I read Bengali books every day.",
+        "I teach Bengali every day."
+      ],
+      "answer": 0,
+      "why": "**শেখার জন্য** 'for learning, to learn'."
+    },
+    {
+      "id": "e07",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "টিভি দেখার সময় আমরা কথা বলি না।",
+        "tr": "tibhi dekhar shomoy amra kotha boli na.",
+        "en": "We don't talk while watching TV."
+      },
+      "options": [
+        "We talk while watching TV.",
+        "We don't watch TV.",
+        "We talk before watching TV.",
+        "We don't talk while watching TV."
+      ],
+      "answer": 3,
+      "why": "**দেখার সময়** 'while watching'."
+    },
+    {
+      "id": "e08",
+      "type": "match_pairs",
+      "pairs": [
+        {
+          "bn": "করার",
+          "tr": "korar",
+          "en": "of doing"
+        },
+        {
+          "bn": "হওয়ার",
+          "tr": "howar",
+          "en": "of being"
+        },
+        {
+          "bn": "ব্যায়াম",
+          "tr": "byayam",
+          "en": "exercise"
+        },
+        {
+          "bn": "যাওয়ার",
+          "tr": "jawar",
+          "en": "of going"
+        },
+        {
+          "bn": "ঘুমানোর",
+          "tr": "ghumanor",
+          "en": "of sleeping"
+        }
+      ]
+    },
+    {
+      "id": "e09",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "অফিসে যাওয়ার আগে আমি নাস্তা করি।",
+        "tr": "ofise jawar age ami nashta kori.",
+        "en": "I have breakfast before going to the office."
+      },
+      "blank": "যাওয়ার",
+      "options": [
+        "যেতে",
+        "যাওয়ার",
+        "যাওয়া",
+        "গিয়ে"
+      ],
+      "answer": 1,
+      "why": "Before a postposition the verbal noun takes **-র**: **যাওয়ার আগে**."
+    },
+    {
+      "id": "e10",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "ঘুমানোর আগে ফোন দেখা ভালো না।",
+        "tr": "ghumanor age fon dekha bhalo na.",
+        "en": "Looking at your phone before bed isn't good."
+      },
+      "blank": "ঘুমানোর",
+      "options": [
+        "ঘুমানো",
+        "ঘুমাতে",
+        "ঘুমানোর",
+        "ঘুমিয়ে"
+      ],
+      "answer": 2,
+      "why": "-আনো nouns add -র too: **ঘুমানোর আগে**."
+    },
+    {
+      "id": "e11",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "ডাক্তার হওয়ার জন্য অনেক পড়তে হয়।",
+        "tr": "daktar howar jonno onek porte hoy.",
+        "en": "To become a doctor you have to study a lot."
+      },
+      "options": [
+        "The doctor reads a lot.",
+        "You have to see a doctor.",
+        "After becoming a doctor you study less.",
+        "To become a doctor you have to study a lot."
+      ],
+      "answer": 3,
+      "why": "**হওয়ার জন্য** 'to become, for becoming'."
+    },
+    {
+      "id": "e12",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "ব্যায়াম করার পরে পানি খাও।",
+        "tr": "byayam korar pore pani khao.",
+        "en": "Drink water after exercising."
+      },
+      "blank": "পরে",
+      "options": [
+        "আগে",
+        "পরে",
+        "জন্য",
+        "সময়"
+      ],
+      "answer": 1,
+      "why": "'After' = **পরে**: **করার পরে**."
+    },
+    {
+      "id": "e13",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "বাসায় আসার পরে আমি একটু বিশ্রাম করি।",
+        "tr": "bashay ashar pore ami ektu bishram kori.",
+        "en": "After coming home I rest a little."
+      },
+      "blank": "আসার",
+      "accepted": [
+        "আসার",
+        "ashar",
+        "asar"
+      ],
+      "why": "আসা + -র = **আসার**, before **পরে**."
+    },
+    {
+      "id": "e14",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "টিভি দেখার সময়",
+        "tr": "tibhi dekhar shomoy",
+        "en": "while watching TV"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "টিভি দেখার পরে",
+        "টিভি দেখার আগে",
+        "টিভি দেখার জন্য",
+        "টিভি দেখার সময়"
+      ],
+      "answer": 3,
+      "why": "**সময়** 'time' after the verbal noun = 'while'."
+    },
+    {
+      "id": "e15",
+      "type": "word_bank",
+      "prompt": {
+        "bn": "খাওয়ার আগে হাত ধুতে হবে।",
+        "tr": "khawar age hat dhute hobe.",
+        "en": "You have to wash your hands before eating."
+      },
+      "direction": "en_to_bn",
+      "tiles": [
+        "খেতে",
+        "পরে",
+        "আগে",
+        "আমি",
+        "ধুতে",
+        "হবে",
+        "হাত",
+        "খাওয়ার"
+      ],
+      "answer": [
+        "খাওয়ার",
+        "আগে",
+        "হাত",
+        "ধুতে",
+        "হবে"
+      ],
+      "why": "**খাওয়ার আগে** 'before eating'."
+    },
+    {
+      "id": "e16",
+      "type": "word_bank",
+      "prompt": {
+        "bn": "খাওয়ার পরে ওষুধ খাবেন।",
+        "tr": "khawar pore oshudh khaben.",
+        "en": "Take the medicine after eating."
+      },
+      "direction": "en_to_bn",
+      "tiles": [
+        "পরে",
+        "জন্য",
+        "আগে",
+        "খেয়ে",
+        "ওষুধ",
+        "খাবেন",
+        "খাওয়ার"
+      ],
+      "answer": [
+        "খাওয়ার",
+        "পরে",
+        "ওষুধ",
+        "খাবেন"
+      ],
+      "alt": [
+        [
+          "ওষুধ",
+          "খাওয়ার",
+          "পরে",
+          "খাবেন"
+        ]
+      ],
+      "why": "**খাওয়ার পরে** 'after eating'; **খাবেন** polite."
+    },
+    {
+      "id": "e17",
+      "type": "type_translation",
+      "prompt": {
+        "bn": "বাংলা শেখার জন্য আমি রোজ পড়ি।",
+        "tr": "bangla shekhar jonno ami roj pori.",
+        "en": "I study every day to learn Bengali."
+      },
+      "direction": "en_to_bn",
+      "accepted": [
+        "বাংলা শেখার জন্য আমি রোজ পড়ি",
+        "আমি বাংলা শেখার জন্য রোজ পড়ি",
+        "বাংলা শেখার জন্য আমি প্রতিদিন পড়ি",
+        "আমি বাংলা শেখার জন্য প্রতিদিন পড়ি",
+        "bangla shekhar jonno ami roj pori",
+        "ami bangla shekhar jonno roj pori",
+        "bangla shekhar jonno ami protidin pori",
+        "ami bangla shekhar jonno protidin pori"
+      ],
+      "why": "**শেখার জন্য** 'to learn'."
+    },
+    {
+      "id": "e18",
+      "type": "type_translation",
+      "prompt": {
+        "bn": "ব্যায়াম করার পরে পানি খাও।",
+        "tr": "byayam korar pore pani khao.",
+        "en": "Drink water after exercising."
+      },
+      "direction": "en_to_bn",
+      "accepted": [
+        "ব্যায়াম করার পরে পানি খাও",
+        "ব্যায়াম করার পর পানি খাও",
+        "byayam korar pore pani khao",
+        "byayam korar pani khao"
+      ],
+      "why": "**করার পরে** 'after doing'."
+    },
+    {
+      "id": "r01",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "রাতে বেশি খাওয়া আর দেরি করে ঘুমানো ভালো না।",
+        "tr": "rate beshi khawa ar deri kore ghumano bhalo na.",
+        "en": "Eating a lot at night and going to bed late are not good."
+      },
+      "blank": "খাওয়া",
+      "accepted": [
+        "খাওয়া",
+        "khawa"
+      ],
+      "recycle": true
+    },
+    {
+      "id": "r02",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "শোনা",
+        "tr": "shona",
+        "en": "listening"
+      },
+      "direction": "bn_to_en",
+      "options": [
+        "university",
+        "of the hotel",
+        "listening",
+        "fish"
+      ],
+      "answer": 2,
+      "recycle": true
+    },
+    {
+      "id": "r03",
+      "type": "listen_select",
+      "audio": {
+        "bn": "করা",
+        "tr": "kora",
+        "en": "doing"
+      },
+      "options": [
+        "স্কুলে",
+        "ডাক্তার",
+        "ছাত্রী",
+        "করা"
+      ],
+      "answer": 3,
+      "recycle": true
+    },
+    {
+      "id": "r04",
+      "type": "match_pairs",
+      "pairs": [
+        {
+          "bn": "বলা",
+          "tr": "bola",
+          "en": "speaking"
+        },
+        {
+          "bn": "থাকা",
+          "tr": "thaka",
+          "en": "living"
+        },
+        {
+          "bn": "আসা",
+          "tr": "asha",
+          "en": "coming"
+        },
+        {
+          "bn": "হওয়া",
+          "tr": "howa",
+          "en": "being"
+        }
+      ],
+      "recycle": true
+    },
+    {
+      "id": "r05",
+      "type": "match_pairs",
+      "pairs": [
+        {
+          "bn": "চিঠি",
+          "tr": "chithi",
+          "en": "letter"
+        },
+        {
+          "bn": "পাচ্ছেন",
+          "tr": "pachchhen",
+          "en": "you are getting (polite)"
+        },
+        {
+          "bn": "ছিলেন",
+          "tr": "chhilen",
+          "en": "you were (polite)"
+        },
+        {
+          "bn": "এদিকে",
+          "tr": "edike",
+          "en": "this way"
+        }
+      ],
+      "recycle": true
+    }
+  ]
+}

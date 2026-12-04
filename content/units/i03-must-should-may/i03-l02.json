@@ -1,0 +1,605 @@
+{
+  "id": "i03-l02",
+  "unit": "i03-must-should-may",
+  "title": "Going, eating: the verbal noun",
+  "status": "draft",
+  "tip": "The **verbal noun** names an activity, like English '-ing': **শেখা** 'learning', **যাওয়া** 'going', **ঘুমানো** 'sleeping'.\n\n**বাংলা শেখা খুব মজার** 'Learning Bengali is a lot of fun.'\n**গান শোনা আমার খুব পছন্দ** 'I love listening to music.'\n\nThree shapes:\n- **-আ**: করা, দেখা, বলা, শোনা, থাকা, শেখা, পড়া, আসা\n- **-ওয়া**: যাওয়া, খাওয়া, হওয়া\n- **-আনো**: two-syllable stems, ঘুমা → **ঘুমানো**\n\nIt looks like the dictionary form, and that is no accident. It is not the infinitive: **যেতে** 'to go' follows পারা, চাওয়া and হবে; **যাওয়া** is a noun.",
+  "vocab": [
+    {
+      "id": "kora",
+      "bn": "করা",
+      "tr": "kora",
+      "en": "doing",
+      "notes": "Verbal noun of করা 'do'. Same spelling as the dictionary form: রান্না করা 'cooking'."
+    },
+    {
+      "id": "jawa",
+      "bn": "যাওয়া",
+      "tr": "jawa",
+      "en": "going",
+      "notes": "Verbal noun of 'go'."
+    },
+    {
+      "id": "asha",
+      "bn": "আসা",
+      "tr": "asha",
+      "en": "coming",
+      "notes": "Verbal noun of 'come'."
+    },
+    {
+      "id": "khawa",
+      "bn": "খাওয়া",
+      "tr": "khawa",
+      "en": "eating",
+      "notes": "Verbal noun of খাওয়া; like the verb it also covers drinking (পানি খাওয়া) and smoking."
+    },
+    {
+      "id": "dekha",
+      "bn": "দেখা",
+      "tr": "dekha",
+      "en": "watching",
+      "notes": "Verbal noun of 'see'. দেখা হল '(we) met' (I2) and দেখা করা 'meeting' (I3) use the same word."
+    },
+    {
+      "id": "bola",
+      "bn": "বলা",
+      "tr": "bola",
+      "en": "speaking",
+      "notes": "কথা বলা 'talking'."
+    },
+    {
+      "id": "shona",
+      "bn": "শোনা",
+      "tr": "shona",
+      "en": "listening",
+      "notes": "গান শোনা 'listening to music'."
+    },
+    {
+      "id": "thaka",
+      "bn": "থাকা",
+      "tr": "thaka",
+      "en": "living",
+      "notes": "Verbal noun of থাকা 'stay, live'."
+    },
+    {
+      "id": "ghumano",
+      "bn": "ঘুমানো",
+      "tr": "ghumano",
+      "en": "sleeping",
+      "notes": "Two-syllable stems take -আনো: ঘুমা → ঘুমানো."
+    },
+    {
+      "id": "shekha",
+      "bn": "শেখা",
+      "tr": "shekha",
+      "en": "learning",
+      "notes": "Verbal noun of শেখা 'learn'."
+    },
+    {
+      "id": "howa",
+      "bn": "হওয়া",
+      "tr": "howa",
+      "en": "being",
+      "notes": "Verbal noun of হওয়া 'be, become'."
+    },
+    {
+      "id": "pora",
+      "bn": "পড়া",
+      "tr": "pora",
+      "en": "studying",
+      "notes": "Verbal noun of পড়া 'read, study'."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "e01",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "আমাকে থালাবাসন ধুতে হবে।",
+        "tr": "amake thalabashon dhute hobe.",
+        "en": "I have to wash the dishes."
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "আমাকে কাপড় ধুতে হবে।",
+        "আমাকে থালাবাসন ধুতে হবে।",
+        "আমাকে ঘর মুছতে হবে।",
+        "আমাকে থালাবাসন ধুতে হবে না।"
+      ],
+      "answer": 1,
+      "why": "**থালাবাসন** 'dishes'; **হবে** without না."
+    },
+    {
+      "id": "e02",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "সময়মতো",
+        "tr": "shomoymoto",
+        "en": "on time"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "প্রতিদিন",
+        "তাড়াতাড়ি",
+        "দেরি",
+        "সময়মতো"
+      ],
+      "answer": 3,
+      "why": "**সময়মতো** 'on time'; তাড়াতাড়ি is 'early'."
+    },
+    {
+      "id": "e03",
+      "type": "reading",
+      "title": "Learning Bengali",
+      "lines": [
+        {
+          "bn": "আমি এখন বাংলা শিখছি।",
+          "tr": "ami ekhon bangla shikhchhi.",
+          "en": "I'm learning Bengali now."
+        },
+        {
+          "bn": "বাংলা শেখা খুব মজার, কিন্তু একটু কঠিন।",
+          "tr": "bangla shekha khub mojar, kintu ektu kothin.",
+          "en": "Learning Bengali is a lot of fun, but a little hard."
+        },
+        {
+          "bn": "রোজ একটু পড়া দরকার।",
+          "tr": "roj ektu pora dorkar.",
+          "en": "Studying a little every day is necessary."
+        },
+        {
+          "bn": "বাংলা গান শোনা আরও মজার।",
+          "tr": "bangla gan shona aro mojar.",
+          "en": "Listening to Bengali songs is even more fun."
+        },
+        {
+          "bn": "কিন্তু সবার সামনে কথা বলা সবচেয়ে কঠিন।",
+          "tr": "kintu shobar shamne kotha bola shobcheye kothin.",
+          "en": "But speaking in front of everyone is the hardest."
+        },
+        {
+          "bn": "তাই আমি রোজ আমার বন্ধুর সাথে কথা বলি।",
+          "tr": "tai ami roj amar bondhur shathe kotha boli.",
+          "en": "So I talk with my friend every day."
+        }
+      ],
+      "question": "What does the writer find hardest?",
+      "options": [
+        "Speaking in front of everyone",
+        "Studying every day",
+        "Listening to songs"
+      ],
+      "answer": 0,
+      "why": "**সবার সামনে কথা বলা সবচেয়ে কঠিন** 'Speaking in front of everyone is the hardest.'"
+    },
+    {
+      "id": "e04",
+      "type": "reading",
+      "title": "Learning Bengali",
+      "lines": [
+        {
+          "bn": "আমি এখন বাংলা শিখছি।",
+          "tr": "ami ekhon bangla shikhchhi.",
+          "en": "I'm learning Bengali now."
+        },
+        {
+          "bn": "বাংলা শেখা খুব মজার, কিন্তু একটু কঠিন।",
+          "tr": "bangla shekha khub mojar, kintu ektu kothin.",
+          "en": "Learning Bengali is a lot of fun, but a little hard."
+        },
+        {
+          "bn": "রোজ একটু পড়া দরকার।",
+          "tr": "roj ektu pora dorkar.",
+          "en": "Studying a little every day is necessary."
+        },
+        {
+          "bn": "বাংলা গান শোনা আরও মজার।",
+          "tr": "bangla gan shona aro mojar.",
+          "en": "Listening to Bengali songs is even more fun."
+        },
+        {
+          "bn": "কিন্তু সবার সামনে কথা বলা সবচেয়ে কঠিন।",
+          "tr": "kintu shobar shamne kotha bola shobcheye kothin.",
+          "en": "But speaking in front of everyone is the hardest."
+        },
+        {
+          "bn": "তাই আমি রোজ আমার বন্ধুর সাথে কথা বলি।",
+          "tr": "tai ami roj amar bondhur shathe kotha boli.",
+          "en": "So I talk with my friend every day."
+        }
+      ],
+      "question": "What does the writer do about it?",
+      "options": [
+        "Stops speaking Bengali",
+        "Talks with a friend every day",
+        "Listens to more songs"
+      ],
+      "answer": 1,
+      "why": "**তাই আমি রোজ আমার বন্ধুর সাথে কথা বলি** 'So I talk with my friend every day.'"
+    },
+    {
+      "id": "e05",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "রাতে বেশি খাওয়া আর দেরি করে ঘুমানো ভালো না।",
+        "tr": "rate beshi khawa ar deri kore ghumano bhalo na.",
+        "en": "Eating a lot at night and going to bed late are not good."
+      },
+      "options": [
+        "I eat a lot at night and go to bed late.",
+        "Eating a lot at night and going to bed late are not good.",
+        "Eating at night is good, but sleeping late isn't.",
+        "Don't eat at night; go to bed early."
+      ],
+      "answer": 1,
+      "why": "**খাওয়া** 'eating' and **ঘুমানো** 'sleeping' are the subjects of **ভালো না**."
+    },
+    {
+      "id": "e06",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "এখানে আসা সহজ, কিন্তু থাকা কঠিন।",
+        "tr": "ekhane asha shohoj, kintu thaka kothin.",
+        "en": "Coming here is easy, but living here is hard."
+      },
+      "options": [
+        "Living here is easy, but coming here is hard.",
+        "I came here easily and I live here now.",
+        "It's hard to come here.",
+        "Coming here is easy, but living here is hard."
+      ],
+      "answer": 3,
+      "why": "**আসা** 'coming', **থাকা** 'living, staying'."
+    },
+    {
+      "id": "e07",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "ভালো মানুষ হওয়া সহজ না।",
+        "tr": "bhalo manush howa shohoj na.",
+        "en": "Being a good person isn't easy."
+      },
+      "options": [
+        "Being a good person isn't easy.",
+        "He is a good person.",
+        "Good people have easy lives.",
+        "Becoming a doctor isn't easy."
+      ],
+      "answer": 0,
+      "why": "**হওয়া** 'being, becoming'."
+    },
+    {
+      "id": "e08",
+      "type": "match_pairs",
+      "pairs": [
+        {
+          "bn": "যাওয়া",
+          "tr": "jawa",
+          "en": "going"
+        },
+        {
+          "bn": "আসা",
+          "tr": "asha",
+          "en": "coming"
+        },
+        {
+          "bn": "করা",
+          "tr": "kora",
+          "en": "doing"
+        },
+        {
+          "bn": "দেখা",
+          "tr": "dekha",
+          "en": "watching"
+        },
+        {
+          "bn": "থাকা",
+          "tr": "thaka",
+          "en": "living"
+        }
+      ]
+    },
+    {
+      "id": "e09",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "গান শোনা আমার খুব পছন্দ।",
+        "tr": "gan shona amar khub pochhondo.",
+        "en": "I love listening to music."
+      },
+      "blank": "শোনা",
+      "options": [
+        "শুনতে",
+        "শুনে",
+        "শোনা",
+        "শুনতাম"
+      ],
+      "answer": 2,
+      "why": "As a subject 'listening' is the verbal noun **শোনা**, not the infinitive শুনতে."
+    },
+    {
+      "id": "e10",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "এখন বাইরে যাওয়া ঠিক না।",
+        "tr": "ekhon baire jawa thik na.",
+        "en": "Going out now isn't a good idea."
+      },
+      "blank": "যাওয়া",
+      "options": [
+        "যাওয়া",
+        "যেতে",
+        "গিয়ে",
+        "যাই"
+      ],
+      "answer": 0,
+      "why": "'Going' as a noun: **যাওয়া**."
+    },
+    {
+      "id": "e11",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "টিভি দেখা আমার পছন্দ না।",
+        "tr": "tibhi dekha amar pochhondo na.",
+        "en": "I don't like watching TV."
+      },
+      "options": [
+        "I like watching TV.",
+        "I didn't watch TV.",
+        "I don't like watching TV.",
+        "I don't have a TV."
+      ],
+      "answer": 2,
+      "why": "**দেখা** 'watching' + **পছন্দ না** 'don't like'."
+    },
+    {
+      "id": "e12",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "রান্না করা কি কঠিন?",
+        "tr": "ranna kora ki kothin?",
+        "en": "Is cooking difficult?"
+      },
+      "blank": "করা",
+      "options": [
+        "করতে",
+        "করা",
+        "করে",
+        "করি"
+      ],
+      "answer": 1,
+      "why": "**রান্না করা** 'cooking', the verbal noun of রান্না করা."
+    },
+    {
+      "id": "e13",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "রাতে বেশি খাওয়া আর দেরি করে ঘুমানো ভালো না।",
+        "tr": "rate beshi khawa ar deri kore ghumano bhalo na.",
+        "en": "Eating a lot at night and going to bed late are not good."
+      },
+      "blank": "ঘুমানো",
+      "options": [
+        "ঘুমাতে",
+        "ঘুমিয়ে",
+        "ঘুমাই",
+        "ঘুমানো"
+      ],
+      "answer": 3,
+      "why": "Two-syllable stems take **-আনো**: ঘুমা → **ঘুমানো**."
+    },
+    {
+      "id": "e14",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "বাংলা শেখা খুব মজার।",
+        "tr": "bangla shekha khub mojar.",
+        "en": "Learning Bengali is a lot of fun."
+      },
+      "blank": "শেখা",
+      "accepted": [
+        "শেখা",
+        "shekha",
+        "sekha"
+      ],
+      "why": "'Learning' = **শেখা**."
+    },
+    {
+      "id": "e15",
+      "type": "word_bank",
+      "prompt": {
+        "bn": "সবার সামনে কথা বলা কঠিন।",
+        "tr": "shobar shamne kotha bola kothin.",
+        "en": "Speaking in front of everyone is hard."
+      },
+      "direction": "en_to_bn",
+      "tiles": [
+        "সবার",
+        "কথা",
+        "সহজ",
+        "বলতে",
+        "কঠিন",
+        "সামনে",
+        "বলা",
+        "বলে"
+      ],
+      "answer": [
+        "সবার",
+        "সামনে",
+        "কথা",
+        "বলা",
+        "কঠিন"
+      ],
+      "why": "**কথা বলা** 'speaking' is the subject."
+    },
+    {
+      "id": "e16",
+      "type": "word_bank",
+      "prompt": {
+        "bn": "রোজ একটু পড়া দরকার।",
+        "tr": "roj ektu pora dorkar.",
+        "en": "Studying a little every day is necessary."
+      },
+      "direction": "en_to_bn",
+      "tiles": [
+        "একটু",
+        "রোজ",
+        "হবে",
+        "দরকার",
+        "পড়ি",
+        "পড়া",
+        "পড়তে"
+      ],
+      "answer": [
+        "রোজ",
+        "একটু",
+        "পড়া",
+        "দরকার"
+      ],
+      "why": "**পড়া** 'studying' + **দরকার** 'is needed'."
+    },
+    {
+      "id": "e17",
+      "type": "type_translation",
+      "prompt": {
+        "bn": "গান শোনা আমার খুব পছন্দ।",
+        "tr": "gan shona amar khub pochhondo.",
+        "en": "I love listening to music."
+      },
+      "direction": "en_to_bn",
+      "accepted": [
+        "গান শোনা আমার খুব পছন্দ",
+        "আমার গান শোনা খুব পছন্দ",
+        "গান শোনা আমার পছন্দ",
+        "আমার গান শোনা পছন্দ",
+        "gan shona amar khub pochhondo",
+        "amar gan shona khub pochhondo",
+        "gan shona amar pochhondo",
+        "amar gan shona pochhondo"
+      ],
+      "why": "**গান শোনা** + **আমার খুব পছন্দ**."
+    },
+    {
+      "id": "e18",
+      "type": "type_translation",
+      "prompt": {
+        "bn": "ভালো মানুষ হওয়া সহজ না।",
+        "tr": "bhalo manush howa shohoj na.",
+        "en": "Being a good person isn't easy."
+      },
+      "direction": "en_to_bn",
+      "accepted": [
+        "ভালো মানুষ হওয়া সহজ না",
+        "ভালো মানুষ হওয়া সহজ নয়",
+        "bhalo manush howa shohoj na",
+        "bhalo manush howa shohoj noy"
+      ],
+      "why": "**হওয়া** 'being' + **সহজ না**."
+    },
+    {
+      "id": "r01",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "হয়",
+        "tr": "hoy",
+        "en": "have to (regularly, after a -তে verb)"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "খাও",
+        "পাঠান",
+        "হয়",
+        "পড়ছিলাম"
+      ],
+      "answer": 2,
+      "recycle": true
+    },
+    {
+      "id": "r02",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "গত সপ্তাহে আমাকে রোজ কাপড় ধুতে হয়েছিল।",
+        "tr": "goto shoptahe amake roj kapor dhute hoyechhilo.",
+        "en": "Last week I had to wash clothes every day."
+      },
+      "blank": "হয়েছিল",
+      "accepted": [
+        "হয়েছিল",
+        "hoyechhilo"
+      ],
+      "recycle": true
+    },
+    {
+      "id": "r03",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "ধরলাম",
+        "tr": "dhorlam",
+        "en": "I caught"
+      },
+      "direction": "bn_to_en",
+      "options": [
+        "I was going",
+        "I caught",
+        "does",
+        "say (intimate)"
+      ],
+      "answer": 1,
+      "recycle": true
+    },
+    {
+      "id": "r04",
+      "type": "match_pairs",
+      "pairs": [
+        {
+          "bn": "দিনগুলো",
+          "tr": "dingulo",
+          "en": "the days"
+        },
+        {
+          "bn": "নিয়ম",
+          "tr": "niyom",
+          "en": "rule"
+        },
+        {
+          "bn": "দাঁড়িয়ে",
+          "tr": "da~riye",
+          "en": "standing"
+        },
+        {
+          "bn": "নামলাম",
+          "tr": "namlam",
+          "en": "I got off"
+        }
+      ],
+      "recycle": true
+    },
+    {
+      "id": "r05",
+      "type": "match_pairs",
+      "pairs": [
+        {
+          "bn": "জানাব",
+          "tr": "janabo",
+          "en": "I will let (you) know"
+        },
+        {
+          "bn": "খা",
+          "tr": "kha",
+          "en": "eat (intimate)"
+        },
+        {
+          "bn": "এখনকার",
+          "tr": "ekhonkar",
+          "en": "of today"
+        },
+        {
+          "bn": "আগের",
+          "tr": "ager",
+          "en": "former; earlier"
+        }
+      ],
+      "recycle": true
+    }
+  ]
+}
