@@ -519,12 +519,12 @@
       },
       "direction": "bn_to_en",
       "options": [
-        "I read",
         "keeping; parking (a car)",
+        "I read",
         "I will take",
         "please stay; please be (standard)"
       ],
-      "answer": 0,
+      "answer": 1,
       "recycle": true
     },
     {
@@ -536,12 +536,12 @@
         "en": "already"
       },
       "options": [
+        "কখন",
         "ইতিমধ্যে",
-        "আগামীকাল",
-        "সাধারণত",
-        "দেখতে"
+        "বছরে",
+        "কয়জন"
       ],
-      "answer": 0,
+      "answer": 1,
       "recycle": true
     },
     {
@@ -549,14 +549,9 @@
       "type": "match_pairs",
       "pairs": [
         {
-          "bn": "সোয়া",
-          "tr": "shoya",
-          "en": "quarter past"
-        },
-        {
-          "bn": "করব",
-          "tr": "korbo",
-          "en": "I will do"
+          "bn": "উঠেছে",
+          "tr": "uthechhe",
+          "en": "has come out; has risen"
         },
         {
           "bn": "ঘুমাই",
@@ -564,9 +559,14 @@
           "en": "I sleep"
         },
         {
-          "bn": "উঠেছে",
-          "tr": "uthechhe",
-          "en": "has come out; has risen"
+          "bn": "করব",
+          "tr": "korbo",
+          "en": "I will do"
+        },
+        {
+          "bn": "সোয়া",
+          "tr": "shoya",
+          "en": "quarter past"
         }
       ],
       "recycle": true
@@ -576,11 +576,6 @@
       "type": "match_pairs",
       "pairs": [
         {
-          "bn": "ঘুমাব",
-          "tr": "ghumabo",
-          "en": "I will sleep"
-        },
-        {
           "bn": "পঞ্চাশ",
           "tr": "ponchash",
           "en": "fifty"
@@ -589,6 +584,11 @@
           "bn": "সাত",
           "tr": "shat",
           "en": "seven"
+        },
+        {
+          "bn": "ঘুমাব",
+          "tr": "ghumabo",
+          "en": "I will sleep"
         },
         {
           "bn": "সোজা",

@@ -672,20 +672,20 @@
       "direction": "en_to_bn",
       "options": [
         "বসুন",
-        "হয়নি",
         "দেখতে",
+        "হয়নি",
         "দেখে"
       ],
-      "answer": 2,
+      "answer": 1,
       "recycle": true
     },
     {
       "id": "r02",
       "type": "fill_blank",
       "sentence": {
-        "bn": "আমার মা বাবার চেয়ে খাটো।",
-        "tr": "amar ma babar cheye khato.",
-        "en": "My mother is shorter than my father."
+        "bn": "রাফি আমার চেয়ে লম্বা।",
+        "tr": "rafi amar cheye lomba.",
+        "en": "Rafi is taller than me."
       },
       "blank": "চেয়ে",
       "accepted": [
@@ -704,12 +704,12 @@
       },
       "direction": "bn_to_en",
       "options": [
-        "to sleep",
-        "I said",
-        "feel (right now)",
-        "please call (standard)"
+        "you did (intimate)",
+        "has come out; has risen",
+        "please call (standard)",
+        "went"
       ],
-      "answer": 3,
+      "answer": 2,
       "recycle": true
     },
     {
@@ -717,9 +717,9 @@
       "type": "match_pairs",
       "pairs": [
         {
-          "bn": "করবে",
-          "tr": "korbe",
-          "en": "you (familiar) / he, she will do"
+          "bn": "আটটায়",
+          "tr": "attay",
+          "en": "at eight o'clock"
         },
         {
           "bn": "বলতে",
@@ -727,14 +727,14 @@
           "en": "to speak"
         },
         {
+          "bn": "করবে",
+          "tr": "korbe",
+          "en": "you (familiar) / he, she will do"
+        },
+        {
           "bn": "আসতে",
           "tr": "ashte",
           "en": "to come"
-        },
-        {
-          "bn": "আটটায়",
-          "tr": "attay",
-          "en": "at eight o'clock"
         }
       ],
       "recycle": true
@@ -744,14 +744,14 @@
       "type": "match_pairs",
       "pairs": [
         {
-          "bn": "পারবেন",
-          "tr": "parben",
-          "en": "you (polite) will be able to"
-        },
-        {
           "bn": "এলে",
           "tr": "ele",
           "en": "you came (familiar)"
+        },
+        {
+          "bn": "জোরে",
+          "tr": "jore",
+          "en": "loudly"
         },
         {
           "bn": "চার",
@@ -759,9 +759,9 @@
           "en": "four"
         },
         {
-          "bn": "জোরে",
-          "tr": "jore",
-          "en": "loudly"
+          "bn": "পারবেন",
+          "tr": "parben",
+          "en": "you (polite) will be able to"
         }
       ],
       "recycle": true

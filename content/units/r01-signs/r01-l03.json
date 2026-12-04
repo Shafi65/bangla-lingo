@@ -437,12 +437,12 @@
       },
       "direction": "bn_to_en",
       "options": [
-        "you are doing (familiar)",
         "lives (polite)",
         "has come",
-        "I have gone"
+        "I have gone",
+        "you are doing (familiar)"
       ],
-      "answer": 0,
+      "answer": 3,
       "recycle": true
     },
     {
@@ -454,12 +454,12 @@
         "en": "forty"
       },
       "options": [
-        "নব্বই",
-        "চল্লিশ",
-        "ত্রিশ",
-        "নয়"
+        "বারোটা",
+        "বিশ",
+        "চৌদ্দ",
+        "চল্লিশ"
       ],
-      "answer": 1,
+      "answer": 3,
       "recycle": true
     },
     {
@@ -477,14 +477,14 @@
           "en": "your (familiar, plural)"
         },
         {
-          "bn": "করেছি",
-          "tr": "korechhi",
-          "en": "I have done"
-        },
-        {
           "bn": "সতেরো",
           "tr": "shotero",
           "en": "seventeen"
+        },
+        {
+          "bn": "করেছি",
+          "tr": "korechhi",
+          "en": "I have done"
         }
       ],
       "recycle": true
@@ -493,6 +493,11 @@
       "id": "r05",
       "type": "match_pairs",
       "pairs": [
+        {
+          "bn": "পারে",
+          "tr": "pare",
+          "en": "(he/she) can"
+        },
         {
           "bn": "বলব",
           "tr": "bolbo",
@@ -507,11 +512,6 @@
           "bn": "ছাড়বে",
           "tr": "chharbe",
           "en": "will leave"
-        },
-        {
-          "bn": "পারে",
-          "tr": "pare",
-          "en": "(he/she) can"
         }
       ],
       "recycle": true

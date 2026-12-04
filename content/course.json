@@ -435,6 +435,31 @@
         "r01-r01",
         "r01-c01"
       ]
+    },
+    {
+      "id": "r02-forms",
+      "title": "Forms",
+      "description": "Read and fill in forms: names, addresses, IDs, signatures and the instructions around them",
+      "track": "main",
+      "strand": "reading",
+      "level": "intermediate",
+      "section": 4,
+      "assumes": [
+        "bridge",
+        "heritage-oral"
+      ],
+      "scriptOnly": true,
+      "lessons": [
+        "r02-l01",
+        "r02-l02",
+        "r02-l03",
+        "r02-l04",
+        "r02-l05",
+        "r02-l06",
+        "r02-l07",
+        "r02-r01",
+        "r02-c01"
+      ]
     }
   ]
 }

@@ -1,0 +1,538 @@
+{
+  "id": "r02-l02",
+  "unit": "r02-forms",
+  "title": "Two addresses",
+  "status": "draft",
+  "tip": "Most forms ask for two addresses:\n\n- **বর্তমান ঠিকানা** 'present address': where you live now\n- **স্থায়ী ঠিকানা** 'permanent address': the family home, often in a **গ্রাম** 'village'\n\nA village address runs from small to big: **গ্রাম**, **ডাকঘর** 'post office', **উপজেলা** 'sub-district', **জেলা** 'district'. In a city: **বাসা** 'house', **সড়ক** 'road' (you say রাস্তা), area, city.\n\n**Conjuncts:** **স্থ** = স + থ, said *sth*: **স্থায়ী** *sthayi*. **বর্তমান** has a ref, র্ত = *rt*: *bortoman*.",
+  "vocab": [
+    {
+      "id": "sthayi",
+      "bn": "স্থায়ী",
+      "tr": "sthayi",
+      "en": "permanent",
+      "notes": "Register: formal (written). স্থ = স + থ (sth). স্থায়ী ঠিকানা 'permanent address': the family home."
+    },
+    {
+      "id": "bortoman",
+      "bn": "বর্তমান",
+      "tr": "bortoman",
+      "en": "present; current",
+      "notes": "Register: formal; also heard in speech. র্ত = ref on ত (rt). বর্তমান ঠিকানা 'present address': where you live now."
+    },
+    {
+      "id": "dakghor",
+      "bn": "ডাকঘর",
+      "tr": "dakghor",
+      "en": "post office",
+      "notes": "Register: formal (written). ডাক 'post' + ঘর 'house'; in speech people often say 'post office' in English."
+    },
+    {
+      "id": "upojela",
+      "bn": "উপজেলা",
+      "tr": "upojela",
+      "en": "upazila (sub-district)",
+      "notes": "Register: formal; also heard in speech. The administrative level below a জেলা 'district'."
+    },
+    {
+      "id": "jela",
+      "bn": "জেলা",
+      "tr": "jela",
+      "en": "district",
+      "notes": "Register: formal; also heard in speech."
+    },
+    {
+      "id": "shorok",
+      "bn": "সড়ক",
+      "tr": "shorok",
+      "en": "road",
+      "notes": "Register: formal (written). Everyday word: রাস্তা. ড় is said r."
+    },
+    {
+      "id": "shimultola",
+      "bn": "শিমুলতলা",
+      "tr": "shimultola",
+      "en": "Shimultola (a village)",
+      "notes": "A made-up village name."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "e01",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "পিতার",
+        "tr": "pitar",
+        "en": "father's (on a form)"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "মাতার",
+        "পিতার",
+        "পেশা",
+        "তারিখ"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "e02",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "স্বাক্ষর",
+        "tr": "shakkhor",
+        "en": "signature"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "জন্ম",
+        "সদস্য",
+        "ফরম",
+        "স্বাক্ষর"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "e03",
+      "type": "reading",
+      "title": "Address section",
+      "lines": [
+        {
+          "bn": "বর্তমান ঠিকানা",
+          "tr": "bortoman thikana",
+          "en": "Present address"
+        },
+        {
+          "bn": "বাসা বারো, সড়ক চার, ধানমন্ডি, ঢাকা",
+          "tr": "basha baro, shorok char, dhanmondi, dhaka",
+          "en": "House twelve, Road four, Dhanmondi, Dhaka"
+        },
+        {
+          "bn": "স্থায়ী ঠিকানা",
+          "tr": "sthayi thikana",
+          "en": "Permanent address"
+        },
+        {
+          "bn": "গ্রাম: শিমুলতলা",
+          "tr": "gram: shimultola",
+          "en": "Village: Shimultola"
+        },
+        {
+          "bn": "ডাকঘর: শিমুলতলা",
+          "tr": "dakghor: shimultola",
+          "en": "Post office: Shimultola"
+        },
+        {
+          "bn": "জেলা: সিলেট",
+          "tr": "jela: shilet",
+          "en": "District: Sylhet"
+        }
+      ],
+      "question": "Where does this person live now?",
+      "options": [
+        "In Shimultola",
+        "In Dhanmondi, Dhaka",
+        "In Sylhet town",
+        "At the post office"
+      ],
+      "answer": 1,
+      "why": "**বর্তমান ঠিকানা** 'present address': **ধানমন্ডি, ঢাকা**."
+    },
+    {
+      "id": "e04",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "উপজেলা",
+        "tr": "upojela",
+        "en": "upazila (sub-district)"
+      },
+      "direction": "bn_to_en",
+      "options": [
+        "district",
+        "post office",
+        "upazila (sub-district)",
+        "road"
+      ],
+      "answer": 2,
+      "why": "**উপ-** 'sub-' + **জেলা** 'district'."
+    },
+    {
+      "id": "e05",
+      "type": "listen_select",
+      "audio": {
+        "bn": "উপজেলা",
+        "tr": "upojela",
+        "en": "upazila (sub-district)"
+      },
+      "options": [
+        "উপজেলা",
+        "জেলা",
+        "ডাকঘর",
+        "সড়ক"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "e06",
+      "type": "script_recognize",
+      "glyph": "স্থায়ী",
+      "options": [
+        "shothayi (স and থ, each with a vowel)",
+        "thayi (no s)",
+        "sthayi (স + থ)",
+        "stayi (স + ত)"
+      ],
+      "answer": 2,
+      "why": "**স্থ** = স + থ, said *sth*: *sthayi*."
+    },
+    {
+      "id": "e07",
+      "type": "script_recognize",
+      "glyph": "বর্তমান",
+      "options": [
+        "bortoman (ref: r before ত)",
+        "brotoman (r after ব)",
+        "botoman (no r)",
+        "bortaman (আ after ত)"
+      ],
+      "answer": 0,
+      "why": "The hook on top of ত is **ref**: an r **before** it. র্ত = *rt*."
+    },
+    {
+      "id": "e08",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "এই সড়ক বন্ধ।",
+        "tr": "ei shorok bondho.",
+        "en": "This road is closed."
+      },
+      "blank": "সড়ক",
+      "options": [
+        "জেলা",
+        "ডাকঘর",
+        "উপজেলা",
+        "সড়ক"
+      ],
+      "answer": 3,
+      "why": "On forms and road signs, **সড়ক**; in speech, **রাস্তা**."
+    },
+    {
+      "id": "e09",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "ডাকঘর",
+        "tr": "dakghor",
+        "en": "post office (the word on a form)"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "অফিস",
+        "ডাকঘর",
+        "জেলা",
+        "ঠিকানা"
+      ],
+      "answer": 1,
+      "why": "**ডাকঘর** = ডাক 'post' + ঘর 'house'. People often just say 'post office'."
+    },
+    {
+      "id": "e10",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "বর্তমান",
+        "tr": "bortoman",
+        "en": "present, as in 'present address'"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "স্থায়ী",
+        "একই",
+        "বর্তমান",
+        "নতুন"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "e11",
+      "type": "reading",
+      "title": "Fill in Rafi's address",
+      "lines": [
+        {
+          "speaker": "Rafi",
+          "bn": "আমি এখন ঢাকায় থাকি।",
+          "tr": "ami ekhon dhakay thaki.",
+          "en": "I live in Dhaka now."
+        },
+        {
+          "speaker": "Rafi",
+          "bn": "কিন্তু আমাদের বাড়ি সিলেটে, শিমুলতলা গ্রামে।",
+          "tr": "kintu amader bari shilete, shimultola grame.",
+          "en": "But our family home is in Sylhet, in Shimultola village."
+        }
+      ],
+      "question": "Rafi fills in a form. What goes in the district field of his permanent address?",
+      "questionBn": {
+        "bn": "স্থায়ী ঠিকানা: জেলা কী?",
+        "tr": "sthayi thikana: jela ki?",
+        "en": "Permanent address: which district?"
+      },
+      "options": [
+        "ঢাকা",
+        "সিলেট",
+        "ধানমন্ডি",
+        "আমেরিকা"
+      ],
+      "answer": 1,
+      "why": "**স্থায়ী ঠিকানা** is the family home: সিলেট. ঢাকা belongs in the **বর্তমান ঠিকানা**."
+    },
+    {
+      "id": "e12",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "আপনার স্থায়ী ঠিকানা কী?",
+        "tr": "apnar sthayi thikana ki?",
+        "en": "What is your permanent address?"
+      },
+      "blank": "স্থায়ী",
+      "accepted": [
+        "স্থায়ী",
+        "sthayi",
+        "sthaayi",
+        "sthai"
+      ],
+      "why": "**স্থায়ী**: স্থ (s + th), then া, য়, long ী."
+    },
+    {
+      "id": "e13",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "স্থায়ী ঠিকানা আর বর্তমান ঠিকানা একই।",
+        "tr": "sthayi thikana ar bortoman thikana eki.",
+        "en": "My permanent and present addresses are the same."
+      },
+      "options": [
+        "My permanent address is in a village.",
+        "My permanent and present addresses are the same.",
+        "I have no present address.",
+        "My present address is new."
+      ],
+      "answer": 1
+    },
+    {
+      "id": "e14",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "উপজেলা আর জেলা লিখতে হবে।",
+        "tr": "upojela ar jela likhte hobe.",
+        "en": "You have to write the upazila and the district."
+      },
+      "options": [
+        "The upazila office is in the district town.",
+        "Write only the district.",
+        "You don't need the upazila.",
+        "You have to write the upazila and the district."
+      ],
+      "answer": 3
+    },
+    {
+      "id": "e15",
+      "type": "reading",
+      "title": "Address section: read it again",
+      "lines": [
+        {
+          "bn": "বর্তমান ঠিকানা",
+          "tr": "bortoman thikana",
+          "en": "Present address"
+        },
+        {
+          "bn": "বাসা বারো, সড়ক চার, ধানমন্ডি, ঢাকা",
+          "tr": "basha baro, shorok char, dhanmondi, dhaka",
+          "en": "House twelve, Road four, Dhanmondi, Dhaka"
+        },
+        {
+          "bn": "স্থায়ী ঠিকানা",
+          "tr": "sthayi thikana",
+          "en": "Permanent address"
+        },
+        {
+          "bn": "গ্রাম: শিমুলতলা",
+          "tr": "gram: shimultola",
+          "en": "Village: Shimultola"
+        },
+        {
+          "bn": "ডাকঘর: শিমুলতলা",
+          "tr": "dakghor: shimultola",
+          "en": "Post office: Shimultola"
+        },
+        {
+          "bn": "জেলা: সিলেট",
+          "tr": "jela: shilet",
+          "en": "District: Sylhet"
+        }
+      ],
+      "question": "Which district is the family home in?",
+      "options": [
+        "Dhaka",
+        "Dhanmondi",
+        "Sylhet",
+        "Shimultola"
+      ],
+      "answer": 2,
+      "why": "The permanent address ends with **জেলা: সিলেট** 'district: Sylhet'."
+    },
+    {
+      "id": "e16",
+      "type": "word_bank",
+      "prompt": {
+        "bn": "আমাদের জেলা সিলেট।",
+        "tr": "amader jela shilet.",
+        "en": "Our district is Sylhet."
+      },
+      "direction": "en_to_bn",
+      "tiles": [
+        "ঢাকা",
+        "ডাকঘর",
+        "আমাদের",
+        "সিলেট",
+        "উপজেলা",
+        "জেলা"
+      ],
+      "answer": [
+        "আমাদের",
+        "জেলা",
+        "সিলেট"
+      ]
+    },
+    {
+      "id": "e17",
+      "type": "type_translation",
+      "prompt": {
+        "bn": "ডাকঘর কোথায়?",
+        "tr": "dakghor kothay?",
+        "en": "Where is the post office?"
+      },
+      "direction": "en_to_bn",
+      "accepted": [
+        "ডাকঘর কোথায়",
+        "dakghor kothay"
+      ]
+    },
+    {
+      "id": "e18",
+      "type": "type_translation",
+      "prompt": {
+        "bn": "আপনার বর্তমান ঠিকানা কী?",
+        "tr": "apnar bortoman thikana ki?",
+        "en": "What is your present address?"
+      },
+      "direction": "en_to_bn",
+      "accepted": [
+        "আপনার বর্তমান ঠিকানা কী",
+        "apnar bortoman thikana ki"
+      ]
+    },
+    {
+      "id": "r01",
+      "type": "listen_select",
+      "audio": {
+        "bn": "পাঠাগার",
+        "tr": "pathagar",
+        "en": "library"
+      },
+      "options": [
+        "পাঠাগার",
+        "ছেলেমেয়ে",
+        "পরীক্ষা",
+        "শরীর"
+      ],
+      "answer": 0,
+      "recycle": true
+    },
+    {
+      "id": "r02",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "অনুগ্রহ করে সারিতে দাঁড়ান।",
+        "tr": "onugroho kore sharite da~ran.",
+        "en": "Please stand in the queue."
+      },
+      "blank": "সারিতে",
+      "options": [
+        "সারিতে",
+        "মুরগি",
+        "ট্রেনে",
+        "আসন"
+      ],
+      "answer": 0,
+      "recycle": true
+    },
+    {
+      "id": "r03",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "পুরুষ শৌচাগার বামে।",
+        "tr": "purush shouchagar bame.",
+        "en": "The men's toilet is on the left."
+      },
+      "options": [
+        "The men's toilet is on the left.",
+        "Potatoes are fifty taka a kilo.",
+        "What is his name?",
+        "The sky is blue and the trees are green."
+      ],
+      "answer": 0,
+      "recycle": true
+    },
+    {
+      "id": "r04",
+      "type": "match_pairs",
+      "pairs": [
+        {
+          "bn": "কতদূর",
+          "tr": "kotodur",
+          "en": "how far"
+        },
+        {
+          "bn": "হচ্ছে",
+          "tr": "hochchhe",
+          "en": "is happening"
+        },
+        {
+          "bn": "যান",
+          "tr": "jan",
+          "en": "go (polite)"
+        },
+        {
+          "bn": "চলেন",
+          "tr": "cholen",
+          "en": "let's"
+        }
+      ],
+      "recycle": true
+    },
+    {
+      "id": "r05",
+      "type": "match_pairs",
+      "pairs": [
+        {
+          "bn": "ছয়",
+          "tr": "chhoy",
+          "en": "six"
+        },
+        {
+          "bn": "তাড়াতাড়ি",
+          "tr": "taratari",
+          "en": "early"
+        },
+        {
+          "bn": "আঠারো",
+          "tr": "atharo",
+          "en": "eighteen"
+        },
+        {
+          "bn": "দশ",
+          "tr": "dosh",
+          "en": "ten"
+        }
+      ],
+      "recycle": true
+    }
+  ]
+}

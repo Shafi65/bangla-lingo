@@ -1,0 +1,577 @@
+{
+  "id": "r02-l04",
+  "unit": "r02-forms",
+  "title": "SIM registration",
+  "status": "draft",
+  "tip": "A SIM card in Bangladesh is registered (**নিবন্ধন**) with a **জাতীয় পরিচয়পত্র** 'national identity card'. The slip asks for:\n\n- **লিঙ্গ** 'sex': **পুরুষ** 'male' or **নারী** 'female' (you say মহিলা)\n- **জাতীয়তা** 'nationality': **বাংলাদেশি**\n- **বৈবাহিক অবস্থা** 'marital status': **বিবাহিত** 'married' or **অবিবাহিত** 'unmarried'\n\n**অ-** in front means 'not': **অবিবাহিত** = not married.\n\n**Spelling:** **জাতীয়** ends in **-ীয়** with a long ী; add **-তা** for the noun **জাতীয়তা**. **পরিচয়পত্র** ends in **ত্র** = ত + র-ফলা: *potro*.",
+  "vocab": [
+    {
+      "id": "nibondhon",
+      "bn": "নিবন্ধন",
+      "tr": "nibondhon",
+      "en": "registration",
+      "notes": "Register: formal (written). ন্ধ = ন + ধ."
+    },
+    {
+      "id": "jatiyo",
+      "bn": "জাতীয়",
+      "tr": "jatiyo",
+      "en": "national",
+      "notes": "Register: formal (written). জাতি 'nation' + -ীয় '-al': long ী, then য়."
+    },
+    {
+      "id": "porichoypotro",
+      "bn": "পরিচয়পত্র",
+      "tr": "porichoypotro",
+      "en": "identity card",
+      "notes": "Register: formal (written). পরিচয় 'identity' + পত্র 'paper'; ত্র = ত + র-ফলা. জাতীয় পরিচয়পত্র 'national ID card'."
+    },
+    {
+      "id": "grahoker",
+      "bn": "গ্রাহকের",
+      "tr": "grahoker",
+      "en": "customer's",
+      "notes": "Register: formal (written). Form of গ্রাহক 'customer'."
+    },
+    {
+      "id": "jatiyota",
+      "bn": "জাতীয়তা",
+      "tr": "jatiyota",
+      "en": "nationality",
+      "notes": "Register: formal (written). জাতীয় 'national' + -তা '-ity'."
+    },
+    {
+      "id": "lingo",
+      "bn": "লিঙ্গ",
+      "tr": "lingo",
+      "en": "sex (on a form); gender",
+      "notes": "Register: formal (written). ঙ্গ = ঙ + গ (ngg)."
+    },
+    {
+      "id": "nari",
+      "bn": "নারী",
+      "tr": "nari",
+      "en": "female; woman",
+      "notes": "Register: formal (written). Everyday word: মহিলা. On forms, লিঙ্গ: নারী or পুরুষ."
+    },
+    {
+      "id": "boibahik",
+      "bn": "বৈবাহিক",
+      "tr": "boibahik",
+      "en": "marital",
+      "notes": "Register: formal (written). ৈ = oi. বৈবাহিক অবস্থা 'marital status'."
+    },
+    {
+      "id": "obostha",
+      "bn": "অবস্থা",
+      "tr": "obostha",
+      "en": "status; condition",
+      "notes": "Register: formal; also heard in speech (কী অবস্থা?). স্থ = স + থ."
+    },
+    {
+      "id": "bibahito",
+      "bn": "বিবাহিত",
+      "tr": "bibahito",
+      "en": "married",
+      "notes": "Register: formal (written). Everyday: বিয়ে হয়েছে 'has got married'."
+    },
+    {
+      "id": "obibahito",
+      "bn": "অবিবাহিত",
+      "tr": "obibahito",
+      "en": "unmarried; single",
+      "notes": "Register: formal (written). অ- 'not' + বিবাহিত 'married'."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "e01",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "বিদ্যালয়",
+        "tr": "biddaloy",
+        "en": "school (formal)"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "স্কুল",
+        "বিদ্যালয়",
+        "শ্রেণি",
+        "ভর্তি"
+      ],
+      "answer": 1,
+      "why": "**স্কুল** in speech, **বিদ্যালয়** in writing."
+    },
+    {
+      "id": "e02",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "সম্পর্ক",
+        "tr": "shomporko",
+        "en": "relationship"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "ভর্তি",
+        "আবেদন",
+        "সম্পর্ক",
+        "শ্রেণি"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "e03",
+      "type": "reading",
+      "title": "SIM registration slip",
+      "lines": [
+        {
+          "bn": "সিম নিবন্ধন",
+          "tr": "shim nibondhon",
+          "en": "SIM registration"
+        },
+        {
+          "bn": "গ্রাহকের নাম: নাদিয়া",
+          "tr": "grahoker nam: nadiya",
+          "en": "Customer's name: Nadia"
+        },
+        {
+          "bn": "লিঙ্গ: নারী",
+          "tr": "lingo: nari",
+          "en": "Sex: female"
+        },
+        {
+          "bn": "জাতীয়তা: বাংলাদেশি",
+          "tr": "jatiyota: bangladeshi",
+          "en": "Nationality: Bangladeshi"
+        },
+        {
+          "bn": "বৈবাহিক অবস্থা: বিবাহিত",
+          "tr": "boibahik obostha: bibahito",
+          "en": "Marital status: married"
+        },
+        {
+          "bn": "পেশা: ডাক্তার",
+          "tr": "pesha: daktar",
+          "en": "Occupation: doctor"
+        },
+        {
+          "bn": "গ্রাহকের স্বাক্ষর: নাদিয়া",
+          "tr": "grahoker shakkhor: nadiya",
+          "en": "Customer's signature: Nadia"
+        }
+      ],
+      "question": "What is this slip for?",
+      "options": [
+        "Opening a bank account",
+        "Registering a SIM",
+        "Joining a library",
+        "Booking a hotel room"
+      ],
+      "answer": 1,
+      "why": "The heading **সিম নিবন্ধন** means 'SIM registration'."
+    },
+    {
+      "id": "e04",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "জাতীয় পরিচয়পত্র",
+        "tr": "jatiyo porichoypotro",
+        "en": "national identity card"
+      },
+      "direction": "bn_to_en",
+      "options": [
+        "national identity card",
+        "SIM registration",
+        "nationality",
+        "marital status"
+      ],
+      "answer": 0,
+      "why": "**জাতীয়** 'national' + **পরিচয়পত্র** 'identity card'."
+    },
+    {
+      "id": "e05",
+      "type": "listen_select",
+      "audio": {
+        "bn": "অবিবাহিত",
+        "tr": "obibahito",
+        "en": "unmarried; single"
+      },
+      "options": [
+        "বিবাহিত",
+        "অবিবাহিত",
+        "বৈবাহিক",
+        "জাতীয়তা"
+      ],
+      "answer": 1,
+      "why": "**অ-** 'not' + **বিবাহিত** 'married'."
+    },
+    {
+      "id": "e06",
+      "type": "script_recognize",
+      "glyph": "জাতীয়",
+      "options": [
+        "jatyo (no i)",
+        "jatio (no y)",
+        "jatiy (no final o)",
+        "jatiyo (long i, then য়)"
+      ],
+      "answer": 3,
+      "why": "The ending **-ীয়** '-al' is long ী + য়: *jatiyo*."
+    },
+    {
+      "id": "e07",
+      "type": "script_recognize",
+      "glyph": "পরিচয়পত্র",
+      "options": [
+        "porichoypotro (ত + র: ro-fola)",
+        "porichoypotor (ত and র, each with a vowel)",
+        "porichoypoto (no r)",
+        "porichoyportro (র first: ref)"
+      ],
+      "answer": 0,
+      "why": "**ত্র** = ত + র-ফলা: *tro*."
+    },
+    {
+      "id": "e08",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "লিঙ্গ: নারী।",
+        "tr": "lingo: nari.",
+        "en": "Sex: female."
+      },
+      "blank": "নারী",
+      "options": [
+        "পুরুষ",
+        "বিবাহিত",
+        "নারী",
+        "জাতীয়"
+      ],
+      "answer": 2,
+      "why": "**নারী** is the form word; in speech, **মহিলা**."
+    },
+    {
+      "id": "e09",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "বিবাহিত",
+        "tr": "bibahito",
+        "en": "married (the word on a form)"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "বিয়ে",
+        "অবিবাহিত",
+        "বৈবাহিক",
+        "বিবাহিত"
+      ],
+      "answer": 3,
+      "why": "In speech you say **বিয়ে হয়েছে**; on a form, **বিবাহিত**."
+    },
+    {
+      "id": "e10",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "জাতীয়তা",
+        "tr": "jatiyota",
+        "en": "nationality"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "জাতীয়",
+        "জাতীয়তা",
+        "বাংলাদেশি",
+        "বাংলাদেশ"
+      ],
+      "answer": 1,
+      "why": "**জাতীয়** 'national' + **-তা** = **জাতীয়তা** 'nationality'."
+    },
+    {
+      "id": "e11",
+      "type": "reading",
+      "title": "Fill in Rafi's slip",
+      "lines": [
+        {
+          "speaker": "Rafi",
+          "bn": "আমি রাফি, বাংলাদেশি।",
+          "tr": "ami rafi, bangladeshi.",
+          "en": "I'm Rafi, Bangladeshi."
+        },
+        {
+          "speaker": "Rafi",
+          "bn": "আমার স্ত্রী ডাক্তার।",
+          "tr": "amar stri daktar.",
+          "en": "My wife is a doctor."
+        }
+      ],
+      "question": "Rafi is registering a SIM. What does he write for marital status?",
+      "questionBn": {
+        "bn": "বৈবাহিক অবস্থা কী?",
+        "tr": "boibahik obostha ki?",
+        "en": "Marital status?"
+      },
+      "options": [
+        "বিবাহিত",
+        "অবিবাহিত",
+        "বাংলাদেশি",
+        "পুরুষ"
+      ],
+      "answer": 0,
+      "why": "Rafi has a wife (**স্ত্রী**), so he writes **বিবাহিত** 'married'."
+    },
+    {
+      "id": "e12",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "আমার জাতীয় পরিচয়পত্র আছে।",
+        "tr": "amar jatiyo porichoypotro achhe.",
+        "en": "I have a national ID card."
+      },
+      "blank": "জাতীয়",
+      "accepted": [
+        "জাতীয়",
+        "jatiyo",
+        "jatio",
+        "jatiyo"
+      ],
+      "why": "**জাতীয়**: long ী, then য়."
+    },
+    {
+      "id": "e13",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "সিম নিবন্ধন কোথায় হয়?",
+        "tr": "shim nibondhon kothay hoy?",
+        "en": "Where are SIMs registered?"
+      },
+      "options": [
+        "Where can I buy a SIM?",
+        "Is the SIM registered?",
+        "Where are SIMs registered?",
+        "When does registration close?"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "e14",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "আপনার বৈবাহিক অবস্থা কী?",
+        "tr": "apnar boibahik obostha ki?",
+        "en": "What is your marital status?"
+      },
+      "options": [
+        "What is your marital status?",
+        "What is your nationality?",
+        "Are you a customer here?",
+        "What is your occupation?"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "e15",
+      "type": "reading",
+      "title": "SIM registration slip: read it again",
+      "lines": [
+        {
+          "bn": "সিম নিবন্ধন",
+          "tr": "shim nibondhon",
+          "en": "SIM registration"
+        },
+        {
+          "bn": "গ্রাহকের নাম: নাদিয়া",
+          "tr": "grahoker nam: nadiya",
+          "en": "Customer's name: Nadia"
+        },
+        {
+          "bn": "লিঙ্গ: নারী",
+          "tr": "lingo: nari",
+          "en": "Sex: female"
+        },
+        {
+          "bn": "জাতীয়তা: বাংলাদেশি",
+          "tr": "jatiyota: bangladeshi",
+          "en": "Nationality: Bangladeshi"
+        },
+        {
+          "bn": "বৈবাহিক অবস্থা: বিবাহিত",
+          "tr": "boibahik obostha: bibahito",
+          "en": "Marital status: married"
+        },
+        {
+          "bn": "পেশা: ডাক্তার",
+          "tr": "pesha: daktar",
+          "en": "Occupation: doctor"
+        },
+        {
+          "bn": "গ্রাহকের স্বাক্ষর: নাদিয়া",
+          "tr": "grahoker shakkhor: nadiya",
+          "en": "Customer's signature: Nadia"
+        }
+      ],
+      "question": "Is Nadia married?",
+      "options": [
+        "Yes, she is married",
+        "No, she is single",
+        "The slip does not say",
+        "Her husband filled it in"
+      ],
+      "answer": 0,
+      "why": "**বৈবাহিক অবস্থা: বিবাহিত** 'marital status: married'."
+    },
+    {
+      "id": "e16",
+      "type": "word_bank",
+      "prompt": {
+        "bn": "আমার ভাই বিবাহিত।",
+        "tr": "amar bhai bibahito.",
+        "en": "My brother is married."
+      },
+      "direction": "en_to_bn",
+      "tiles": [
+        "বোন",
+        "অবিবাহিত",
+        "নারী",
+        "আমার",
+        "বিবাহিত",
+        "ভাই"
+      ],
+      "answer": [
+        "আমার",
+        "ভাই",
+        "বিবাহিত"
+      ]
+    },
+    {
+      "id": "e17",
+      "type": "type_translation",
+      "prompt": {
+        "bn": "গ্রাহকের নাম কী?",
+        "tr": "grahoker nam ki?",
+        "en": "What is the customer's name?"
+      },
+      "direction": "en_to_bn",
+      "accepted": [
+        "গ্রাহকের নাম কী",
+        "grahoker nam ki"
+      ]
+    },
+    {
+      "id": "e18",
+      "type": "type_translation",
+      "prompt": {
+        "bn": "জাতীয়তা: বাংলাদেশি।",
+        "tr": "jatiyota: bangladeshi.",
+        "en": "Nationality: Bangladeshi."
+      },
+      "direction": "en_to_bn",
+      "accepted": [
+        "জাতীয়তা বাংলাদেশি",
+        "jatiyota bangladeshi"
+      ]
+    },
+    {
+      "id": "r01",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "অভিভাবকের নাম কী?",
+        "tr": "obhibhaboker nam ki?",
+        "en": "What is the guardian's name?"
+      },
+      "options": [
+        "Please come in.",
+        "Where were you?",
+        "What is the guardian's name?",
+        "I want to eat rice."
+      ],
+      "answer": 2,
+      "recycle": true
+    },
+    {
+      "id": "r02",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "শিক্ষার্থীর",
+        "tr": "shikkharthir",
+        "en": "student's"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "ফোন",
+        "মুখ",
+        "বাসায়",
+        "শিক্ষার্থীর"
+      ],
+      "answer": 3,
+      "recycle": true
+    },
+    {
+      "id": "r03",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "মসজিদের সামনে একটা দোকান আছে।",
+        "tr": "moshjider shamne ekta dokan achhe.",
+        "en": "There is a shop in front of the mosque."
+      },
+      "blank": "সামনে",
+      "accepted": [
+        "সামনে",
+        "shamne"
+      ],
+      "recycle": true
+    },
+    {
+      "id": "r04",
+      "type": "match_pairs",
+      "pairs": [
+        {
+          "bn": "জানাবেন",
+          "tr": "janaben",
+          "en": "please let (me) know (polite)"
+        },
+        {
+          "bn": "করি",
+          "tr": "kori",
+          "en": "I do"
+        },
+        {
+          "bn": "কিনতে",
+          "tr": "kinte",
+          "en": "to buy"
+        },
+        {
+          "bn": "কয়টায়",
+          "tr": "koytay",
+          "en": "at what time"
+        }
+      ],
+      "recycle": true
+    },
+    {
+      "id": "r05",
+      "type": "match_pairs",
+      "pairs": [
+        {
+          "bn": "আসেনি",
+          "tr": "asheni",
+          "en": "hasn't come"
+        },
+        {
+          "bn": "ওইটা",
+          "tr": "oita",
+          "en": "that one"
+        },
+        {
+          "bn": "নিলাম",
+          "tr": "nilam",
+          "en": "I took"
+        },
+        {
+          "bn": "পনেরো",
+          "tr": "ponero",
+          "en": "fifteen"
+        }
+      ],
+      "recycle": true
+    }
+  ]
+}

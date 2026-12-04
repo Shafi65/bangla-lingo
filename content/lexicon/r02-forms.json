@@ -1,0 +1,772 @@
+{
+  "unit": "r02-forms",
+  "entries": [
+    {
+      "id": "forom",
+      "bn": "ফরম",
+      "tr": "forom",
+      "en": "form",
+      "alt": [
+        "application form"
+      ],
+      "pos": "noun",
+      "lesson": "r02-l01",
+      "register": "formal-written",
+      "notes": "Register: formal; also heard in speech. The usual Bangladeshi spelling of the English loan 'form'; ফর্ম is also seen."
+    },
+    {
+      "id": "pathagar",
+      "bn": "পাঠাগার",
+      "tr": "pathagar",
+      "en": "library",
+      "alt": [
+        "reading room"
+      ],
+      "pos": "noun",
+      "lesson": "r02-l01",
+      "register": "formal-written",
+      "notes": "Register: formal (written). Everyday word: library, said in English. পাঠ 'reading' + আগার 'house'. ঠ is the aspirated hard t."
+    },
+    {
+      "id": "shodossho",
+      "bn": "সদস্য",
+      "tr": "shodossho",
+      "en": "member",
+      "alt": [
+        "membership"
+      ],
+      "pos": "noun",
+      "lesson": "r02-l01",
+      "register": "formal-written",
+      "notes": "Register: formal; also heard in speech. স্য = স + য-ফলা: the য-ফলা doubles the s (sho-dos-sho)."
+    },
+    {
+      "id": "pitar",
+      "bn": "পিতার",
+      "tr": "pitar",
+      "en": "father's (formal)",
+      "alt": [
+        "father's",
+        "of the father"
+      ],
+      "pos": "noun",
+      "lesson": "r02-l01",
+      "register": "formal-written",
+      "notes": "Register: formal (written). Everyday word: বাবার. Forms: পিতার নাম 'father's name'."
+    },
+    {
+      "id": "matar",
+      "bn": "মাতার",
+      "tr": "matar",
+      "en": "mother's (formal)",
+      "alt": [
+        "mother's",
+        "of the mother"
+      ],
+      "pos": "noun",
+      "lesson": "r02-l01",
+      "register": "formal-written",
+      "notes": "Register: formal (written). Everyday word: মায়ের. Forms: মাতার নাম 'mother's name'."
+    },
+    {
+      "id": "jonmo",
+      "bn": "জন্ম",
+      "tr": "jonmo",
+      "en": "birth",
+      "alt": [
+        "born"
+      ],
+      "pos": "noun",
+      "lesson": "r02-l01",
+      "register": "formal-written",
+      "notes": "Register: formal; also heard in speech. ন্ম = ন + ম. জন্ম তারিখ 'date of birth' (জন্মদিন is 'birthday')."
+    },
+    {
+      "id": "tarikh",
+      "bn": "তারিখ",
+      "tr": "tarikh",
+      "en": "date",
+      "alt": [
+        "calendar date"
+      ],
+      "pos": "noun",
+      "lesson": "r02-l01",
+      "register": "formal-written",
+      "notes": "Register: formal; also heard in speech. A calendar date: জন্ম তারিখ 'date of birth'."
+    },
+    {
+      "id": "pesha",
+      "bn": "পেশা",
+      "tr": "pesha",
+      "en": "occupation; profession",
+      "alt": [
+        "occupation",
+        "profession",
+        "job"
+      ],
+      "pos": "noun",
+      "lesson": "r02-l01",
+      "register": "formal-written",
+      "notes": "Register: formal (written). Everyday word: কাজ (কী কাজ করেন?)."
+    },
+    {
+      "id": "shakkhor",
+      "bn": "স্বাক্ষর",
+      "tr": "shakkhor",
+      "en": "signature",
+      "alt": [
+        "sign"
+      ],
+      "pos": "noun",
+      "lesson": "r02-l01",
+      "register": "formal-written",
+      "notes": "Register: formal (written). Everyday word: সই. স্ব: the ব-ফলা is silent after স at the start of a word; ক্ষ = ক + ষ, said kkh."
+    },
+    {
+      "id": "korim",
+      "bn": "করিম",
+      "tr": "korim",
+      "en": "Karim",
+      "pos": "name",
+      "lesson": "r02-l01"
+    },
+    {
+      "id": "shalma",
+      "bn": "সালমা",
+      "tr": "shalma",
+      "en": "Salma",
+      "pos": "name",
+      "lesson": "r02-l01"
+    },
+    {
+      "id": "sthayi",
+      "bn": "স্থায়ী",
+      "tr": "sthayi",
+      "en": "permanent",
+      "alt": [
+        "fixed"
+      ],
+      "pos": "adj",
+      "lesson": "r02-l02",
+      "register": "formal-written",
+      "notes": "Register: formal (written). স্থ = স + থ (sth). স্থায়ী ঠিকানা 'permanent address': the family home."
+    },
+    {
+      "id": "bortoman",
+      "bn": "বর্তমান",
+      "tr": "bortoman",
+      "en": "present; current",
+      "alt": [
+        "present",
+        "current"
+      ],
+      "pos": "adj",
+      "lesson": "r02-l02",
+      "register": "formal-written",
+      "notes": "Register: formal; also heard in speech. র্ত = ref on ত (rt). বর্তমান ঠিকানা 'present address': where you live now."
+    },
+    {
+      "id": "dakghor",
+      "bn": "ডাকঘর",
+      "tr": "dakghor",
+      "en": "post office",
+      "pos": "noun",
+      "lesson": "r02-l02",
+      "register": "formal-written",
+      "notes": "Register: formal (written). ডাক 'post' + ঘর 'house'; in speech people often say 'post office' in English."
+    },
+    {
+      "id": "upojela",
+      "bn": "উপজেলা",
+      "tr": "upojela",
+      "en": "upazila (sub-district)",
+      "alt": [
+        "upazila",
+        "sub-district"
+      ],
+      "pos": "noun",
+      "lesson": "r02-l02",
+      "register": "formal-written",
+      "notes": "Register: formal; also heard in speech. The administrative level below a জেলা 'district'."
+    },
+    {
+      "id": "jela",
+      "bn": "জেলা",
+      "tr": "jela",
+      "en": "district",
+      "pos": "noun",
+      "lesson": "r02-l02",
+      "register": "formal-written",
+      "notes": "Register: formal; also heard in speech."
+    },
+    {
+      "id": "shorok",
+      "bn": "সড়ক",
+      "tr": "shorok",
+      "en": "road",
+      "alt": [
+        "street"
+      ],
+      "pos": "noun",
+      "lesson": "r02-l02",
+      "register": "formal-written",
+      "notes": "Register: formal (written). Everyday word: রাস্তা. ড় is said r."
+    },
+    {
+      "id": "shimultola",
+      "bn": "শিমুলতলা",
+      "tr": "shimultola",
+      "en": "Shimultola (a village)",
+      "alt": [
+        "Shimultola"
+      ],
+      "pos": "name",
+      "lesson": "r02-l02",
+      "notes": "A made-up village name."
+    },
+    {
+      "id": "bhorti",
+      "bn": "ভর্তি",
+      "tr": "bhorti",
+      "en": "admission; enrolment",
+      "alt": [
+        "admission",
+        "enrolment",
+        "enrollment"
+      ],
+      "pos": "noun",
+      "lesson": "r02-l03",
+      "register": "formal-written",
+      "notes": "Register: formal; also heard in speech. র্ত = ref on ত (rt)."
+    },
+    {
+      "id": "biddaloy",
+      "bn": "বিদ্যালয়",
+      "tr": "biddaloy",
+      "en": "school",
+      "pos": "noun",
+      "lesson": "r02-l03",
+      "register": "formal-written",
+      "notes": "Register: formal (written). Everyday word: স্কুল. দ্য = দ + য-ফলা: the য-ফলা doubles the d (bid-da-loy)."
+    },
+    {
+      "id": "shreni",
+      "bn": "শ্রেণি",
+      "tr": "shreni",
+      "en": "class; grade",
+      "alt": [
+        "class",
+        "grade",
+        "year"
+      ],
+      "pos": "noun",
+      "lesson": "r02-l03",
+      "register": "formal-written",
+      "notes": "Register: formal (written). Everyday word: ক্লাস. শ্র = শ + র-ফলা. The older spelling শ্রেণী is also seen."
+    },
+    {
+      "id": "shikkharthir",
+      "bn": "শিক্ষার্থীর",
+      "tr": "shikkharthir",
+      "en": "student's",
+      "alt": [
+        "of the student"
+      ],
+      "pos": "noun",
+      "lesson": "r02-l03",
+      "register": "formal-written",
+      "notes": "Register: formal (written). Form of শিক্ষার্থী 'student'. ক্ষ = kkh; র্থ = ref on থ."
+    },
+    {
+      "id": "obhibhaboker",
+      "bn": "অভিভাবকের",
+      "tr": "obhibhaboker",
+      "en": "guardian's",
+      "alt": [
+        "of the guardian",
+        "parent's"
+      ],
+      "pos": "noun",
+      "lesson": "r02-l03",
+      "register": "formal-written",
+      "notes": "Register: formal (written). অভিভাবক 'guardian': the parent or relative responsible for a child."
+    },
+    {
+      "id": "shomporko",
+      "bn": "সম্পর্ক",
+      "tr": "shomporko",
+      "en": "relationship; relation",
+      "alt": [
+        "relationship",
+        "relation"
+      ],
+      "pos": "noun",
+      "lesson": "r02-l03",
+      "register": "formal-written",
+      "notes": "Register: formal; also heard in speech. ম্প = ম + প; র্ক = ref on ক."
+    },
+    {
+      "id": "abedon",
+      "bn": "আবেদন",
+      "tr": "abedon",
+      "en": "application",
+      "alt": [
+        "request"
+      ],
+      "pos": "noun",
+      "lesson": "r02-l03",
+      "register": "formal-written",
+      "notes": "Register: formal (written). আবেদন ফরম 'application form'."
+    },
+    {
+      "id": "nibondhon",
+      "bn": "নিবন্ধন",
+      "tr": "nibondhon",
+      "en": "registration",
+      "pos": "noun",
+      "lesson": "r02-l04",
+      "register": "formal-written",
+      "notes": "Register: formal (written). ন্ধ = ন + ধ."
+    },
+    {
+      "id": "jatiyo",
+      "bn": "জাতীয়",
+      "tr": "jatiyo",
+      "en": "national",
+      "pos": "adj",
+      "lesson": "r02-l04",
+      "register": "formal-written",
+      "notes": "Register: formal (written). জাতি 'nation' + -ীয় '-al': long ী, then য়."
+    },
+    {
+      "id": "porichoypotro",
+      "bn": "পরিচয়পত্র",
+      "tr": "porichoypotro",
+      "en": "identity card",
+      "alt": [
+        "ID card",
+        "ID"
+      ],
+      "pos": "noun",
+      "lesson": "r02-l04",
+      "register": "formal-written",
+      "notes": "Register: formal (written). পরিচয় 'identity' + পত্র 'paper'; ত্র = ত + র-ফলা. জাতীয় পরিচয়পত্র 'national ID card'."
+    },
+    {
+      "id": "grahoker",
+      "bn": "গ্রাহকের",
+      "tr": "grahoker",
+      "en": "customer's",
+      "alt": [
+        "of the customer",
+        "subscriber's"
+      ],
+      "pos": "noun",
+      "lesson": "r02-l04",
+      "register": "formal-written",
+      "notes": "Register: formal (written). Form of গ্রাহক 'customer'."
+    },
+    {
+      "id": "jatiyota",
+      "bn": "জাতীয়তা",
+      "tr": "jatiyota",
+      "en": "nationality",
+      "pos": "noun",
+      "lesson": "r02-l04",
+      "register": "formal-written",
+      "notes": "Register: formal (written). জাতীয় 'national' + -তা '-ity'."
+    },
+    {
+      "id": "lingo",
+      "bn": "লিঙ্গ",
+      "tr": "lingo",
+      "en": "sex (on a form); gender",
+      "alt": [
+        "sex",
+        "gender"
+      ],
+      "pos": "noun",
+      "lesson": "r02-l04",
+      "register": "formal-written",
+      "notes": "Register: formal (written). ঙ্গ = ঙ + গ (ngg)."
+    },
+    {
+      "id": "nari",
+      "bn": "নারী",
+      "tr": "nari",
+      "en": "female; woman",
+      "alt": [
+        "female",
+        "woman",
+        "women"
+      ],
+      "pos": "noun",
+      "lesson": "r02-l04",
+      "register": "formal-written",
+      "notes": "Register: formal (written). Everyday word: মহিলা. On forms, লিঙ্গ: নারী or পুরুষ."
+    },
+    {
+      "id": "boibahik",
+      "bn": "বৈবাহিক",
+      "tr": "boibahik",
+      "en": "marital",
+      "pos": "adj",
+      "lesson": "r02-l04",
+      "register": "formal-written",
+      "notes": "Register: formal (written). ৈ = oi. বৈবাহিক অবস্থা 'marital status'."
+    },
+    {
+      "id": "obostha",
+      "bn": "অবস্থা",
+      "tr": "obostha",
+      "en": "status; condition",
+      "alt": [
+        "status",
+        "condition",
+        "situation"
+      ],
+      "pos": "noun",
+      "lesson": "r02-l04",
+      "register": "formal-written",
+      "notes": "Register: formal; also heard in speech (কী অবস্থা?). স্থ = স + থ."
+    },
+    {
+      "id": "bibahito",
+      "bn": "বিবাহিত",
+      "tr": "bibahito",
+      "en": "married",
+      "pos": "adj",
+      "lesson": "r02-l04",
+      "register": "formal-written",
+      "notes": "Register: formal (written). Everyday: বিয়ে হয়েছে 'has got married'."
+    },
+    {
+      "id": "obibahito",
+      "bn": "অবিবাহিত",
+      "tr": "obibahito",
+      "en": "unmarried; single",
+      "alt": [
+        "unmarried",
+        "single",
+        "not married"
+      ],
+      "pos": "adj",
+      "lesson": "r02-l04",
+      "register": "formal-written",
+      "notes": "Register: formal (written). অ- 'not' + বিবাহিত 'married'."
+    },
+    {
+      "id": "otithir",
+      "bn": "অতিথির",
+      "tr": "otithir",
+      "en": "guest's",
+      "alt": [
+        "of the guest",
+        "guests'"
+      ],
+      "pos": "noun",
+      "lesson": "r02-l05",
+      "register": "formal-written",
+      "notes": "Register: formal (written). Form of অতিথি 'guest'. ত then থ: plain t, then breathy th."
+    },
+    {
+      "id": "agomon",
+      "bn": "আগমন",
+      "tr": "agomon",
+      "en": "arrival",
+      "pos": "noun",
+      "lesson": "r02-l05",
+      "register": "formal-written",
+      "notes": "Register: formal (written). Pairs with প্রস্থান 'departure'."
+    },
+    {
+      "id": "kokkho",
+      "bn": "কক্ষ",
+      "tr": "kokkho",
+      "en": "room",
+      "pos": "noun",
+      "lesson": "r02-l05",
+      "register": "formal-written",
+      "notes": "Register: formal (written). Everyday word: রুম. ক্ষ = ক + ষ, said kkh."
+    },
+    {
+      "id": "bhromoner",
+      "bn": "ভ্রমণের",
+      "tr": "bhromoner",
+      "en": "of travel; travel's",
+      "alt": [
+        "travel",
+        "of the trip"
+      ],
+      "pos": "noun",
+      "lesson": "r02-l05",
+      "register": "formal-written",
+      "notes": "Register: formal (written). Form of ভ্রমণ 'travel'. ভ্র = ভ + র-ফলা; ণ is said n. ভ্রমণের উদ্দেশ্য 'purpose of travel'."
+    },
+    {
+      "id": "uddeshsho",
+      "bn": "উদ্দেশ্য",
+      "tr": "uddeshsho",
+      "en": "purpose; aim",
+      "alt": [
+        "purpose",
+        "aim",
+        "reason"
+      ],
+      "pos": "noun",
+      "lesson": "r02-l05",
+      "register": "formal-written",
+      "notes": "Register: formal; also heard in speech. দ্দ = দ + দ; শ্য = শ + য-ফলা (doubled sh)."
+    },
+    {
+      "id": "shongkhya",
+      "bn": "সংখ্যা",
+      "tr": "shongkhya",
+      "en": "number (how many); count",
+      "alt": [
+        "number",
+        "count"
+      ],
+      "pos": "noun",
+      "lesson": "r02-l05",
+      "register": "formal-written",
+      "notes": "Register: formal (written). ং = ng; খ্য = খ + য-ফলা. A count (অতিথির সংখ্যা 'number of guests'); a label number is নম্বর."
+    },
+    {
+      "id": "likhun",
+      "bn": "লিখুন",
+      "tr": "likhun",
+      "en": "please write (standard)",
+      "alt": [
+        "write",
+        "please write"
+      ],
+      "pos": "verb",
+      "lesson": "r02-l06",
+      "register": "formal-written",
+      "notes": "Register: formal (written). The written -উন command, like করুন and রাখুন."
+    },
+    {
+      "id": "sposhto",
+      "bn": "স্পষ্ট",
+      "tr": "sposhto",
+      "en": "clear",
+      "alt": [
+        "clearly",
+        "legible"
+      ],
+      "pos": "adj",
+      "lesson": "r02-l06",
+      "register": "formal-written",
+      "notes": "Register: formal (written). Everyday word: পরিষ্কার. স্প = স + প; ষ্ট = ষ + ট."
+    },
+    {
+      "id": "okkhore",
+      "bn": "অক্ষরে",
+      "tr": "okkhore",
+      "en": "in letters; in writing",
+      "alt": [
+        "in letters",
+        "letters"
+      ],
+      "pos": "noun",
+      "lesson": "r02-l06",
+      "register": "formal-written",
+      "notes": "Register: formal (written). Form of অক্ষর 'letter (of the alphabet)'; ক্ষ said kkh. স্পষ্ট অক্ষরে 'in clear letters'."
+    },
+    {
+      "id": "shothik",
+      "bn": "সঠিক",
+      "tr": "shothik",
+      "en": "correct; accurate",
+      "alt": [
+        "correct",
+        "accurate",
+        "right"
+      ],
+      "pos": "adj",
+      "lesson": "r02-l06",
+      "register": "formal-written",
+      "notes": "Register: formal (written). Everyday word: ঠিক."
+    },
+    {
+      "id": "tottho",
+      "bn": "তথ্য",
+      "tr": "tottho",
+      "en": "information; details",
+      "alt": [
+        "information",
+        "details",
+        "data"
+      ],
+      "pos": "noun",
+      "lesson": "r02-l06",
+      "register": "formal-written",
+      "notes": "Register: formal; also heard in speech. থ্য = থ + য-ফলা: the য-ফলা doubles the t (tot-tho)."
+    },
+    {
+      "id": "projojjo",
+      "bn": "প্রযোজ্য",
+      "tr": "projojjo",
+      "en": "applicable",
+      "alt": [
+        "applies"
+      ],
+      "pos": "adj",
+      "lesson": "r02-l06",
+      "register": "formal-written",
+      "notes": "Register: formal (written). প্র = র-ফলা; জ্য = জ + য-ফলা (doubled j). প্রযোজ্য নয় 'not applicable'."
+    },
+    {
+      "id": "ullikhito",
+      "bn": "উল্লিখিত",
+      "tr": "ullikhito",
+      "en": "mentioned",
+      "alt": [
+        "stated",
+        "given"
+      ],
+      "pos": "adj",
+      "lesson": "r02-l06",
+      "register": "formal-written",
+      "notes": "Register: formal (written). ল্ল = ল + ল. উপরে উল্লিখিত 'mentioned above'."
+    },
+    {
+      "id": "ittadi",
+      "bn": "ইত্যাদি",
+      "tr": "ittadi",
+      "en": "etc.; and so on",
+      "alt": [
+        "etc",
+        "and so on"
+      ],
+      "pos": "particle",
+      "lesson": "r02-l06",
+      "register": "formal-written",
+      "notes": "Register: formal; also heard in speech. ত্য = ত + য-ফলা (doubled t)."
+    },
+    {
+      "id": "puron",
+      "bn": "পূরণ",
+      "tr": "puron",
+      "en": "filling in (a form)",
+      "alt": [
+        "filling in",
+        "fill in",
+        "fill"
+      ],
+      "pos": "noun",
+      "lesson": "r02-l06",
+      "register": "formal-written",
+      "notes": "Register: formal; also heard in speech. ফরম পূরণ করুন 'fill in the form'. ূ is long u; ণ is said n."
+    },
+    {
+      "id": "abedonkari",
+      "bn": "আবেদনকারী",
+      "tr": "abedonkari",
+      "en": "applicant",
+      "pos": "noun",
+      "lesson": "r02-l07",
+      "register": "formal-written",
+      "notes": "Register: formal (written). আবেদন 'application' + -কারী 'one who does'."
+    },
+    {
+      "id": "abedonkarir",
+      "bn": "আবেদনকারীর",
+      "tr": "abedonkarir",
+      "en": "applicant's",
+      "alt": [
+        "of the applicant"
+      ],
+      "pos": "noun",
+      "lesson": "r02-l07",
+      "register": "formal-written",
+      "notes": "Register: formal (written). আবেদনকারীর স্বাক্ষর 'applicant's signature'."
+    },
+    {
+      "id": "shongjukti",
+      "bn": "সংযুক্তি",
+      "tr": "shongjukti",
+      "en": "attachment(s); enclosure(s)",
+      "alt": [
+        "attachments",
+        "enclosures",
+        "attachment"
+      ],
+      "pos": "noun",
+      "lesson": "r02-l07",
+      "register": "formal-written",
+      "notes": "Register: formal (written). ং = ng; ক্ত = ক + ত."
+    },
+    {
+      "id": "shongjukto",
+      "bn": "সংযুক্ত",
+      "tr": "shongjukto",
+      "en": "attached",
+      "alt": [
+        "enclosed"
+      ],
+      "pos": "adj",
+      "lesson": "r02-l07",
+      "register": "formal-written",
+      "notes": "Register: formal (written). Everyday: সাথে দিন 'give it with'. সংযুক্ত করুন 'attach'. ক্ত = ক + ত."
+    },
+    {
+      "id": "shottayito",
+      "bn": "সত্যায়িত",
+      "tr": "shottayito",
+      "en": "attested; certified",
+      "alt": [
+        "attested",
+        "certified"
+      ],
+      "pos": "adj",
+      "lesson": "r02-l07",
+      "register": "formal-written",
+      "notes": "Register: formal (written). ত্য = doubled t. A সত্যায়িত copy is signed as true by an officer."
+    },
+    {
+      "id": "ghoshona",
+      "bn": "ঘোষণা",
+      "tr": "ghoshona",
+      "en": "declaration; announcement",
+      "alt": [
+        "declaration",
+        "announcement"
+      ],
+      "pos": "noun",
+      "lesson": "r02-l07",
+      "register": "formal-written",
+      "notes": "Register: formal; also heard in speech. ষ is said sh, ণ is said n."
+    },
+    {
+      "id": "shotto",
+      "bn": "সত্য",
+      "tr": "shotto",
+      "en": "true; truth",
+      "alt": [
+        "true",
+        "truth"
+      ],
+      "pos": "adj",
+      "lesson": "r02-l07",
+      "register": "formal-written",
+      "notes": "Register: formal (written). Everyday word: সত্যি. ত্য = ত + য-ফলা (doubled t)."
+    },
+    {
+      "id": "joma",
+      "bn": "জমা",
+      "tr": "joma",
+      "en": "handing in; deposit",
+      "alt": [
+        "submission",
+        "deposit",
+        "submit"
+      ],
+      "pos": "noun",
+      "lesson": "r02-l07",
+      "register": "formal-written",
+      "notes": "Register: formal; also heard in speech. জমা দিন 'hand it in, submit'."
+    }
+  ]
+}
