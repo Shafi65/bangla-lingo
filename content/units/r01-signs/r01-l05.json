@@ -436,12 +436,12 @@
         "en": "please stay; please be (standard)"
       },
       "options": [
-        "আসুন",
         "থাকুন",
+        "আসুন",
         "হয়",
         "আয়"
       ],
-      "answer": 1,
+      "answer": 0,
       "recycle": true
     },
     {
@@ -454,29 +454,29 @@
       },
       "blank": "সাবধান",
       "options": [
+        "সামনের",
+        "জরুরি",
         "সাবধান",
-        "হালকা",
-        "আগামী",
-        "মিষ্টি"
+        "রাগী"
       ],
-      "answer": 0,
+      "answer": 2,
       "recycle": true
     },
     {
       "id": "r03",
       "type": "listen_meaning",
       "audio": {
-        "bn": "অনুগ্রহ করে ডাস্টবিন ব্যবহার করুন।",
-        "tr": "onugroho kore dastbin byabohar korun.",
-        "en": "Please use the bin."
+        "bn": "অনুগ্রহ করে জুতা খুলুন।",
+        "tr": "onugroho kore juta khulun.",
+        "en": "Please take off your shoes."
       },
       "options": [
-        "He is my grandfather.",
-        "Mama is my mother's brother.",
-        "Please use the bin.",
-        "Not this one, that one. That one is the cheapest."
+        "I will buy new clothes for Eid.",
+        "Please take off your shoes.",
+        "Please give me a hilsa.",
+        "Could you speak a little more slowly?"
       ],
-      "answer": 2,
+      "answer": 1,
       "recycle": true
     },
     {
@@ -484,24 +484,24 @@
       "type": "match_pairs",
       "pairs": [
         {
-          "bn": "বাহির",
-          "tr": "bahir",
-          "en": "way out (sign)"
-        },
-        {
-          "bn": "প্রস্থান",
-          "tr": "prosthan",
-          "en": "exit; departure"
-        },
-        {
           "bn": "প্রধান",
           "tr": "prodhan",
           "en": "main; chief"
         },
         {
+          "bn": "বাহির",
+          "tr": "bahir",
+          "en": "way out (sign)"
+        },
+        {
           "bn": "প্রবেশ",
           "tr": "probesh",
           "en": "entry; way in"
+        },
+        {
+          "bn": "প্রস্থান",
+          "tr": "prosthan",
+          "en": "exit; departure"
         }
       ],
       "recycle": true
@@ -511,6 +511,16 @@
       "type": "match_pairs",
       "pairs": [
         {
+          "bn": "অভ্যর্থনা",
+          "tr": "obbhorthona",
+          "en": "reception"
+        },
+        {
+          "bn": "বহির্গমন",
+          "tr": "bohirgomon",
+          "en": "exit (way out)"
+        },
+        {
           "bn": "বিকালে",
           "tr": "bikale",
           "en": "in the afternoon"
@@ -519,16 +529,6 @@
           "bn": "এইটা",
           "tr": "eita",
           "en": "this one"
-        },
-        {
-          "bn": "বহির্গমন",
-          "tr": "bohirgomon",
-          "en": "exit (way out)"
-        },
-        {
-          "bn": "অভ্যর্থনা",
-          "tr": "obbhorthona",
-          "en": "reception"
         }
       ],
       "recycle": true

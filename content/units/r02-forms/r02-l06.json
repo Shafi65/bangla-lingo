@@ -1,0 +1,539 @@
+{
+  "id": "r02-l06",
+  "unit": "r02-forms",
+  "title": "Reading the instructions",
+  "status": "draft",
+  "tip": "Every form starts with a few instructions:\n\n- **স্পষ্ট অক্ষরে লিখুন** 'write in clear letters'\n- **সঠিক তথ্য দিন** 'give correct information' (you say ঠিক)\n- **প্রযোজ্য ঘরে টিক দিন** 'tick the box that applies'\n- **ইত্যাদি** 'etc.' closes a list\n- **উপরে উল্লিখিত** 'mentioned above'\n\n**লিখুন** 'please write' has the written -উন ending, like **করুন** and **রাখুন**.\n\n**Conjuncts:** the য-ফলা doubles the letter before it: **ইত্যাদি** *ittadi*, **তথ্য** *tottho*, **প্রযোজ্য** *projojjo*. **ল্ল** in **উল্লিখিত** is a double l.",
+  "vocab": [
+    {
+      "id": "likhun",
+      "bn": "লিখুন",
+      "tr": "likhun",
+      "en": "please write (standard)",
+      "notes": "Register: formal (written). The written -উন command, like করুন and রাখুন."
+    },
+    {
+      "id": "sposhto",
+      "bn": "স্পষ্ট",
+      "tr": "sposhto",
+      "en": "clear",
+      "notes": "Register: formal (written). Everyday word: পরিষ্কার. স্প = স + প; ষ্ট = ষ + ট."
+    },
+    {
+      "id": "okkhore",
+      "bn": "অক্ষরে",
+      "tr": "okkhore",
+      "en": "in letters; in writing",
+      "notes": "Register: formal (written). Form of অক্ষর 'letter (of the alphabet)'; ক্ষ said kkh. স্পষ্ট অক্ষরে 'in clear letters'."
+    },
+    {
+      "id": "shothik",
+      "bn": "সঠিক",
+      "tr": "shothik",
+      "en": "correct; accurate",
+      "notes": "Register: formal (written). Everyday word: ঠিক."
+    },
+    {
+      "id": "tottho",
+      "bn": "তথ্য",
+      "tr": "tottho",
+      "en": "information; details",
+      "notes": "Register: formal; also heard in speech. থ্য = থ + য-ফলা: the য-ফলা doubles the t (tot-tho)."
+    },
+    {
+      "id": "projojjo",
+      "bn": "প্রযোজ্য",
+      "tr": "projojjo",
+      "en": "applicable",
+      "notes": "Register: formal (written). প্র = র-ফলা; জ্য = জ + য-ফলা (doubled j). প্রযোজ্য নয় 'not applicable'."
+    },
+    {
+      "id": "ullikhito",
+      "bn": "উল্লিখিত",
+      "tr": "ullikhito",
+      "en": "mentioned",
+      "notes": "Register: formal (written). ল্ল = ল + ল. উপরে উল্লিখিত 'mentioned above'."
+    },
+    {
+      "id": "ittadi",
+      "bn": "ইত্যাদি",
+      "tr": "ittadi",
+      "en": "etc.; and so on",
+      "notes": "Register: formal; also heard in speech. ত্য = ত + য-ফলা (doubled t)."
+    },
+    {
+      "id": "puron",
+      "bn": "পূরণ",
+      "tr": "puron",
+      "en": "filling in (a form)",
+      "notes": "Register: formal; also heard in speech. ফরম পূরণ করুন 'fill in the form'. ূ is long u; ণ is said n."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "e01",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "কক্ষ",
+        "tr": "kokkho",
+        "en": "room (formal)"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "আগমন",
+        "কক্ষ",
+        "অতিথির",
+        "সংখ্যা"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "e02",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "উদ্দেশ্য",
+        "tr": "uddeshsho",
+        "en": "purpose"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "উদ্দেশ্য",
+        "সংখ্যা",
+        "আগমন",
+        "কক্ষ"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "e03",
+      "type": "reading",
+      "title": "How to fill in the form",
+      "lines": [
+        {
+          "bn": "স্পষ্ট অক্ষরে লিখুন।",
+          "tr": "sposhto okkhore likhun.",
+          "en": "Write in clear letters."
+        },
+        {
+          "bn": "নাম, ঠিকানা, পেশা ইত্যাদি সঠিক তথ্য দিন।",
+          "tr": "nam, thikana, pesha ittadi shothik tottho din.",
+          "en": "Give correct details: name, address, occupation and so on."
+        },
+        {
+          "bn": "প্রযোজ্য ঘরে টিক দিন।",
+          "tr": "projojjo ghore tik din.",
+          "en": "Tick the box that applies."
+        },
+        {
+          "bn": "নিচের ঘরে স্বাক্ষর করুন।",
+          "tr": "nicher ghore shakkhor korun.",
+          "en": "Sign in the box below."
+        },
+        {
+          "bn": "উপরে উল্লিখিত তথ্য সঠিক না হলে ফরম বাতিল হবে।",
+          "tr": "upore ullikhito tottho shothik na hole forom batil hobe.",
+          "en": "If the information above is not correct, the form will be rejected."
+        }
+      ],
+      "question": "What must you do in the box below?",
+      "options": [
+        "Write your address",
+        "Tick it",
+        "Sign",
+        "Leave it empty"
+      ],
+      "answer": 2,
+      "why": "**নিচের ঘরে স্বাক্ষর করুন** 'sign in the box below'."
+    },
+    {
+      "id": "e04",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "পূরণ",
+        "tr": "puron",
+        "en": "filling in (a form)"
+      },
+      "direction": "bn_to_en",
+      "options": [
+        "information",
+        "applicable",
+        "filling in (a form)",
+        "etc."
+      ],
+      "answer": 2,
+      "why": "**ফরম পূরণ করুন** 'fill in the form'."
+    },
+    {
+      "id": "e05",
+      "type": "listen_select",
+      "audio": {
+        "bn": "তথ্য",
+        "tr": "tottho",
+        "en": "information; details"
+      },
+      "options": [
+        "সঠিক",
+        "স্পষ্ট",
+        "তথ্য",
+        "ইত্যাদি"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "e06",
+      "type": "script_recognize",
+      "glyph": "ইত্যাদি",
+      "options": [
+        "ityadi (য said y)",
+        "ittadi (ত + য: ya-fola doubles the t)",
+        "itadi (one t)",
+        "ityaadi (book spelling)"
+      ],
+      "answer": 1,
+      "why": "**ত্য** = ত + য-ফলা: a double t, *ittadi*."
+    },
+    {
+      "id": "e07",
+      "type": "script_recognize",
+      "glyph": "প্রযোজ্য",
+      "options": [
+        "porojojjo (প and র, each with a vowel)",
+        "projojyo (য said y)",
+        "projojo (nothing doubled)",
+        "projojjo (প + র: ro-fola; জ + য: ya-fola doubles the j)"
+      ],
+      "answer": 3,
+      "why": "**প্র** = p + r; **জ্য** = জ + য-ফলা, a double j: *projojjo*."
+    },
+    {
+      "id": "e08",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "স্পষ্ট অক্ষরে লিখুন।",
+        "tr": "sposhto okkhore likhun.",
+        "en": "Write in clear letters."
+      },
+      "blank": "স্পষ্ট",
+      "options": [
+        "স্পষ্ট",
+        "সঠিক",
+        "প্রযোজ্য",
+        "উল্লিখিত"
+      ],
+      "answer": 0,
+      "why": "**স্পষ্ট** 'clear' is the form word; in speech you might say **পরিষ্কার**."
+    },
+    {
+      "id": "e09",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "সঠিক",
+        "tr": "shothik",
+        "en": "correct (the word on a form)"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "ঠিক",
+        "সঠিক",
+        "সত্যি",
+        "স্পষ্ট"
+      ],
+      "answer": 1,
+      "why": "**ঠিক** in speech, **সঠিক** on forms."
+    },
+    {
+      "id": "e10",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "প্রযোজ্য",
+        "tr": "projojjo",
+        "en": "applicable, as in 'Tick where applicable'"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "উল্লিখিত",
+        "ইত্যাদি",
+        "তথ্য",
+        "প্রযোজ্য"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "e11",
+      "type": "reading",
+      "title": "Tick the box for Rafi",
+      "lines": [
+        {
+          "speaker": "Rafi",
+          "bn": "আমি রাফি।",
+          "tr": "ami rafi.",
+          "en": "I'm Rafi."
+        },
+        {
+          "speaker": "Rafi",
+          "bn": "আমি শিক্ষক, বিবাহিত।",
+          "tr": "ami shikkhok, bibahito.",
+          "en": "I'm a teacher, married."
+        }
+      ],
+      "question": "The form says 'tick the box that applies'. Which box does Rafi tick for marital status?",
+      "questionBn": {
+        "bn": "বৈবাহিক অবস্থা: কোন ঘরে টিক?",
+        "tr": "boibahik obostha: kon ghore tik?",
+        "en": "Marital status: which box?"
+      },
+      "options": [
+        "বিবাহিত",
+        "অবিবাহিত",
+        "প্রযোজ্য নয়"
+      ],
+      "answer": 0,
+      "why": "Rafi says he is **বিবাহিত** 'married'. **প্রযোজ্য নয়** means 'not applicable'."
+    },
+    {
+      "id": "e12",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "উপরে উল্লিখিত তথ্য সঠিক।",
+        "tr": "upore ullikhito tottho shothik.",
+        "en": "The information mentioned above is correct."
+      },
+      "blank": "উল্লিখিত",
+      "accepted": [
+        "উল্লিখিত",
+        "ullikhito",
+        "ulikhito",
+        "ullikhitto"
+      ],
+      "why": "**উল্লিখিত**: double **ল্ল**, then লি, খি, ত."
+    },
+    {
+      "id": "e13",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "এই ফরম পূরণ করতে পারবেন?",
+        "tr": "ei forom puron korte parben?",
+        "en": "Can you fill in this form?"
+      },
+      "options": [
+        "Can you fill in this form?",
+        "Can you sign this form?",
+        "Where is this form?",
+        "Did you fill in this form?"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "e14",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "প্রযোজ্য ঘরে টিক দিন।",
+        "tr": "projojjo ghore tik din.",
+        "en": "Tick the box that applies."
+      },
+      "options": [
+        "Sign in the box below.",
+        "Leave this box empty.",
+        "Tick the box that applies.",
+        "Write in clear letters."
+      ],
+      "answer": 2
+    },
+    {
+      "id": "e15",
+      "type": "reading",
+      "title": "How to fill in the form: read it again",
+      "lines": [
+        {
+          "bn": "স্পষ্ট অক্ষরে লিখুন।",
+          "tr": "sposhto okkhore likhun.",
+          "en": "Write in clear letters."
+        },
+        {
+          "bn": "নাম, ঠিকানা, পেশা ইত্যাদি সঠিক তথ্য দিন।",
+          "tr": "nam, thikana, pesha ittadi shothik tottho din.",
+          "en": "Give correct details: name, address, occupation and so on."
+        },
+        {
+          "bn": "প্রযোজ্য ঘরে টিক দিন।",
+          "tr": "projojjo ghore tik din.",
+          "en": "Tick the box that applies."
+        },
+        {
+          "bn": "নিচের ঘরে স্বাক্ষর করুন।",
+          "tr": "nicher ghore shakkhor korun.",
+          "en": "Sign in the box below."
+        },
+        {
+          "bn": "উপরে উল্লিখিত তথ্য সঠিক না হলে ফরম বাতিল হবে।",
+          "tr": "upore ullikhito tottho shothik na hole forom batil hobe.",
+          "en": "If the information above is not correct, the form will be rejected."
+        }
+      ],
+      "question": "What happens if the information is wrong?",
+      "options": [
+        "The form is rejected",
+        "You pay a fine",
+        "You get a new form",
+        "Nothing"
+      ],
+      "answer": 0,
+      "why": "**সঠিক না হলে ফরম বাতিল হবে** 'if not correct, the form will be cancelled'."
+    },
+    {
+      "id": "e16",
+      "type": "word_bank",
+      "prompt": {
+        "bn": "স্পষ্ট অক্ষরে লিখুন।",
+        "tr": "sposhto okkhore likhun.",
+        "en": "Write in clear letters."
+      },
+      "direction": "en_to_bn",
+      "tiles": [
+        "অক্ষরে",
+        "স্পষ্ট",
+        "দিন",
+        "সঠিক",
+        "লিখুন",
+        "ঘরে"
+      ],
+      "answer": [
+        "স্পষ্ট",
+        "অক্ষরে",
+        "লিখুন"
+      ]
+    },
+    {
+      "id": "e17",
+      "type": "type_translation",
+      "prompt": {
+        "bn": "ফরম পূরণ করুন।",
+        "tr": "forom puron korun.",
+        "en": "Fill in the form."
+      },
+      "direction": "en_to_bn",
+      "accepted": [
+        "ফরম পূরণ করুন",
+        "forom puron korun"
+      ]
+    },
+    {
+      "id": "e18",
+      "type": "type_translation",
+      "prompt": {
+        "bn": "নিচের ঘরে স্বাক্ষর করুন।",
+        "tr": "nicher ghore shakkhor korun.",
+        "en": "Sign in the box below."
+      },
+      "direction": "en_to_bn",
+      "accepted": [
+        "নিচের ঘরে স্বাক্ষর করুন",
+        "nicher ghore shakkhor korun"
+      ]
+    },
+    {
+      "id": "r01",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "ভ্রমণের উদ্দেশ্য: অফিসের কাজ।",
+        "tr": "bhromoner uddeshsho: ofiser kaj.",
+        "en": "Purpose of travel: work."
+      },
+      "blank": "ভ্রমণের",
+      "accepted": [
+        "ভ্রমণের",
+        "bhromoner"
+      ],
+      "recycle": true
+    },
+    {
+      "id": "r02",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "সড়ক",
+        "tr": "shorok",
+        "en": "road"
+      },
+      "direction": "bn_to_en",
+      "options": [
+        "teacher",
+        "exit (way out)",
+        "shoes",
+        "road"
+      ],
+      "answer": 3,
+      "recycle": true
+    },
+    {
+      "id": "r03",
+      "type": "listen_select",
+      "audio": {
+        "bn": "জেলা",
+        "tr": "jela",
+        "en": "district"
+      },
+      "options": [
+        "ফোনে",
+        "অপেক্ষা",
+        "জেলা",
+        "অসুবিধা"
+      ],
+      "answer": 2,
+      "recycle": true
+    },
+    {
+      "id": "r04",
+      "type": "match_pairs",
+      "pairs": [
+        {
+          "bn": "বর্তমান",
+          "tr": "bortoman",
+          "en": "present; current"
+        },
+        {
+          "bn": "স্থায়ী",
+          "tr": "sthayi",
+          "en": "permanent"
+        },
+        {
+          "bn": "হইবে",
+          "tr": "hoibe",
+          "en": "will be (sadhu)"
+        },
+        {
+          "bn": "ডাকঘর",
+          "tr": "dakghor",
+          "en": "post office"
+        }
+      ],
+      "recycle": true
+    },
+    {
+      "id": "r05",
+      "type": "match_pairs",
+      "pairs": [
+        {
+          "bn": "তারপর",
+          "tr": "tarpor",
+          "en": "then"
+        },
+        {
+          "bn": "আশি",
+          "tr": "ashi",
+          "en": "eighty"
+        },
+        {
+          "bn": "উপজেলা",
+          "tr": "upojela",
+          "en": "upazila (sub-district)"
+        },
+        {
+          "bn": "পড়লাম",
+          "tr": "porlam",
+          "en": "I read"
+        }
+      ],
+      "recycle": true
+    }
+  ]
+}

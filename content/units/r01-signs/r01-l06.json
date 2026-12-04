@@ -451,10 +451,10 @@
       "options": [
         "মধ্যে",
         "উপরে",
-        "ব্যতীত",
-        "কাছে"
+        "কাছে",
+        "ব্যতীত"
       ],
-      "answer": 2,
+      "answer": 3,
       "recycle": true
     },
     {
@@ -466,12 +466,12 @@
         "en": "Smoking is prohibited in the office."
       },
       "options": [
-        "Are you OK?",
+        "I can speak a little Bengali.",
+        "Do you have a brother?",
         "Smoking is prohibited in the office.",
-        "He is quite tall.",
-        "I have to get up early tomorrow."
+        "It's 5 p.m. now."
       ],
-      "answer": 1,
+      "answer": 2,
       "recycle": true
     },
     {
@@ -484,12 +484,12 @@
       },
       "direction": "en_to_bn",
       "options": [
-        "নিষেধ",
+        "শেষ",
+        "হাসিখুশি",
         "শুভ",
-        "পরিষ্কার",
-        "ঠান্ডা"
+        "নিষেধ"
       ],
-      "answer": 0,
+      "answer": 3,
       "recycle": true
     },
     {
@@ -502,6 +502,11 @@
           "en": "permission"
         },
         {
+          "bn": "ধূমপান",
+          "tr": "dhumpan",
+          "en": "smoking"
+        },
+        {
           "bn": "সংরক্ষিত",
           "tr": "shongrokkhito",
           "en": "reserved; restricted"
@@ -510,11 +515,6 @@
           "bn": "পাঠাব",
           "tr": "pathabo",
           "en": "I will send"
-        },
-        {
-          "bn": "ধূমপান",
-          "tr": "dhumpan",
-          "en": "smoking"
         }
       ],
       "recycle": true
@@ -524,24 +524,24 @@
       "type": "match_pairs",
       "pairs": [
         {
-          "bn": "কোথা",
-          "tr": "kotha",
-          "en": "where (before থেকে)"
-        },
-        {
           "bn": "পড়ছি",
           "tr": "porchhi",
           "en": "I am reading"
         },
         {
-          "bn": "তোকে",
-          "tr": "toke",
-          "en": "you (intimate, object)"
-        },
-        {
           "bn": "পারেনি",
           "tr": "pareni",
           "en": "he/she couldn't"
+        },
+        {
+          "bn": "কোথা",
+          "tr": "kotha",
+          "en": "where (before থেকে)"
+        },
+        {
+          "bn": "তোকে",
+          "tr": "toke",
+          "en": "you (intimate, object)"
         }
       ],
       "recycle": true

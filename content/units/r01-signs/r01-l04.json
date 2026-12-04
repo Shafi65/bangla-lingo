@@ -431,12 +431,12 @@
       },
       "direction": "bn_to_en",
       "options": [
-        "elderly",
-        "old (of people)",
+        "funny",
         "clean; tidy",
-        "careful!; beware"
+        "less",
+        "tasty"
       ],
-      "answer": 2,
+      "answer": 1,
       "recycle": true
     },
     {
@@ -448,12 +448,12 @@
         "en": "designated; set"
       },
       "options": [
-        "পাতলা",
-        "নির্দিষ্ট",
-        "হলুদ",
-        "হালকা"
+        "পরিচ্ছন্ন",
+        "সাদা",
+        "নতুন",
+        "নির্দিষ্ট"
       ],
-      "answer": 1,
+      "answer": 3,
       "recycle": true
     },
     {
@@ -466,28 +466,18 @@
       },
       "blank": "স্থানে",
       "options": [
-        "অনুমতি",
+        "টিকিট",
+        "গলা",
         "স্থানে",
-        "স্বামী",
-        "বার"
+        "মুরগি"
       ],
-      "answer": 1,
+      "answer": 2,
       "recycle": true
     },
     {
       "id": "r04",
       "type": "match_pairs",
       "pairs": [
-        {
-          "bn": "আগামীকাল",
-          "tr": "agamikal",
-          "en": "tomorrow"
-        },
-        {
-          "bn": "নব্বই",
-          "tr": "nobboi",
-          "en": "ninety"
-        },
         {
           "bn": "আড়াই",
           "tr": "arai",
@@ -497,6 +487,16 @@
           "bn": "বস",
           "tr": "bosh",
           "en": "sit (intimate)"
+        },
+        {
+          "bn": "নব্বই",
+          "tr": "nobboi",
+          "en": "ninety"
+        },
+        {
+          "bn": "আগামীকাল",
+          "tr": "agamikal",
+          "en": "tomorrow"
         }
       ],
       "recycle": true
@@ -511,14 +511,14 @@
           "en": "who"
         },
         {
-          "bn": "সাধারণত",
-          "tr": "shadharonoto",
-          "en": "usually"
-        },
-        {
           "bn": "জানাও",
           "tr": "janao",
           "en": "let (me) know (familiar)"
+        },
+        {
+          "bn": "সাধারণত",
+          "tr": "shadharonoto",
+          "en": "usually"
         },
         {
           "bn": "যেতে",

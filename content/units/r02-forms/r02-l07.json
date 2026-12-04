@@ -1,0 +1,554 @@
+{
+  "id": "r02-l07",
+  "unit": "r02-forms",
+  "title": "Attachments and declaration",
+  "status": "draft",
+  "tip": "An **আবেদন** 'application' ends with three things:\n\n- **সংযুক্তি** 'attachments': what you send with it, such as **সত্যায়িত** 'attested' copies, signed as true by an officer\n- a **ঘোষণা** 'declaration': **উপরে উল্লিখিত সব তথ্য সত্য** 'all the information above is true' (you say সত্যি)\n- **আবেদনকারীর স্বাক্ষর** 'the applicant's signature'\n\nThen you **জমা দিন** 'hand it in'.\n\n**Conjuncts:** **ক্ত** = ক + ত: **সংযুক্ত** *shongjukto*. The য-ফলা doubles the t in **সত্য** *shotto* and **সত্যায়িত** *shottayito*.",
+  "vocab": [
+    {
+      "id": "abedonkari",
+      "bn": "আবেদনকারী",
+      "tr": "abedonkari",
+      "en": "applicant",
+      "notes": "Register: formal (written). আবেদন 'application' + -কারী 'one who does'."
+    },
+    {
+      "id": "abedonkarir",
+      "bn": "আবেদনকারীর",
+      "tr": "abedonkarir",
+      "en": "applicant's",
+      "notes": "Register: formal (written). আবেদনকারীর স্বাক্ষর 'applicant's signature'."
+    },
+    {
+      "id": "shongjukti",
+      "bn": "সংযুক্তি",
+      "tr": "shongjukti",
+      "en": "attachment(s); enclosure(s)",
+      "notes": "Register: formal (written). ং = ng; ক্ত = ক + ত."
+    },
+    {
+      "id": "shongjukto",
+      "bn": "সংযুক্ত",
+      "tr": "shongjukto",
+      "en": "attached",
+      "notes": "Register: formal (written). Everyday: সাথে দিন 'give it with'. সংযুক্ত করুন 'attach'. ক্ত = ক + ত."
+    },
+    {
+      "id": "shottayito",
+      "bn": "সত্যায়িত",
+      "tr": "shottayito",
+      "en": "attested; certified",
+      "notes": "Register: formal (written). ত্য = doubled t. A সত্যায়িত copy is signed as true by an officer."
+    },
+    {
+      "id": "ghoshona",
+      "bn": "ঘোষণা",
+      "tr": "ghoshona",
+      "en": "declaration; announcement",
+      "notes": "Register: formal; also heard in speech. ষ is said sh, ণ is said n."
+    },
+    {
+      "id": "shotto",
+      "bn": "সত্য",
+      "tr": "shotto",
+      "en": "true; truth",
+      "notes": "Register: formal (written). Everyday word: সত্যি. ত্য = ত + য-ফলা (doubled t)."
+    },
+    {
+      "id": "joma",
+      "bn": "জমা",
+      "tr": "joma",
+      "en": "handing in; deposit",
+      "notes": "Register: formal; also heard in speech. জমা দিন 'hand it in, submit'."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "e01",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "তথ্য",
+        "tr": "tottho",
+        "en": "information"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "ইত্যাদি",
+        "প্রযোজ্য",
+        "তথ্য",
+        "স্পষ্ট"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "e02",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "লিখুন",
+        "tr": "likhun",
+        "en": "please write"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "দিন",
+        "লিখুন",
+        "করুন",
+        "রাখুন"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "e03",
+      "type": "reading",
+      "title": "End of the application",
+      "lines": [
+        {
+          "bn": "সংযুক্তি: দুই কপি ছবি, জাতীয় পরিচয়পত্র।",
+          "tr": "shongjukti: dui kopi chhobi, jatiyo porichoypotro.",
+          "en": "Attachments: two photos, national ID card."
+        },
+        {
+          "bn": "সব কপি সত্যায়িত হতে হবে।",
+          "tr": "shob kopi shottayito hote hobe.",
+          "en": "All copies must be attested."
+        },
+        {
+          "bn": "ঘোষণা",
+          "tr": "ghoshona",
+          "en": "Declaration"
+        },
+        {
+          "bn": "আমি ঘোষণা করছি যে উপরে উল্লিখিত সব তথ্য সত্য।",
+          "tr": "ami ghoshona korchhi je upore ullikhito shob tottho shotto.",
+          "en": "I declare that all the information above is true."
+        },
+        {
+          "bn": "আবেদনকারীর স্বাক্ষর: নাদিয়া",
+          "tr": "abedonkarir shakkhor: nadiya",
+          "en": "Applicant's signature: Nadia"
+        },
+        {
+          "bn": "ফরম পূরণ করে অফিসে জমা দিন।",
+          "tr": "forom puron kore ofise joma din.",
+          "en": "Fill in the form and hand it in at the office."
+        }
+      ],
+      "question": "What must be sent with the form?",
+      "options": [
+        "Only one photo",
+        "A letter from a school",
+        "Two photos and the national ID card",
+        "Nothing"
+      ],
+      "answer": 2,
+      "why": "**সংযুক্তি: দুই কপি ছবি, জাতীয় পরিচয়পত্র**."
+    },
+    {
+      "id": "e04",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "আবেদনকারী",
+        "tr": "abedonkari",
+        "en": "applicant"
+      },
+      "direction": "bn_to_en",
+      "options": [
+        "application",
+        "applicant",
+        "attachment",
+        "declaration"
+      ],
+      "answer": 1,
+      "why": "**আবেদন** 'application' + **-কারী** 'one who does': the applicant."
+    },
+    {
+      "id": "e05",
+      "type": "listen_select",
+      "audio": {
+        "bn": "সংযুক্ত",
+        "tr": "shongjukto",
+        "en": "attached"
+      },
+      "options": [
+        "সংযুক্তি",
+        "সত্য",
+        "সংযুক্ত",
+        "সত্যায়িত"
+      ],
+      "answer": 2,
+      "why": "**সংযুক্ত** 'attached'; **সংযুক্তি** 'attachments'."
+    },
+    {
+      "id": "e06",
+      "type": "script_recognize",
+      "glyph": "সংযুক্তি",
+      "options": [
+        "shonjukoti (ক and ত, each with a vowel)",
+        "shongjuti (no k)",
+        "shojukti (no ng)",
+        "shongjukti (ং said ng; ক + ত)"
+      ],
+      "answer": 3,
+      "why": "**ং** is *ng*; **ক্ত** = ক + ত: *shongjukti*."
+    },
+    {
+      "id": "e07",
+      "type": "script_recognize",
+      "glyph": "সত্য",
+      "options": [
+        "shotto (ত + য: ya-fola doubles the t)",
+        "shotyo (য said y)",
+        "shoto (one t)",
+        "shottyo (y after the double t)"
+      ],
+      "answer": 0,
+      "why": "**ত্য** = ত + য-ফলা: a double t, *shotto*."
+    },
+    {
+      "id": "e08",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "দুই কপি ছবি সংযুক্ত করুন।",
+        "tr": "dui kopi chhobi shongjukto korun.",
+        "en": "Attach two copies of your photo."
+      },
+      "blank": "সংযুক্ত",
+      "options": [
+        "সত্যায়িত",
+        "সংযুক্ত",
+        "জমা",
+        "ঘোষণা"
+      ],
+      "answer": 1,
+      "why": "**সংযুক্ত করুন** 'attach'; in speech, **সাথে দিন** 'give it with'."
+    },
+    {
+      "id": "e09",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "সত্য",
+        "tr": "shotto",
+        "en": "true (the word in a declaration)"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "সত্যি",
+        "সংযুক্ত",
+        "সত্য",
+        "জমা"
+      ],
+      "answer": 2,
+      "why": "**সত্যি** in speech; **সত্য** in writing."
+    },
+    {
+      "id": "e10",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "সত্যায়িত",
+        "tr": "shottayito",
+        "en": "attested (certified), as in 'attested copy'"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "সত্য",
+        "সংযুক্তি",
+        "আবেদনকারী",
+        "সত্যায়িত"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "e11",
+      "type": "reading",
+      "title": "Who signs?",
+      "lines": [
+        {
+          "speaker": "Nadia",
+          "bn": "আমার নাম নাদিয়া।",
+          "tr": "amar nam nadiya.",
+          "en": "My name is Nadia."
+        },
+        {
+          "speaker": "Nadia",
+          "bn": "আমার বাবা করিম, আর ভাই রাফি।",
+          "tr": "amar baba korim, ar bhai rafi.",
+          "en": "My father is Karim, and my brother is Rafi."
+        },
+        {
+          "speaker": "Nadia",
+          "bn": "আমি এই আবেদন করছি।",
+          "tr": "ami ei abedon korchhi.",
+          "en": "I'm making this application."
+        }
+      ],
+      "question": "Whose name goes in the applicant's signature field?",
+      "questionBn": {
+        "bn": "আবেদনকারীর স্বাক্ষর কে করবেন?",
+        "tr": "abedonkarir shakkhor ke korben?",
+        "en": "Who signs as the applicant?"
+      },
+      "options": [
+        "নাদিয়া",
+        "রাফি",
+        "করিম",
+        "সালমা"
+      ],
+      "answer": 0,
+      "why": "Nadia says **আমি এই আবেদন করছি** 'I'm making this application', so she is the applicant."
+    },
+    {
+      "id": "e12",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "ফরম পূরণ করে অফিসে জমা দিন।",
+        "tr": "forom puron kore ofise joma din.",
+        "en": "Fill in the form and hand it in at the office."
+      },
+      "blank": "জমা",
+      "accepted": [
+        "জমা",
+        "joma"
+      ],
+      "why": "**জমা দিন** 'hand in, submit'."
+    },
+    {
+      "id": "e13",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "আমি ঘোষণা করছি যে উপরে উল্লিখিত সব তথ্য সত্য।",
+        "tr": "ami ghoshona korchhi je upore ullikhito shob tottho shotto.",
+        "en": "I declare that all the information above is true."
+      },
+      "options": [
+        "Please check the information above.",
+        "I declare that all the information above is true.",
+        "I have attached all the information.",
+        "I declare that the information above is incomplete."
+      ],
+      "answer": 1
+    },
+    {
+      "id": "e14",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "আবেদনকারী নিজে আসবেন।",
+        "tr": "abedonkari nije ashben.",
+        "en": "The applicant must come in person."
+      },
+      "options": [
+        "The applicant can send someone else.",
+        "The applicant came yesterday.",
+        "Applicants should not come to the office.",
+        "The applicant must come in person."
+      ],
+      "answer": 3
+    },
+    {
+      "id": "e15",
+      "type": "reading",
+      "title": "End of the application: read it again",
+      "lines": [
+        {
+          "bn": "সংযুক্তি: দুই কপি ছবি, জাতীয় পরিচয়পত্র।",
+          "tr": "shongjukti: dui kopi chhobi, jatiyo porichoypotro.",
+          "en": "Attachments: two photos, national ID card."
+        },
+        {
+          "bn": "সব কপি সত্যায়িত হতে হবে।",
+          "tr": "shob kopi shottayito hote hobe.",
+          "en": "All copies must be attested."
+        },
+        {
+          "bn": "ঘোষণা",
+          "tr": "ghoshona",
+          "en": "Declaration"
+        },
+        {
+          "bn": "আমি ঘোষণা করছি যে উপরে উল্লিখিত সব তথ্য সত্য।",
+          "tr": "ami ghoshona korchhi je upore ullikhito shob tottho shotto.",
+          "en": "I declare that all the information above is true."
+        },
+        {
+          "bn": "আবেদনকারীর স্বাক্ষর: নাদিয়া",
+          "tr": "abedonkarir shakkhor: nadiya",
+          "en": "Applicant's signature: Nadia"
+        },
+        {
+          "bn": "ফরম পূরণ করে অফিসে জমা দিন।",
+          "tr": "forom puron kore ofise joma din.",
+          "en": "Fill in the form and hand it in at the office."
+        }
+      ],
+      "question": "Who signs the declaration?",
+      "options": [
+        "The applicant",
+        "An officer",
+        "A guardian",
+        "The hotel"
+      ],
+      "answer": 0,
+      "why": "**আবেদনকারীর স্বাক্ষর** 'the applicant's signature'."
+    },
+    {
+      "id": "e16",
+      "type": "word_bank",
+      "prompt": {
+        "bn": "সব কপি সত্যায়িত হতে হবে।",
+        "tr": "shob kopi shottayito hote hobe.",
+        "en": "All copies must be attested."
+      },
+      "direction": "en_to_bn",
+      "tiles": [
+        "হতে",
+        "কপি",
+        "সত্য",
+        "হবে",
+        "সংযুক্ত",
+        "সব",
+        "সত্যায়িত"
+      ],
+      "answer": [
+        "সব",
+        "কপি",
+        "সত্যায়িত",
+        "হতে",
+        "হবে"
+      ]
+    },
+    {
+      "id": "e17",
+      "type": "type_translation",
+      "prompt": {
+        "bn": "আবেদনকারীর নাম কী?",
+        "tr": "abedonkarir nam ki?",
+        "en": "What is the applicant's name?"
+      },
+      "direction": "en_to_bn",
+      "accepted": [
+        "আবেদনকারীর নাম কী",
+        "abedonkarir nam ki"
+      ]
+    },
+    {
+      "id": "e18",
+      "type": "type_translation",
+      "prompt": {
+        "bn": "আবেদন কবে জমা দেবেন?",
+        "tr": "abedon kobe joma deben?",
+        "en": "When will you submit the application?"
+      },
+      "direction": "en_to_bn",
+      "accepted": [
+        "আবেদন কবে জমা দেবেন",
+        "abedon kobe joma deben"
+      ]
+    },
+    {
+      "id": "r01",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "সঠিক",
+        "tr": "shothik",
+        "en": "correct; accurate"
+      },
+      "direction": "bn_to_en",
+      "options": [
+        "careful!; beware",
+        "correct; accurate",
+        "thin; slim",
+        "the same"
+      ],
+      "answer": 1,
+      "recycle": true
+    },
+    {
+      "id": "r02",
+      "type": "listen_select",
+      "audio": {
+        "bn": "অক্ষরে",
+        "tr": "okkhore",
+        "en": "in letters; in writing"
+      },
+      "options": [
+        "অক্ষরে",
+        "স্থানে",
+        "লবণ",
+        "মন্দিরে"
+      ],
+      "answer": 0,
+      "recycle": true
+    },
+    {
+      "id": "r03",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "অভিভাবকের নাম কী?",
+        "tr": "obhibhaboker nam ki?",
+        "en": "What is the guardian's name?"
+      },
+      "blank": "অভিভাবকের",
+      "options": [
+        "অভিভাবকের",
+        "বৃহস্পতিবার",
+        "টিক",
+        "জায়গা"
+      ],
+      "answer": 0,
+      "recycle": true
+    },
+    {
+      "id": "r04",
+      "type": "match_pairs",
+      "pairs": [
+        {
+          "bn": "সম্পর্ক",
+          "tr": "shomporko",
+          "en": "relationship; relation"
+        },
+        {
+          "bn": "শ্রেণি",
+          "tr": "shreni",
+          "en": "class; grade"
+        },
+        {
+          "bn": "বিদ্যালয়",
+          "tr": "biddaloy",
+          "en": "school"
+        },
+        {
+          "bn": "শিক্ষার্থীর",
+          "tr": "shikkharthir",
+          "en": "student's"
+        }
+      ],
+      "recycle": true
+    },
+    {
+      "id": "r05",
+      "type": "match_pairs",
+      "pairs": [
+        {
+          "bn": "আচ্ছা",
+          "tr": "achchha",
+          "en": "OK"
+        },
+        {
+          "bn": "সরকারি",
+          "tr": "shorkari",
+          "en": "government; public"
+        },
+        {
+          "bn": "ভর্তি",
+          "tr": "bhorti",
+          "en": "admission; enrolment"
+        },
+        {
+          "bn": "সাবধান",
+          "tr": "shabdhan",
+          "en": "careful!; beware"
+        }
+      ],
+      "recycle": true
+    }
+  ]
+}

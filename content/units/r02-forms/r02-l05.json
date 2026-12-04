@@ -1,0 +1,558 @@
+{
+  "id": "r02-l05",
+  "unit": "r02-forms",
+  "title": "Hotel check-in",
+  "status": "draft",
+  "tip": "A hotel registration card pairs **আগমন** 'arrival' with **প্রস্থান** 'departure' (you met it on exit signs). It also asks for:\n\n- **কক্ষ নম্বর** 'room number' (you say রুম)\n- **অতিথির সংখ্যা** 'number of guests': **সংখ্যা** is a count, **নম্বর** a label\n- **ভ্রমণের উদ্দেশ্য** 'purpose of travel'\n\n**Conjuncts:** **ক্ষ** in **কক্ষ** is said *kkh*: *kokkho*. **উদ্দেশ্য** has a double দ (দ্দ) and a য-ফলা that doubles the শ: *uddeshsho*. **ভ্র** = ভ + র-ফলা: **ভ্রমণের** *bhromoner*; ণ is said like ন.",
+  "vocab": [
+    {
+      "id": "otithir",
+      "bn": "অতিথির",
+      "tr": "otithir",
+      "en": "guest's",
+      "notes": "Register: formal (written). Form of অতিথি 'guest'. ত then থ: plain t, then breathy th."
+    },
+    {
+      "id": "agomon",
+      "bn": "আগমন",
+      "tr": "agomon",
+      "en": "arrival",
+      "notes": "Register: formal (written). Pairs with প্রস্থান 'departure'."
+    },
+    {
+      "id": "kokkho",
+      "bn": "কক্ষ",
+      "tr": "kokkho",
+      "en": "room",
+      "notes": "Register: formal (written). Everyday word: রুম. ক্ষ = ক + ষ, said kkh."
+    },
+    {
+      "id": "bhromoner",
+      "bn": "ভ্রমণের",
+      "tr": "bhromoner",
+      "en": "of travel; travel's",
+      "notes": "Register: formal (written). Form of ভ্রমণ 'travel'. ভ্র = ভ + র-ফলা; ণ is said n. ভ্রমণের উদ্দেশ্য 'purpose of travel'."
+    },
+    {
+      "id": "uddeshsho",
+      "bn": "উদ্দেশ্য",
+      "tr": "uddeshsho",
+      "en": "purpose; aim",
+      "notes": "Register: formal; also heard in speech. দ্দ = দ + দ; শ্য = শ + য-ফলা (doubled sh)."
+    },
+    {
+      "id": "shongkhya",
+      "bn": "সংখ্যা",
+      "tr": "shongkhya",
+      "en": "number (how many); count",
+      "notes": "Register: formal (written). ং = ng; খ্য = খ + য-ফলা. A count (অতিথির সংখ্যা 'number of guests'); a label number is নম্বর."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "e01",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "নিবন্ধন",
+        "tr": "nibondhon",
+        "en": "registration"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "পরিচয়পত্র",
+        "জাতীয়তা",
+        "অবস্থা",
+        "নিবন্ধন"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "e02",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "বিবাহিত",
+        "tr": "bibahito",
+        "en": "married"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "অবিবাহিত",
+        "বৈবাহিক",
+        "বিবাহিত",
+        "নারী"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "e03",
+      "type": "reading",
+      "title": "Hotel registration card",
+      "lines": [
+        {
+          "bn": "হোটেল নিবন্ধন কার্ড",
+          "tr": "hotel nibondhon kard",
+          "en": "Hotel registration card"
+        },
+        {
+          "bn": "অতিথির নাম: রাফি",
+          "tr": "otithir nam: rafi",
+          "en": "Guest's name: Rafi"
+        },
+        {
+          "bn": "জাতীয়তা: বাংলাদেশি",
+          "tr": "jatiyota: bangladeshi",
+          "en": "Nationality: Bangladeshi"
+        },
+        {
+          "bn": "আগমন: শুক্রবার রাতে",
+          "tr": "agomon: shukrobar rate",
+          "en": "Arrival: Friday night"
+        },
+        {
+          "bn": "প্রস্থান: রবিবার সকালে",
+          "tr": "prosthan: robibar shokale",
+          "en": "Departure: Sunday morning"
+        },
+        {
+          "bn": "অতিথির সংখ্যা: দুই",
+          "tr": "otithir shongkhya: dui",
+          "en": "Number of guests: two"
+        },
+        {
+          "bn": "কক্ষ নম্বর: বারো",
+          "tr": "kokkho nombor: baro",
+          "en": "Room number: twelve"
+        },
+        {
+          "bn": "ভ্রমণের উদ্দেশ্য: ছুটি",
+          "tr": "bhromoner uddeshsho: chhuti",
+          "en": "Purpose of travel: holiday"
+        }
+      ],
+      "question": "When does the guest leave?",
+      "options": [
+        "Friday night",
+        "Sunday morning",
+        "Saturday night",
+        "Sunday night"
+      ],
+      "answer": 1,
+      "why": "**প্রস্থান** 'departure': **রবিবার সকালে** 'Sunday morning'."
+    },
+    {
+      "id": "e04",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "কক্ষ",
+        "tr": "kokkho",
+        "en": "room"
+      },
+      "direction": "bn_to_en",
+      "options": [
+        "guest's",
+        "room",
+        "arrival",
+        "number of guests"
+      ],
+      "answer": 1,
+      "why": "**কক্ষ** 'room' (you say রুম)."
+    },
+    {
+      "id": "e05",
+      "type": "listen_select",
+      "audio": {
+        "bn": "আগমন",
+        "tr": "agomon",
+        "en": "arrival"
+      },
+      "options": [
+        "প্রস্থান",
+        "অতিথির",
+        "উদ্দেশ্য",
+        "আগমন"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "e06",
+      "type": "script_recognize",
+      "glyph": "কক্ষ",
+      "options": [
+        "kokkho (ক + ষ, said kkh)",
+        "kokso (ক + ষ said ks)",
+        "kokho (one k)",
+        "koksho (ষ said sh)"
+      ],
+      "answer": 0,
+      "why": "**ক্ষ** = ক + ষ, but it is said *kkh*: *kokkho*."
+    },
+    {
+      "id": "e07",
+      "type": "script_recognize",
+      "glyph": "উদ্দেশ্য",
+      "options": [
+        "udeshyo (one d; য said y)",
+        "uddeshyo (য said y)",
+        "uddeshsho (দ + দ; শ + য: ya-fola doubles the sh)",
+        "udesho (nothing doubled)"
+      ],
+      "answer": 2,
+      "why": "**দ্দ** is a double d; **শ্য** = শ + য-ফলা, a double sh: *uddeshsho*."
+    },
+    {
+      "id": "e08",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "আপনার কক্ষ নম্বর বারো।",
+        "tr": "apnar kokkho nombor baro.",
+        "en": "Your room number is twelve."
+      },
+      "blank": "কক্ষ",
+      "options": [
+        "অতিথির",
+        "কক্ষ",
+        "আগমন",
+        "সংখ্যা"
+      ],
+      "answer": 1,
+      "why": "**কক্ষ** is the written word for **রুম** 'room'."
+    },
+    {
+      "id": "e09",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "আগমন",
+        "tr": "agomon",
+        "en": "arrival (the word on a card)"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "আসবেন",
+        "প্রস্থান",
+        "আগমন",
+        "সংখ্যা"
+      ],
+      "answer": 2,
+      "why": "In speech, **আসবেন** 'you will come'; on a card, **আগমন**."
+    },
+    {
+      "id": "e10",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "সংখ্যা",
+        "tr": "shongkhya",
+        "en": "number (how many), as in 'number of guests'"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "নম্বর",
+        "অতিথির",
+        "কক্ষ",
+        "সংখ্যা"
+      ],
+      "answer": 3,
+      "why": "**সংখ্যা** is a count (how many); **নম্বর** is a label (room number)."
+    },
+    {
+      "id": "e11",
+      "type": "reading",
+      "title": "Fill in Nadia's card",
+      "lines": [
+        {
+          "speaker": "Nadia",
+          "bn": "আমরা দুইজন।",
+          "tr": "amra duijon.",
+          "en": "There are two of us."
+        },
+        {
+          "speaker": "Nadia",
+          "bn": "আমরা বেড়াতে এসেছি।",
+          "tr": "amra berate eshechhi.",
+          "en": "We have come on holiday."
+        },
+        {
+          "speaker": "Nadia",
+          "bn": "আমরা রবিবার সকালে যাব।",
+          "tr": "amra robibar shokale jabo.",
+          "en": "We will leave on Sunday morning."
+        }
+      ],
+      "question": "Fill in Nadia's hotel card: how many guests?",
+      "questionBn": {
+        "bn": "অতিথির সংখ্যা কত?",
+        "tr": "otithir shongkhya koto?",
+        "en": "Number of guests?"
+      },
+      "options": [
+        "দুই",
+        "এক",
+        "তিন",
+        "বারো"
+      ],
+      "answer": 0,
+      "why": "**আমরা দুইজন** 'there are two of us'."
+    },
+    {
+      "id": "e12",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "ভ্রমণের উদ্দেশ্য কী?",
+        "tr": "bhromoner uddeshsho ki?",
+        "en": "What is the purpose of your trip?"
+      },
+      "blank": "উদ্দেশ্য",
+      "accepted": [
+        "উদ্দেশ্য",
+        "uddeshsho",
+        "uddessho",
+        "uddesho",
+        "uddeshyo"
+      ],
+      "why": "**উদ্দেশ্য**: double **দ্দ**, then **শ্য** (শ + য-ফলা)."
+    },
+    {
+      "id": "e13",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "ভ্রমণের উদ্দেশ্য: অফিসের কাজ।",
+        "tr": "bhromoner uddeshsho: ofiser kaj.",
+        "en": "Purpose of travel: work."
+      },
+      "options": [
+        "Purpose of travel: holiday.",
+        "Purpose of travel: work.",
+        "Arrival: Friday night.",
+        "Room number: twelve."
+      ],
+      "answer": 1
+    },
+    {
+      "id": "e14",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "আমার কক্ষ উপরে।",
+        "tr": "amar kokkho upore.",
+        "en": "My room is upstairs."
+      },
+      "options": [
+        "My room is downstairs.",
+        "The guest's room is on the left.",
+        "My room is closed.",
+        "My room is upstairs."
+      ],
+      "answer": 3
+    },
+    {
+      "id": "e15",
+      "type": "reading",
+      "title": "Hotel registration card: read it again",
+      "lines": [
+        {
+          "bn": "হোটেল নিবন্ধন কার্ড",
+          "tr": "hotel nibondhon kard",
+          "en": "Hotel registration card"
+        },
+        {
+          "bn": "অতিথির নাম: রাফি",
+          "tr": "otithir nam: rafi",
+          "en": "Guest's name: Rafi"
+        },
+        {
+          "bn": "জাতীয়তা: বাংলাদেশি",
+          "tr": "jatiyota: bangladeshi",
+          "en": "Nationality: Bangladeshi"
+        },
+        {
+          "bn": "আগমন: শুক্রবার রাতে",
+          "tr": "agomon: shukrobar rate",
+          "en": "Arrival: Friday night"
+        },
+        {
+          "bn": "প্রস্থান: রবিবার সকালে",
+          "tr": "prosthan: robibar shokale",
+          "en": "Departure: Sunday morning"
+        },
+        {
+          "bn": "অতিথির সংখ্যা: দুই",
+          "tr": "otithir shongkhya: dui",
+          "en": "Number of guests: two"
+        },
+        {
+          "bn": "কক্ষ নম্বর: বারো",
+          "tr": "kokkho nombor: baro",
+          "en": "Room number: twelve"
+        },
+        {
+          "bn": "ভ্রমণের উদ্দেশ্য: ছুটি",
+          "tr": "bhromoner uddeshsho: chhuti",
+          "en": "Purpose of travel: holiday"
+        }
+      ],
+      "question": "Why is Rafi travelling?",
+      "options": [
+        "For work",
+        "For school",
+        "For a holiday",
+        "For a wedding"
+      ],
+      "answer": 2,
+      "why": "**ভ্রমণের উদ্দেশ্য: ছুটি** 'purpose of travel: holiday'."
+    },
+    {
+      "id": "e16",
+      "type": "word_bank",
+      "prompt": {
+        "bn": "প্রস্থান: রবিবার সকালে।",
+        "tr": "prosthan: robibar shokale.",
+        "en": "Departure: Sunday morning."
+      },
+      "direction": "en_to_bn",
+      "tiles": [
+        "রবিবার",
+        "প্রস্থান",
+        "আগমন",
+        "রাতে",
+        "সকালে",
+        "শুক্রবার"
+      ],
+      "answer": [
+        "প্রস্থান",
+        "রবিবার",
+        "সকালে"
+      ]
+    },
+    {
+      "id": "e17",
+      "type": "type_translation",
+      "prompt": {
+        "bn": "অতিথির নাম কী?",
+        "tr": "otithir nam ki?",
+        "en": "What is the guest's name?"
+      },
+      "direction": "en_to_bn",
+      "accepted": [
+        "অতিথির নাম কী",
+        "otithir nam ki"
+      ]
+    },
+    {
+      "id": "e18",
+      "type": "type_translation",
+      "prompt": {
+        "bn": "আগমন: শুক্রবার রাতে।",
+        "tr": "agomon: shukrobar rate.",
+        "en": "Arrival: Friday night."
+      },
+      "direction": "en_to_bn",
+      "accepted": [
+        "আগমন শুক্রবার রাতে",
+        "agomon shukrobar rate"
+      ]
+    },
+    {
+      "id": "r01",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "লিঙ্গ",
+        "tr": "lingo",
+        "en": "sex (on a form); gender"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "চাকরি",
+        "লিঙ্গ",
+        "বোন",
+        "গ্রাহক"
+      ],
+      "answer": 1,
+      "recycle": true
+    },
+    {
+      "id": "r02",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "গ্রাহকের নাম কী?",
+        "tr": "grahoker nam ki?",
+        "en": "What is the customer's name?"
+      },
+      "blank": "গ্রাহকের",
+      "accepted": [
+        "গ্রাহকের",
+        "grahoker"
+      ],
+      "recycle": true
+    },
+    {
+      "id": "r03",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "জাতীয়",
+        "tr": "jatiyo",
+        "en": "national"
+      },
+      "direction": "bn_to_en",
+      "options": [
+        "national",
+        "dirty",
+        "next; following",
+        "pink"
+      ],
+      "answer": 0,
+      "recycle": true
+    },
+    {
+      "id": "r04",
+      "type": "match_pairs",
+      "pairs": [
+        {
+          "bn": "সদস্য",
+          "tr": "shodossho",
+          "en": "member"
+        },
+        {
+          "bn": "জন্ম",
+          "tr": "jonmo",
+          "en": "birth"
+        },
+        {
+          "bn": "তারিখ",
+          "tr": "tarikh",
+          "en": "date"
+        },
+        {
+          "bn": "মাতার",
+          "tr": "matar",
+          "en": "mother's (formal)"
+        }
+      ],
+      "recycle": true
+    },
+    {
+      "id": "r05",
+      "type": "match_pairs",
+      "pairs": [
+        {
+          "bn": "করছেন",
+          "tr": "korchhen",
+          "en": "you are doing (polite)"
+        },
+        {
+          "bn": "শুনি",
+          "tr": "shuni",
+          "en": "I listen"
+        },
+        {
+          "bn": "পাঠাগার",
+          "tr": "pathagar",
+          "en": "library"
+        },
+        {
+          "bn": "দুইটা",
+          "tr": "duita",
+          "en": "two (things)"
+        }
+      ],
+      "recycle": true
+    }
+  ]
+}

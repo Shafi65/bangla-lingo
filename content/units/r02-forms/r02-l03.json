@@ -1,0 +1,550 @@
+{
+  "id": "r02-l03",
+  "unit": "r02-forms",
+  "title": "School admission",
+  "status": "draft",
+  "tip": "School forms have their own formal words:\n\n- **বিদ্যালয়** 'school' (you say স্কুল)\n- **শ্রেণি** 'class, grade' (you say ক্লাস)\n- **ভর্তি** 'admission' (also everyday: ভর্তি হবে 'will be admitted')\n- **অভিভাবকের নাম** 'guardian's name': the parent or relative who signs for the child\n\nThe ending **-এর** 'of' makes field labels: **শিক্ষার্থীর নাম** 'student's name'.\n\n**Conjuncts:** in **বিদ্যালয়** the য-ফলা doubles the দ: *biddaloy*. **শ্র** = শ + র-ফলা: **শ্রেণি** *shreni*.",
+  "vocab": [
+    {
+      "id": "bhorti",
+      "bn": "ভর্তি",
+      "tr": "bhorti",
+      "en": "admission; enrolment",
+      "notes": "Register: formal; also heard in speech. র্ত = ref on ত (rt)."
+    },
+    {
+      "id": "biddaloy",
+      "bn": "বিদ্যালয়",
+      "tr": "biddaloy",
+      "en": "school",
+      "notes": "Register: formal (written). Everyday word: স্কুল. দ্য = দ + য-ফলা: the য-ফলা doubles the d (bid-da-loy)."
+    },
+    {
+      "id": "shreni",
+      "bn": "শ্রেণি",
+      "tr": "shreni",
+      "en": "class; grade",
+      "notes": "Register: formal (written). Everyday word: ক্লাস. শ্র = শ + র-ফলা. The older spelling শ্রেণী is also seen."
+    },
+    {
+      "id": "shikkharthir",
+      "bn": "শিক্ষার্থীর",
+      "tr": "shikkharthir",
+      "en": "student's",
+      "notes": "Register: formal (written). Form of শিক্ষার্থী 'student'. ক্ষ = kkh; র্থ = ref on থ."
+    },
+    {
+      "id": "obhibhaboker",
+      "bn": "অভিভাবকের",
+      "tr": "obhibhaboker",
+      "en": "guardian's",
+      "notes": "Register: formal (written). অভিভাবক 'guardian': the parent or relative responsible for a child."
+    },
+    {
+      "id": "shomporko",
+      "bn": "সম্পর্ক",
+      "tr": "shomporko",
+      "en": "relationship; relation",
+      "notes": "Register: formal; also heard in speech. ম্প = ম + প; র্ক = ref on ক."
+    },
+    {
+      "id": "abedon",
+      "bn": "আবেদন",
+      "tr": "abedon",
+      "en": "application",
+      "notes": "Register: formal (written). আবেদন ফরম 'application form'."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "e01",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "বর্তমান",
+        "tr": "bortoman",
+        "en": "present (address)"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "স্থায়ী",
+        "ডাকঘর",
+        "বর্তমান",
+        "সড়ক"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "e02",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "জেলা",
+        "tr": "jela",
+        "en": "district"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "উপজেলা",
+        "জেলা",
+        "গ্রাম",
+        "সড়ক"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "e03",
+      "type": "reading",
+      "title": "School admission form",
+      "lines": [
+        {
+          "bn": "বিদ্যালয় ভর্তি ফরম",
+          "tr": "biddaloy bhorti forom",
+          "en": "School admission form"
+        },
+        {
+          "bn": "শিক্ষার্থীর নাম: নাদিয়া",
+          "tr": "shikkharthir nam: nadiya",
+          "en": "Student's name: Nadia"
+        },
+        {
+          "bn": "শ্রেণি: ছয়",
+          "tr": "shreni: chhoy",
+          "en": "Class: six"
+        },
+        {
+          "bn": "পিতার নাম: করিম",
+          "tr": "pitar nam: korim",
+          "en": "Father's name: Karim"
+        },
+        {
+          "bn": "অভিভাবকের নাম: সালমা",
+          "tr": "obhibhaboker nam: shalma",
+          "en": "Guardian's name: Salma"
+        },
+        {
+          "bn": "শিক্ষার্থীর সাথে সম্পর্ক: মা",
+          "tr": "shikkharthir shathe shomporko: ma",
+          "en": "Relationship to the student: mother"
+        },
+        {
+          "bn": "অভিভাবকের স্বাক্ষর: সালমা",
+          "tr": "obhibhaboker shakkhor: shalma",
+          "en": "Guardian's signature: Salma"
+        }
+      ],
+      "question": "Which class is this form for?",
+      "options": [
+        "Class two",
+        "Class six",
+        "Class twelve",
+        "Class one"
+      ],
+      "answer": 1,
+      "why": "**শ্রেণি: ছয়** 'class: six'."
+    },
+    {
+      "id": "e04",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "আবেদন",
+        "tr": "abedon",
+        "en": "application"
+      },
+      "direction": "bn_to_en",
+      "options": [
+        "admission",
+        "relationship",
+        "guardian's",
+        "application"
+      ],
+      "answer": 3,
+      "why": "**আবেদন** 'application'; **ভর্তি** is 'admission'."
+    },
+    {
+      "id": "e05",
+      "type": "listen_select",
+      "audio": {
+        "bn": "আবেদন",
+        "tr": "abedon",
+        "en": "application"
+      },
+      "options": [
+        "ভর্তি",
+        "আবেদন",
+        "অভিভাবকের",
+        "সম্পর্ক"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "e06",
+      "type": "script_recognize",
+      "glyph": "বিদ্যালয়",
+      "options": [
+        "biddaloy (দ + য: ya-fola doubles the d)",
+        "bidyaloy (য said y)",
+        "bidaloy (one d)",
+        "bidyalay (book spelling)"
+      ],
+      "answer": 0,
+      "why": "**দ্য** = দ + য-ফলা: the d is doubled, *biddaloy*."
+    },
+    {
+      "id": "e07",
+      "type": "script_recognize",
+      "glyph": "শ্রেণি",
+      "options": [
+        "shoreni (শ and র, each with a vowel)",
+        "sheni (no r)",
+        "shreni (শ + র: ro-fola)",
+        "rsheni (র first: ref)"
+      ],
+      "answer": 2,
+      "why": "The stroke under শ is **র-ফলা**: an r **after** it. শ্র = *shr*."
+    },
+    {
+      "id": "e08",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "এটা একটা ভালো বিদ্যালয়।",
+        "tr": "eta ekta bhalo biddaloy.",
+        "en": "This is a good school."
+      },
+      "blank": "বিদ্যালয়",
+      "options": [
+        "শ্রেণি",
+        "আবেদন",
+        "সম্পর্ক",
+        "বিদ্যালয়"
+      ],
+      "answer": 3,
+      "why": "**বিদ্যালয়** is the written word for **স্কুল**."
+    },
+    {
+      "id": "e09",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "শ্রেণি",
+        "tr": "shreni",
+        "en": "class, grade (the word on a form)"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "ক্লাস",
+        "শ্রেণি",
+        "ভর্তি",
+        "বিদ্যালয়"
+      ],
+      "answer": 1,
+      "why": "**ক্লাস** in speech, **শ্রেণি** on forms."
+    },
+    {
+      "id": "e10",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "সম্পর্ক",
+        "tr": "shomporko",
+        "en": "relationship, as in 'Relationship to the student'"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "সম্পর্ক",
+        "শিক্ষার্থীর",
+        "অভিভাবকের",
+        "আবেদন"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "e11",
+      "type": "reading",
+      "title": "Fill in the guardian part",
+      "lines": [
+        {
+          "speaker": "Baba",
+          "bn": "আমার মেয়ে নাদিয়া এই বছর ভর্তি হবে।",
+          "tr": "amar meye nadiya ei bochhor bhorti hobe.",
+          "en": "My daughter Nadia will be admitted this year."
+        },
+        {
+          "speaker": "Baba",
+          "bn": "আমি ওর বাবা।",
+          "tr": "ami or baba.",
+          "en": "I'm her father."
+        }
+      ],
+      "question": "Nadia's father, Karim, fills in the guardian part of her form. What does he write for the relationship?",
+      "questionBn": {
+        "bn": "শিক্ষার্থীর সাথে সম্পর্ক কী?",
+        "tr": "shikkharthir shathe shomporko ki?",
+        "en": "Relationship to the student?"
+      },
+      "options": [
+        "মা",
+        "শিক্ষক",
+        "বাবা",
+        "ভাই"
+      ],
+      "answer": 2,
+      "why": "Karim says **আমি ওর বাবা** 'I'm her father'."
+    },
+    {
+      "id": "e12",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "অভিভাবকের নাম কী?",
+        "tr": "obhibhaboker nam ki?",
+        "en": "What is the guardian's name?"
+      },
+      "blank": "অভিভাবকের",
+      "accepted": [
+        "অভিভাবকের",
+        "obhibhaboker",
+        "ovibhaboker",
+        "obhibhabhoker"
+      ],
+      "why": "**অভিভাবকের**: অ, then ভি, ভা, ব, ক, and -এর 'of'."
+    },
+    {
+      "id": "e13",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "শিক্ষার্থীর সাথে আপনার সম্পর্ক কী?",
+        "tr": "shikkharthir shathe apnar shomporko ki?",
+        "en": "What is your relationship to the student?"
+      },
+      "options": [
+        "What is the student's name?",
+        "What is your relationship to the student?",
+        "Which class is the student in?",
+        "Are you the student's teacher?"
+      ],
+      "answer": 1
+    },
+    {
+      "id": "e14",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "আমার মেয়ে এই বছর ভর্তি হবে।",
+        "tr": "amar meye ei bochhor bhorti hobe.",
+        "en": "My daughter will be admitted this year."
+      },
+      "options": [
+        "My daughter finished school this year.",
+        "My son will be admitted next year.",
+        "My daughter will be admitted this year.",
+        "My daughter is in class six."
+      ],
+      "answer": 2
+    },
+    {
+      "id": "e15",
+      "type": "reading",
+      "title": "School admission form: read it again",
+      "lines": [
+        {
+          "bn": "বিদ্যালয় ভর্তি ফরম",
+          "tr": "biddaloy bhorti forom",
+          "en": "School admission form"
+        },
+        {
+          "bn": "শিক্ষার্থীর নাম: নাদিয়া",
+          "tr": "shikkharthir nam: nadiya",
+          "en": "Student's name: Nadia"
+        },
+        {
+          "bn": "শ্রেণি: ছয়",
+          "tr": "shreni: chhoy",
+          "en": "Class: six"
+        },
+        {
+          "bn": "পিতার নাম: করিম",
+          "tr": "pitar nam: korim",
+          "en": "Father's name: Karim"
+        },
+        {
+          "bn": "অভিভাবকের নাম: সালমা",
+          "tr": "obhibhaboker nam: shalma",
+          "en": "Guardian's name: Salma"
+        },
+        {
+          "bn": "শিক্ষার্থীর সাথে সম্পর্ক: মা",
+          "tr": "shikkharthir shathe shomporko: ma",
+          "en": "Relationship to the student: mother"
+        },
+        {
+          "bn": "অভিভাবকের স্বাক্ষর: সালমা",
+          "tr": "obhibhaboker shakkhor: shalma",
+          "en": "Guardian's signature: Salma"
+        }
+      ],
+      "question": "Who is the guardian?",
+      "options": [
+        "Nadia's father",
+        "Nadia herself",
+        "Nadia's teacher",
+        "Nadia's mother"
+      ],
+      "answer": 3,
+      "why": "**অভিভাবকের নাম: সালমা** and **সম্পর্ক: মা** 'relationship: mother'."
+    },
+    {
+      "id": "e16",
+      "type": "word_bank",
+      "prompt": {
+        "bn": "ভর্তি ফরম কোথায়?",
+        "tr": "bhorti forom kothay?",
+        "en": "Where is the admission form?"
+      },
+      "direction": "en_to_bn",
+      "tiles": [
+        "আবেদন",
+        "ভর্তি",
+        "কী",
+        "শ্রেণি",
+        "কোথায়",
+        "ফরম"
+      ],
+      "answer": [
+        "ভর্তি",
+        "ফরম",
+        "কোথায়"
+      ]
+    },
+    {
+      "id": "e17",
+      "type": "type_translation",
+      "prompt": {
+        "bn": "শিক্ষার্থীর নাম লিখতে হবে।",
+        "tr": "shikkharthir nam likhte hobe.",
+        "en": "You have to write the student's name."
+      },
+      "direction": "en_to_bn",
+      "accepted": [
+        "শিক্ষার্থীর নাম লিখতে হবে",
+        "shikkharthir nam likhte hobe"
+      ]
+    },
+    {
+      "id": "e18",
+      "type": "type_translation",
+      "prompt": {
+        "bn": "আবেদন ফরম এখানে।",
+        "tr": "abedon forom ekhane.",
+        "en": "The application form is here."
+      },
+      "direction": "en_to_bn",
+      "accepted": [
+        "আবেদন ফরম এখানে",
+        "এখানে আবেদন ফরম",
+        "abedon forom ekhane"
+      ]
+    },
+    {
+      "id": "r01",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "তারপর আমি নাস্তা করলাম।",
+        "tr": "tarpor ami nashta korlam.",
+        "en": "Then I had breakfast."
+      },
+      "blank": "করলাম",
+      "options": [
+        "রাখেন",
+        "করলাম",
+        "দে",
+        "রাখি"
+      ],
+      "answer": 1,
+      "recycle": true
+    },
+    {
+      "id": "r02",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "তুমি কি প্রতিদিন গোসল করো?",
+        "tr": "tumi ki protidin gosol koro?",
+        "en": "Do you bathe every day?"
+      },
+      "options": [
+        "I will buy a new sari for Puja.",
+        "I can come on Saturday.",
+        "I have to get up tomorrow morning.",
+        "Do you bathe every day?"
+      ],
+      "answer": 3,
+      "recycle": true
+    },
+    {
+      "id": "r03",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "লিখি",
+        "tr": "likhi",
+        "en": "I write"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "দেখেছি",
+        "লিখি",
+        "দেখবে",
+        "থাকেন"
+      ],
+      "answer": 1,
+      "recycle": true
+    },
+    {
+      "id": "r04",
+      "type": "match_pairs",
+      "pairs": [
+        {
+          "bn": "চান",
+          "tr": "chan",
+          "en": "(you/he/she, polite) want"
+        },
+        {
+          "bn": "চাস",
+          "tr": "chash",
+          "en": "you (intimate) want"
+        },
+        {
+          "bn": "কিনব",
+          "tr": "kinbo",
+          "en": "I will buy"
+        },
+        {
+          "bn": "সত্তর",
+          "tr": "shottor",
+          "en": "seventy"
+        }
+      ],
+      "recycle": true
+    },
+    {
+      "id": "r05",
+      "type": "match_pairs",
+      "pairs": [
+        {
+          "bn": "পাঠান",
+          "tr": "pathan",
+          "en": "please send (polite)"
+        },
+        {
+          "bn": "আগে",
+          "tr": "age",
+          "en": "before"
+        },
+        {
+          "bn": "যাবে",
+          "tr": "jabe",
+          "en": "will go"
+        },
+        {
+          "bn": "পড়েছে",
+          "tr": "porechhe",
+          "en": "has set in (cold, heat)"
+        }
+      ],
+      "recycle": true
+    }
+  ]
+}

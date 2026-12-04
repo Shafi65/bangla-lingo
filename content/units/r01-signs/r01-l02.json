@@ -403,9 +403,9 @@
       "id": "r02",
       "type": "fill_blank",
       "sentence": {
-        "bn": "পৌনে দশটা বাজে।",
-        "tr": "poune doshta baje.",
-        "en": "It's quarter to ten."
+        "bn": "এখন রাত দশটা।",
+        "tr": "ekhon rat doshta.",
+        "en": "It's 10 p.m. now."
       },
       "blank": "দশটা",
       "accepted": [
@@ -424,9 +424,9 @@
       },
       "direction": "bn_to_en",
       "options": [
-        "you (polite) / he, she (polite) have said",
-        "send (familiar)",
-        "am not",
+        "he/she is eating",
+        "I said",
+        "I will get",
         "look (familiar)"
       ],
       "answer": 3,
@@ -437,9 +437,9 @@
       "type": "match_pairs",
       "pairs": [
         {
-          "bn": "ষোলো",
-          "tr": "sholo",
-          "en": "sixteen"
+          "bn": "থাকতে",
+          "tr": "thakte",
+          "en": "to stay"
         },
         {
           "bn": "পাঁচ",
@@ -452,9 +452,9 @@
           "en": "I will let (you) know"
         },
         {
-          "bn": "থাকতে",
-          "tr": "thakte",
-          "en": "to stay"
+          "bn": "ষোলো",
+          "tr": "sholo",
+          "en": "sixteen"
         }
       ],
       "recycle": true
@@ -474,14 +474,14 @@
           "en": "I have eaten"
         },
         {
-          "bn": "এসেছে",
-          "tr": "eshechhe",
-          "en": "has come"
-        },
-        {
           "bn": "পাঁচটা",
           "tr": "pa~chta",
           "en": "five (o'clock)"
+        },
+        {
+          "bn": "এসেছে",
+          "tr": "eshechhe",
+          "en": "has come"
         }
       ],
       "recycle": true

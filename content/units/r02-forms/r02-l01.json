@@ -1,0 +1,581 @@
+{
+  "id": "r02-l01",
+  "unit": "r02-forms",
+  "title": "The library card",
+  "status": "draft",
+  "tip": "Forms use formal words for things you say every day:\n\n- **পিতার নাম** 'father's name' (you say বাবার নাম)\n- **মাতার নাম** 'mother's name' (you say মায়ের নাম)\n- **পেশা** 'occupation' (you ask কী কাজ করেন?)\n- **স্বাক্ষর** 'signature'\n\n**Reading the conjuncts:** in **স্বাক্ষর** the ব-ফলা after স is silent and **ক্ষ** is said *kkh*: *shakkhor*. In **সদস্য** the য-ফলা doubles the স: *shodossho*. In **জন্ম** the ন sits on the ম: *jonmo*.",
+  "vocab": [
+    {
+      "id": "forom",
+      "bn": "ফরম",
+      "tr": "forom",
+      "en": "form",
+      "notes": "Register: formal; also heard in speech. The usual Bangladeshi spelling of the English loan 'form'; ফর্ম is also seen."
+    },
+    {
+      "id": "pathagar",
+      "bn": "পাঠাগার",
+      "tr": "pathagar",
+      "en": "library",
+      "notes": "Register: formal (written). Everyday word: library, said in English. পাঠ 'reading' + আগার 'house'. ঠ is the aspirated hard t."
+    },
+    {
+      "id": "shodossho",
+      "bn": "সদস্য",
+      "tr": "shodossho",
+      "en": "member",
+      "notes": "Register: formal; also heard in speech. স্য = স + য-ফলা: the য-ফলা doubles the s (sho-dos-sho)."
+    },
+    {
+      "id": "pitar",
+      "bn": "পিতার",
+      "tr": "pitar",
+      "en": "father's (formal)",
+      "notes": "Register: formal (written). Everyday word: বাবার. Forms: পিতার নাম 'father's name'."
+    },
+    {
+      "id": "matar",
+      "bn": "মাতার",
+      "tr": "matar",
+      "en": "mother's (formal)",
+      "notes": "Register: formal (written). Everyday word: মায়ের. Forms: মাতার নাম 'mother's name'."
+    },
+    {
+      "id": "jonmo",
+      "bn": "জন্ম",
+      "tr": "jonmo",
+      "en": "birth",
+      "notes": "Register: formal; also heard in speech. ন্ম = ন + ম. জন্ম তারিখ 'date of birth' (জন্মদিন is 'birthday')."
+    },
+    {
+      "id": "tarikh",
+      "bn": "তারিখ",
+      "tr": "tarikh",
+      "en": "date",
+      "notes": "Register: formal; also heard in speech. A calendar date: জন্ম তারিখ 'date of birth'."
+    },
+    {
+      "id": "pesha",
+      "bn": "পেশা",
+      "tr": "pesha",
+      "en": "occupation; profession",
+      "notes": "Register: formal (written). Everyday word: কাজ (কী কাজ করেন?)."
+    },
+    {
+      "id": "shakkhor",
+      "bn": "স্বাক্ষর",
+      "tr": "shakkhor",
+      "en": "signature",
+      "notes": "Register: formal (written). Everyday word: সই. স্ব: the ব-ফলা is silent after স at the start of a word; ক্ষ = ক + ষ, said kkh."
+    },
+    {
+      "id": "korim",
+      "bn": "করিম",
+      "tr": "korim",
+      "en": "Karim"
+    },
+    {
+      "id": "shalma",
+      "bn": "সালমা",
+      "tr": "shalma",
+      "en": "Salma"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "e01",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "নাম",
+        "tr": "nam",
+        "en": "name"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "নাম",
+        "ঠিকানা",
+        "নম্বর",
+        "ছবি"
+      ],
+      "answer": 0
+    },
+    {
+      "id": "e02",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "ঠিকানা",
+        "tr": "thikana",
+        "en": "address"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "ছবি",
+        "নম্বর",
+        "ঠিকানা",
+        "বাসা"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "e03",
+      "type": "reading",
+      "title": "Library membership form",
+      "lines": [
+        {
+          "bn": "পাঠাগার সদস্য ফরম",
+          "tr": "pathagar shodossho forom",
+          "en": "Library membership form"
+        },
+        {
+          "bn": "নাম: রাফি",
+          "tr": "nam: rafi",
+          "en": "Name: Rafi"
+        },
+        {
+          "bn": "পিতার নাম: করিম",
+          "tr": "pitar nam: korim",
+          "en": "Father's name: Karim"
+        },
+        {
+          "bn": "মাতার নাম: সালমা",
+          "tr": "matar nam: shalma",
+          "en": "Mother's name: Salma"
+        },
+        {
+          "bn": "পেশা: শিক্ষক",
+          "tr": "pesha: shikkhok",
+          "en": "Occupation: teacher"
+        },
+        {
+          "bn": "ঠিকানা: ধানমন্ডি, ঢাকা",
+          "tr": "thikana: dhanmondi, dhaka",
+          "en": "Address: Dhanmondi, Dhaka"
+        },
+        {
+          "bn": "স্বাক্ষর: রাফি",
+          "tr": "shakkhor: rafi",
+          "en": "Signature: Rafi"
+        }
+      ],
+      "question": "Whose form is this?",
+      "options": [
+        "Rafi's",
+        "Karim's",
+        "Salma's",
+        "Nadia's"
+      ],
+      "answer": 0,
+      "why": "The first field, **নাম: রাফি**, names the member. Karim and Salma are his parents."
+    },
+    {
+      "id": "e04",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "জন্ম",
+        "tr": "jonmo",
+        "en": "birth"
+      },
+      "direction": "bn_to_en",
+      "options": [
+        "birth",
+        "date",
+        "occupation",
+        "signature"
+      ],
+      "answer": 0,
+      "why": "**জন্ম** 'birth': ন্ম = ন + ম. **জন্মদিন** is 'birthday'."
+    },
+    {
+      "id": "e05",
+      "type": "listen_select",
+      "audio": {
+        "bn": "তারিখ",
+        "tr": "tarikh",
+        "en": "date"
+      },
+      "options": [
+        "পেশা",
+        "জন্ম",
+        "সদস্য",
+        "তারিখ"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "e06",
+      "type": "script_recognize",
+      "glyph": "স্বাক্ষর",
+      "options": [
+        "shobakkhor (ব said b)",
+        "shakkhor (স + ব: silent ba-fola; ক + ষ said kkh)",
+        "shaksor (ক + ষ said ks)",
+        "swakhor (ব said w, one k)"
+      ],
+      "answer": 1,
+      "why": "After স at the start of a word the **ব-ফলা** is silent; **ক্ষ** is said *kkh*: *shakkhor*."
+    },
+    {
+      "id": "e07",
+      "type": "script_recognize",
+      "glyph": "সদস্য",
+      "options": [
+        "shodossho (স + য: ya-fola doubles the s)",
+        "shodosyo (য said y)",
+        "shodosho (one s)",
+        "sodasya (book spelling)"
+      ],
+      "answer": 0,
+      "why": "**য-ফলা** after a consonant doubles it: স্য = *ssh*, *shodossho*."
+    },
+    {
+      "id": "e08",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "পিতার নাম: করিম।",
+        "tr": "pitar nam: korim.",
+        "en": "Father's name: Karim."
+      },
+      "blank": "পিতার",
+      "options": [
+        "মাতার",
+        "জন্ম",
+        "পিতার",
+        "সদস্য"
+      ],
+      "answer": 2,
+      "why": "On a form, **পিতার নাম**; in speech, **বাবার নাম**."
+    },
+    {
+      "id": "e09",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "পেশা",
+        "tr": "pesha",
+        "en": "occupation (the word on a form)"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "কাজ",
+        "পেশা",
+        "তারিখ",
+        "সদস্য"
+      ],
+      "answer": 1,
+      "why": "Forms ask **পেশা**; in speech you ask **কী কাজ করেন?**"
+    },
+    {
+      "id": "e10",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "স্বাক্ষর",
+        "tr": "shakkhor",
+        "en": "signature, as in 'Sign here'"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "সদস্য",
+        "তারিখ",
+        "পাঠাগার",
+        "স্বাক্ষর"
+      ],
+      "answer": 3
+    },
+    {
+      "id": "e11",
+      "type": "reading",
+      "title": "Fill in Nadia's form",
+      "lines": [
+        {
+          "speaker": "Nadia",
+          "bn": "আমি নাদিয়া।",
+          "tr": "ami nadiya.",
+          "en": "I'm Nadia."
+        },
+        {
+          "speaker": "Nadia",
+          "bn": "আমি ছাত্রী, আর আমার বাবা ডাক্তার।",
+          "tr": "ami chhatri, ar amar baba daktar.",
+          "en": "I'm a student, and my father is a doctor."
+        },
+        {
+          "speaker": "Nadia",
+          "bn": "আমার মায়ের নাম সালমা।",
+          "tr": "amar mayer nam shalma.",
+          "en": "My mother's name is Salma."
+        }
+      ],
+      "question": "Fill in Nadia's library form: what goes in the occupation field?",
+      "questionBn": {
+        "bn": "পেশা কী?",
+        "tr": "pesha ki?",
+        "en": "Occupation?"
+      },
+      "options": [
+        "ডাক্তার",
+        "ছাত্রী",
+        "সালমা",
+        "শিক্ষক"
+      ],
+      "answer": 1,
+      "why": "Nadia says **আমি ছাত্রী** 'I'm a student'. The doctor is her father."
+    },
+    {
+      "id": "e12",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "মাতার নাম: সালমা।",
+        "tr": "matar nam: shalma.",
+        "en": "Mother's name: Salma."
+      },
+      "blank": "মাতার",
+      "accepted": [
+        "মাতার",
+        "matar",
+        "maatar"
+      ],
+      "why": "**মাতার** 'mother's' is the form word; in speech, **মায়ের**."
+    },
+    {
+      "id": "e13",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "আপনার জন্ম তারিখ কত?",
+        "tr": "apnar jonmo tarikh koto?",
+        "en": "What is your date of birth?"
+      },
+      "options": [
+        "What is your occupation?",
+        "What is your father's name?",
+        "What is your date of birth?",
+        "Where were you born?"
+      ],
+      "answer": 2
+    },
+    {
+      "id": "e14",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "এখানে স্বাক্ষর করুন।",
+        "tr": "ekhane shakkhor korun.",
+        "en": "Sign here."
+      },
+      "options": [
+        "Sign here.",
+        "Write your name here.",
+        "Fill in the form here.",
+        "Wait here."
+      ],
+      "answer": 0
+    },
+    {
+      "id": "e15",
+      "type": "reading",
+      "title": "Library membership form: read it again",
+      "lines": [
+        {
+          "bn": "পাঠাগার সদস্য ফরম",
+          "tr": "pathagar shodossho forom",
+          "en": "Library membership form"
+        },
+        {
+          "bn": "নাম: রাফি",
+          "tr": "nam: rafi",
+          "en": "Name: Rafi"
+        },
+        {
+          "bn": "পিতার নাম: করিম",
+          "tr": "pitar nam: korim",
+          "en": "Father's name: Karim"
+        },
+        {
+          "bn": "মাতার নাম: সালমা",
+          "tr": "matar nam: shalma",
+          "en": "Mother's name: Salma"
+        },
+        {
+          "bn": "পেশা: শিক্ষক",
+          "tr": "pesha: shikkhok",
+          "en": "Occupation: teacher"
+        },
+        {
+          "bn": "ঠিকানা: ধানমন্ডি, ঢাকা",
+          "tr": "thikana: dhanmondi, dhaka",
+          "en": "Address: Dhanmondi, Dhaka"
+        },
+        {
+          "bn": "স্বাক্ষর: রাফি",
+          "tr": "shakkhor: rafi",
+          "en": "Signature: Rafi"
+        }
+      ],
+      "question": "What is Rafi's occupation?",
+      "options": [
+        "Student",
+        "Doctor",
+        "Teacher",
+        "Librarian"
+      ],
+      "answer": 2,
+      "why": "**পেশা: শিক্ষক** 'occupation: teacher'."
+    },
+    {
+      "id": "e16",
+      "type": "word_bank",
+      "prompt": {
+        "bn": "আপনার পেশা কী?",
+        "tr": "apnar pesha ki?",
+        "en": "What is your occupation?"
+      },
+      "direction": "en_to_bn",
+      "tiles": [
+        "জন্ম",
+        "আপনার",
+        "কত",
+        "কী",
+        "তারিখ",
+        "পেশা"
+      ],
+      "answer": [
+        "আপনার",
+        "পেশা",
+        "কী"
+      ]
+    },
+    {
+      "id": "e17",
+      "type": "type_translation",
+      "prompt": {
+        "bn": "সদস্য ফরম কোথায়?",
+        "tr": "shodossho forom kothay?",
+        "en": "Where is the membership form?"
+      },
+      "direction": "en_to_bn",
+      "accepted": [
+        "সদস্য ফরম কোথায়",
+        "shodossho forom kothay"
+      ]
+    },
+    {
+      "id": "e18",
+      "type": "type_translation",
+      "prompt": {
+        "bn": "পাঠাগার আজ বন্ধ।",
+        "tr": "pathagar aj bondho.",
+        "en": "The library is closed today."
+      },
+      "direction": "en_to_bn",
+      "accepted": [
+        "পাঠাগার আজ বন্ধ",
+        "আজ পাঠাগার বন্ধ",
+        "pathagar aj bondho"
+      ]
+    },
+    {
+      "id": "r01",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "পড়ব",
+        "tr": "porbo",
+        "en": "I will read"
+      },
+      "direction": "bn_to_en",
+      "options": [
+        "I have become",
+        "please say (standard)",
+        "you are speaking (polite)",
+        "I will read"
+      ],
+      "answer": 3,
+      "recycle": true
+    },
+    {
+      "id": "r02",
+      "type": "listen_select",
+      "audio": {
+        "bn": "কিনবে",
+        "tr": "kinbe",
+        "en": "you (familiar) / he, she will buy"
+      },
+      "options": [
+        "কিনবে",
+        "খাব",
+        "করেন",
+        "খুলতে"
+      ],
+      "answer": 0,
+      "recycle": true
+    },
+    {
+      "id": "r03",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "প্লিজ, দরজা বন্ধ করো।",
+        "tr": "plij, dorja bondho koro.",
+        "en": "Close the door, please."
+      },
+      "blank": "প্লিজ",
+      "options": [
+        "না",
+        "প্লিজ",
+        "হলে",
+        "তাছাড়া"
+      ],
+      "answer": 1,
+      "recycle": true
+    },
+    {
+      "id": "r04",
+      "type": "match_pairs",
+      "pairs": [
+        {
+          "bn": "খেয়েছো",
+          "tr": "kheyechho",
+          "en": "have you eaten (familiar)"
+        },
+        {
+          "bn": "ছিলাম",
+          "tr": "chhilam",
+          "en": "I was"
+        },
+        {
+          "bn": "ছিলে",
+          "tr": "chhile",
+          "en": "you were (familiar)"
+        },
+        {
+          "bn": "নও",
+          "tr": "noo",
+          "en": "are not (familiar)"
+        }
+      ],
+      "recycle": true
+    },
+    {
+      "id": "r05",
+      "type": "match_pairs",
+      "pairs": [
+        {
+          "bn": "পড়তে",
+          "tr": "porte",
+          "en": "to read"
+        },
+        {
+          "bn": "চল",
+          "tr": "chol",
+          "en": "let's"
+        },
+        {
+          "bn": "খাবেন",
+          "tr": "khaben",
+          "en": "will you eat (polite)"
+        },
+        {
+          "bn": "বলছেন",
+          "tr": "bolchhen",
+          "en": "you are speaking (polite)"
+        }
+      ],
+      "recycle": true
+    }
+  ]
+}

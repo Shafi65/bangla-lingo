@@ -1,0 +1,1289 @@
+{
+  "unit": "r02-forms",
+  "lessons": [
+    {
+      "id": "r02-l01",
+      "title": "The library card",
+      "goal": "Read a library membership form: name, parents, occupation, signature.",
+      "grammar": [
+        "form labels are a noun + -এর: পিতার নাম 'father's name'",
+        "formal word ↔ everyday word: পিতার / বাবার, মাতার / মায়ের, পেশা / কাজ"
+      ],
+      "new": [
+        "forom",
+        "pathagar",
+        "shodossho",
+        "pitar",
+        "matar",
+        "jonmo",
+        "tarikh",
+        "pesha",
+        "shakkhor",
+        "korim",
+        "shalma"
+      ],
+      "review": [
+        "nam",
+        "thikana",
+        "apnar",
+        "ki-what",
+        "koto",
+        "amar",
+        "dhakay",
+        "ekhane",
+        "korun",
+        "kothay"
+      ],
+      "tip": "Forms use formal words for things you say every day:\n\n- **পিতার নাম** 'father's name' (you say বাবার নাম)\n- **মাতার নাম** 'mother's name' (you say মায়ের নাম)\n- **পেশা** 'occupation' (you ask কী কাজ করেন?)\n- **স্বাক্ষর** 'signature'\n\n**Reading the conjuncts:** in **স্বাক্ষর** the ব-ফলা after স is silent and **ক্ষ** is said *kkh*: *shakkhor*. In **সদস্য** the য-ফলা doubles the স: *shodossho*. In **জন্ম** the ন sits on the ম: *jonmo*.",
+      "sentences": [
+        {
+          "bn": "পিতার নাম: করিম।",
+          "tr": "pitar nam: korim.",
+          "en": "Father's name: Karim."
+        },
+        {
+          "bn": "মাতার নাম: সালমা।",
+          "tr": "matar nam: shalma.",
+          "en": "Mother's name: Salma."
+        },
+        {
+          "bn": "আপনার পেশা কী?",
+          "tr": "apnar pesha ki?",
+          "en": "What is your occupation?",
+          "alt": [
+            "What do you do?"
+          ]
+        },
+        {
+          "bn": "আপনার জন্ম তারিখ কত?",
+          "tr": "apnar jonmo tarikh koto?",
+          "en": "What is your date of birth?"
+        },
+        {
+          "bn": "আমার জন্ম ঢাকায়।",
+          "tr": "amar jonmo dhakay.",
+          "en": "I was born in Dhaka."
+        },
+        {
+          "bn": "এখানে স্বাক্ষর করুন।",
+          "tr": "ekhane shakkhor korun.",
+          "en": "Sign here.",
+          "alt": [
+            "Please sign here."
+          ]
+        },
+        {
+          "bn": "সদস্য ফরম কোথায়?",
+          "tr": "shodossho forom kothay?",
+          "en": "Where is the membership form?"
+        },
+        {
+          "bn": "পাঠাগার আজ বন্ধ।",
+          "tr": "pathagar aj bondho.",
+          "en": "The library is closed today."
+        }
+      ],
+      "dialogue": {
+        "title": "Library membership form",
+        "lines": [
+          {
+            "bn": "পাঠাগার সদস্য ফরম",
+            "tr": "pathagar shodossho forom",
+            "en": "Library membership form"
+          },
+          {
+            "bn": "নাম: রাফি",
+            "tr": "nam: rafi",
+            "en": "Name: Rafi"
+          },
+          {
+            "bn": "পিতার নাম: করিম",
+            "tr": "pitar nam: korim",
+            "en": "Father's name: Karim"
+          },
+          {
+            "bn": "মাতার নাম: সালমা",
+            "tr": "matar nam: shalma",
+            "en": "Mother's name: Salma"
+          },
+          {
+            "bn": "পেশা: শিক্ষক",
+            "tr": "pesha: shikkhok",
+            "en": "Occupation: teacher"
+          },
+          {
+            "bn": "ঠিকানা: ধানমন্ডি, ঢাকা",
+            "tr": "thikana: dhanmondi, dhaka",
+            "en": "Address: Dhanmondi, Dhaka"
+          },
+          {
+            "bn": "স্বাক্ষর: রাফি",
+            "tr": "shakkhor: rafi",
+            "en": "Signature: Rafi"
+          }
+        ],
+        "questions": [
+          {
+            "question": "Whose form is this?",
+            "options": [
+              "Rafi's",
+              "Karim's",
+              "Salma's",
+              "Nadia's"
+            ],
+            "answer": 0,
+            "why": "The first field, **নাম: রাফি**, names the member. Karim and Salma are his parents."
+          },
+          {
+            "question": "What is Rafi's occupation?",
+            "options": [
+              "Student",
+              "Doctor",
+              "Teacher",
+              "Librarian"
+            ],
+            "answer": 2,
+            "why": "**পেশা: শিক্ষক** 'occupation: teacher'."
+          }
+        ]
+      }
+    },
+    {
+      "id": "r02-l02",
+      "title": "Two addresses",
+      "goal": "Read the present and permanent address blocks of a form.",
+      "grammar": [
+        "বর্তমান ঠিকানা 'present address' vs স্থায়ী ঠিকানা 'permanent address'",
+        "a Bangladeshi address runs from small to big: গ্রাম, ডাকঘর, উপজেলা, জেলা"
+      ],
+      "new": [
+        "sthayi",
+        "bortoman",
+        "dakghor",
+        "upojela",
+        "jela",
+        "shorok",
+        "shimultola"
+      ],
+      "review": [
+        "pitar",
+        "shakkhor",
+        "apnar",
+        "thikana",
+        "ki-what",
+        "amar",
+        "shilete",
+        "ar",
+        "eki",
+        "kothay"
+      ],
+      "tip": "Most forms ask for two addresses:\n\n- **বর্তমান ঠিকানা** 'present address': where you live now\n- **স্থায়ী ঠিকানা** 'permanent address': the family home, often in a **গ্রাম** 'village'\n\nA village address runs from small to big: **গ্রাম**, **ডাকঘর** 'post office', **উপজেলা** 'sub-district', **জেলা** 'district'. In a city: **বাসা** 'house', **সড়ক** 'road' (you say রাস্তা), area, city.\n\n**Conjuncts:** **স্থ** = স + থ, said *sth*: **স্থায়ী** *sthayi*. **বর্তমান** has a ref, র্ত = *rt*: *bortoman*.",
+      "sentences": [
+        {
+          "bn": "আপনার বর্তমান ঠিকানা কী?",
+          "tr": "apnar bortoman thikana ki?",
+          "en": "What is your present address?"
+        },
+        {
+          "bn": "আমার স্থায়ী ঠিকানা সিলেটে।",
+          "tr": "amar sthayi thikana shilete.",
+          "en": "My permanent address is in Sylhet."
+        },
+        {
+          "bn": "স্থায়ী ঠিকানা আর বর্তমান ঠিকানা একই।",
+          "tr": "sthayi thikana ar bortoman thikana eki.",
+          "en": "My permanent and present addresses are the same.",
+          "alt": [
+            "The permanent address and the present address are the same."
+          ]
+        },
+        {
+          "bn": "ডাকঘর কোথায়?",
+          "tr": "dakghor kothay?",
+          "en": "Where is the post office?"
+        },
+        {
+          "bn": "আমাদের জেলা সিলেট।",
+          "tr": "amader jela shilet.",
+          "en": "Our district is Sylhet."
+        },
+        {
+          "bn": "উপজেলা আর জেলা লিখতে হবে।",
+          "tr": "upojela ar jela likhte hobe.",
+          "en": "You have to write the upazila and the district.",
+          "alt": [
+            "You must write the upazila and the district."
+          ]
+        },
+        {
+          "bn": "এই সড়ক বন্ধ।",
+          "tr": "ei shorok bondho.",
+          "en": "This road is closed."
+        },
+        {
+          "bn": "বাসা বারো, সড়ক চার, ধানমন্ডি।",
+          "tr": "basha baro, shorok char, dhanmondi.",
+          "en": "House twelve, Road four, Dhanmondi."
+        }
+      ],
+      "dialogue": {
+        "title": "Address section",
+        "lines": [
+          {
+            "bn": "বর্তমান ঠিকানা",
+            "tr": "bortoman thikana",
+            "en": "Present address"
+          },
+          {
+            "bn": "বাসা বারো, সড়ক চার, ধানমন্ডি, ঢাকা",
+            "tr": "basha baro, shorok char, dhanmondi, dhaka",
+            "en": "House twelve, Road four, Dhanmondi, Dhaka"
+          },
+          {
+            "bn": "স্থায়ী ঠিকানা",
+            "tr": "sthayi thikana",
+            "en": "Permanent address"
+          },
+          {
+            "bn": "গ্রাম: শিমুলতলা",
+            "tr": "gram: shimultola",
+            "en": "Village: Shimultola"
+          },
+          {
+            "bn": "ডাকঘর: শিমুলতলা",
+            "tr": "dakghor: shimultola",
+            "en": "Post office: Shimultola"
+          },
+          {
+            "bn": "জেলা: সিলেট",
+            "tr": "jela: shilet",
+            "en": "District: Sylhet"
+          }
+        ],
+        "questions": [
+          {
+            "question": "Where does this person live now?",
+            "options": [
+              "In Shimultola",
+              "In Dhanmondi, Dhaka",
+              "In Sylhet town",
+              "At the post office"
+            ],
+            "answer": 1,
+            "why": "**বর্তমান ঠিকানা** 'present address': **ধানমন্ডি, ঢাকা**."
+          },
+          {
+            "question": "Which district is the family home in?",
+            "options": [
+              "Dhaka",
+              "Dhanmondi",
+              "Sylhet",
+              "Shimultola"
+            ],
+            "answer": 2,
+            "why": "The permanent address ends with **জেলা: সিলেট** 'district: Sylhet'."
+          }
+        ]
+      }
+    },
+    {
+      "id": "r02-l03",
+      "title": "School admission",
+      "goal": "Read a school admission form: student, class, guardian and relationship.",
+      "grammar": [
+        "field labels with -এর: শিক্ষার্থীর নাম, অভিভাবকের নাম",
+        "formal word ↔ everyday word: বিদ্যালয় / স্কুল, শ্রেণি / ক্লাস"
+      ],
+      "new": [
+        "bhorti",
+        "biddaloy",
+        "shreni",
+        "shikkharthir",
+        "obhibhaboker",
+        "shomporko",
+        "abedon"
+      ],
+      "review": [
+        "bortoman",
+        "jela",
+        "kothay",
+        "amar",
+        "meye",
+        "ei",
+        "bochhor",
+        "hobe",
+        "nam",
+        "likhte"
+      ],
+      "tip": "School forms have their own formal words:\n\n- **বিদ্যালয়** 'school' (you say স্কুল)\n- **শ্রেণি** 'class, grade' (you say ক্লাস)\n- **ভর্তি** 'admission' (also everyday: ভর্তি হবে 'will be admitted')\n- **অভিভাবকের নাম** 'guardian's name': the parent or relative who signs for the child\n\nThe ending **-এর** 'of' makes field labels: **শিক্ষার্থীর নাম** 'student's name'.\n\n**Conjuncts:** in **বিদ্যালয়** the য-ফলা doubles the দ: *biddaloy*. **শ্র** = শ + র-ফলা: **শ্রেণি** *shreni*.",
+      "sentences": [
+        {
+          "bn": "ভর্তি ফরম কোথায়?",
+          "tr": "bhorti forom kothay?",
+          "en": "Where is the admission form?"
+        },
+        {
+          "bn": "আমার মেয়ে এই বছর ভর্তি হবে।",
+          "tr": "amar meye ei bochhor bhorti hobe.",
+          "en": "My daughter will be admitted this year.",
+          "alt": [
+            "My daughter will join this year."
+          ]
+        },
+        {
+          "bn": "শিক্ষার্থীর নাম লিখতে হবে।",
+          "tr": "shikkharthir nam likhte hobe.",
+          "en": "You have to write the student's name."
+        },
+        {
+          "bn": "অভিভাবকের নাম কী?",
+          "tr": "obhibhaboker nam ki?",
+          "en": "What is the guardian's name?"
+        },
+        {
+          "bn": "শিক্ষার্থীর সাথে আপনার সম্পর্ক কী?",
+          "tr": "shikkharthir shathe apnar shomporko ki?",
+          "en": "What is your relationship to the student?",
+          "alt": [
+            "How are you related to the student?"
+          ]
+        },
+        {
+          "bn": "শ্রেণি: ছয়।",
+          "tr": "shreni: chhoy.",
+          "en": "Class: six.",
+          "alt": [
+            "Grade: six."
+          ]
+        },
+        {
+          "bn": "এটা একটা ভালো বিদ্যালয়।",
+          "tr": "eta ekta bhalo biddaloy.",
+          "en": "This is a good school."
+        },
+        {
+          "bn": "আবেদন ফরম এখানে।",
+          "tr": "abedon forom ekhane.",
+          "en": "The application form is here."
+        }
+      ],
+      "dialogue": {
+        "title": "School admission form",
+        "lines": [
+          {
+            "bn": "বিদ্যালয় ভর্তি ফরম",
+            "tr": "biddaloy bhorti forom",
+            "en": "School admission form"
+          },
+          {
+            "bn": "শিক্ষার্থীর নাম: নাদিয়া",
+            "tr": "shikkharthir nam: nadiya",
+            "en": "Student's name: Nadia"
+          },
+          {
+            "bn": "শ্রেণি: ছয়",
+            "tr": "shreni: chhoy",
+            "en": "Class: six"
+          },
+          {
+            "bn": "পিতার নাম: করিম",
+            "tr": "pitar nam: korim",
+            "en": "Father's name: Karim"
+          },
+          {
+            "bn": "অভিভাবকের নাম: সালমা",
+            "tr": "obhibhaboker nam: shalma",
+            "en": "Guardian's name: Salma"
+          },
+          {
+            "bn": "শিক্ষার্থীর সাথে সম্পর্ক: মা",
+            "tr": "shikkharthir shathe shomporko: ma",
+            "en": "Relationship to the student: mother"
+          },
+          {
+            "bn": "অভিভাবকের স্বাক্ষর: সালমা",
+            "tr": "obhibhaboker shakkhor: shalma",
+            "en": "Guardian's signature: Salma"
+          }
+        ],
+        "questions": [
+          {
+            "question": "Which class is this form for?",
+            "options": [
+              "Class two",
+              "Class six",
+              "Class twelve",
+              "Class one"
+            ],
+            "answer": 1,
+            "why": "**শ্রেণি: ছয়** 'class: six'."
+          },
+          {
+            "question": "Who is the guardian?",
+            "options": [
+              "Nadia's father",
+              "Nadia herself",
+              "Nadia's teacher",
+              "Nadia's mother"
+            ],
+            "answer": 3,
+            "why": "**অভিভাবকের নাম: সালমা** and **সম্পর্ক: মা** 'relationship: mother'."
+          }
+        ]
+      }
+    },
+    {
+      "id": "r02-l04",
+      "title": "SIM registration",
+      "goal": "Read a SIM registration slip: ID card, sex, nationality and marital status.",
+      "grammar": [
+        "-ীয় makes adjectives: জাতি → জাতীয় 'national'; -তা makes nouns: জাতীয়তা 'nationality'",
+        "অ- 'not': বিবাহিত → অবিবাহিত"
+      ],
+      "new": [
+        "nibondhon",
+        "jatiyo",
+        "porichoypotro",
+        "grahoker",
+        "jatiyota",
+        "lingo",
+        "nari",
+        "boibahik",
+        "obostha",
+        "bibahito",
+        "obibahito"
+      ],
+      "review": [
+        "biddaloy",
+        "shomporko",
+        "amar",
+        "achhe",
+        "shim",
+        "kothay",
+        "hoy",
+        "nam",
+        "ki-what",
+        "bangladeshi"
+      ],
+      "tip": "A SIM card in Bangladesh is registered (**নিবন্ধন**) with a **জাতীয় পরিচয়পত্র** 'national identity card'. The slip asks for:\n\n- **লিঙ্গ** 'sex': **পুরুষ** 'male' or **নারী** 'female' (you say মহিলা)\n- **জাতীয়তা** 'nationality': **বাংলাদেশি**\n- **বৈবাহিক অবস্থা** 'marital status': **বিবাহিত** 'married' or **অবিবাহিত** 'unmarried'\n\n**অ-** in front means 'not': **অবিবাহিত** = not married.\n\n**Spelling:** **জাতীয়** ends in **-ীয়** with a long ী; add **-তা** for the noun **জাতীয়তা**. **পরিচয়পত্র** ends in **ত্র** = ত + র-ফলা: *potro*.",
+      "sentences": [
+        {
+          "bn": "আমার জাতীয় পরিচয়পত্র আছে।",
+          "tr": "amar jatiyo porichoypotro achhe.",
+          "en": "I have a national ID card.",
+          "alt": [
+            "I have a national identity card."
+          ]
+        },
+        {
+          "bn": "সিম নিবন্ধন কোথায় হয়?",
+          "tr": "shim nibondhon kothay hoy?",
+          "en": "Where are SIMs registered?",
+          "alt": [
+            "Where do you register a SIM?"
+          ]
+        },
+        {
+          "bn": "গ্রাহকের নাম কী?",
+          "tr": "grahoker nam ki?",
+          "en": "What is the customer's name?"
+        },
+        {
+          "bn": "জাতীয়তা: বাংলাদেশি।",
+          "tr": "jatiyota: bangladeshi.",
+          "en": "Nationality: Bangladeshi."
+        },
+        {
+          "bn": "লিঙ্গ: নারী।",
+          "tr": "lingo: nari.",
+          "en": "Sex: female."
+        },
+        {
+          "bn": "বৈবাহিক অবস্থা: অবিবাহিত।",
+          "tr": "boibahik obostha: obibahito.",
+          "en": "Marital status: unmarried.",
+          "alt": [
+            "Marital status: single."
+          ]
+        },
+        {
+          "bn": "আমার ভাই বিবাহিত।",
+          "tr": "amar bhai bibahito.",
+          "en": "My brother is married."
+        },
+        {
+          "bn": "আপনার বৈবাহিক অবস্থা কী?",
+          "tr": "apnar boibahik obostha ki?",
+          "en": "What is your marital status?"
+        }
+      ],
+      "dialogue": {
+        "title": "SIM registration slip",
+        "lines": [
+          {
+            "bn": "সিম নিবন্ধন",
+            "tr": "shim nibondhon",
+            "en": "SIM registration"
+          },
+          {
+            "bn": "গ্রাহকের নাম: নাদিয়া",
+            "tr": "grahoker nam: nadiya",
+            "en": "Customer's name: Nadia"
+          },
+          {
+            "bn": "লিঙ্গ: নারী",
+            "tr": "lingo: nari",
+            "en": "Sex: female"
+          },
+          {
+            "bn": "জাতীয়তা: বাংলাদেশি",
+            "tr": "jatiyota: bangladeshi",
+            "en": "Nationality: Bangladeshi"
+          },
+          {
+            "bn": "বৈবাহিক অবস্থা: বিবাহিত",
+            "tr": "boibahik obostha: bibahito",
+            "en": "Marital status: married"
+          },
+          {
+            "bn": "পেশা: ডাক্তার",
+            "tr": "pesha: daktar",
+            "en": "Occupation: doctor"
+          },
+          {
+            "bn": "গ্রাহকের স্বাক্ষর: নাদিয়া",
+            "tr": "grahoker shakkhor: nadiya",
+            "en": "Customer's signature: Nadia"
+          }
+        ],
+        "questions": [
+          {
+            "question": "What is this slip for?",
+            "options": [
+              "Opening a bank account",
+              "Registering a SIM",
+              "Joining a library",
+              "Booking a hotel room"
+            ],
+            "answer": 1,
+            "why": "The heading **সিম নিবন্ধন** means 'SIM registration'."
+          },
+          {
+            "question": "Is Nadia married?",
+            "options": [
+              "Yes, she is married",
+              "No, she is single",
+              "The slip does not say",
+              "Her husband filled it in"
+            ],
+            "answer": 0,
+            "why": "**বৈবাহিক অবস্থা: বিবাহিত** 'marital status: married'."
+          }
+        ]
+      }
+    },
+    {
+      "id": "r02-l05",
+      "title": "Hotel check-in",
+      "goal": "Read a hotel registration card: guest, arrival, departure, room and purpose of travel.",
+      "grammar": [
+        "আগমন 'arrival' ↔ প্রস্থান 'departure'",
+        "সংখ্যা 'number (how many)' vs নম্বর 'number (label)'"
+      ],
+      "new": [
+        "otithir",
+        "agomon",
+        "kokkho",
+        "bhromoner",
+        "uddeshsho",
+        "shongkhya"
+      ],
+      "review": [
+        "nibondhon",
+        "bibahito",
+        "nam",
+        "ki-what",
+        "shukrobar",
+        "rate",
+        "prosthan",
+        "robibar",
+        "shokale",
+        "apnar"
+      ],
+      "tip": "A hotel registration card pairs **আগমন** 'arrival' with **প্রস্থান** 'departure' (you met it on exit signs). It also asks for:\n\n- **কক্ষ নম্বর** 'room number' (you say রুম)\n- **অতিথির সংখ্যা** 'number of guests': **সংখ্যা** is a count, **নম্বর** a label\n- **ভ্রমণের উদ্দেশ্য** 'purpose of travel'\n\n**Conjuncts:** **ক্ষ** in **কক্ষ** is said *kkh*: *kokkho*. **উদ্দেশ্য** has a double দ (দ্দ) and a য-ফলা that doubles the শ: *uddeshsho*. **ভ্র** = ভ + র-ফলা: **ভ্রমণের** *bhromoner*; ণ is said like ন.",
+      "sentences": [
+        {
+          "bn": "অতিথির নাম কী?",
+          "tr": "otithir nam ki?",
+          "en": "What is the guest's name?"
+        },
+        {
+          "bn": "আগমন: শুক্রবার রাতে।",
+          "tr": "agomon: shukrobar rate.",
+          "en": "Arrival: Friday night."
+        },
+        {
+          "bn": "প্রস্থান: রবিবার সকালে।",
+          "tr": "prosthan: robibar shokale.",
+          "en": "Departure: Sunday morning."
+        },
+        {
+          "bn": "আপনার কক্ষ নম্বর বারো।",
+          "tr": "apnar kokkho nombor baro.",
+          "en": "Your room number is twelve."
+        },
+        {
+          "bn": "অতিথির সংখ্যা: দুই।",
+          "tr": "otithir shongkhya: dui.",
+          "en": "Number of guests: two."
+        },
+        {
+          "bn": "ভ্রমণের উদ্দেশ্য কী?",
+          "tr": "bhromoner uddeshsho ki?",
+          "en": "What is the purpose of your trip?",
+          "alt": [
+            "What is the purpose of travel?"
+          ]
+        },
+        {
+          "bn": "ভ্রমণের উদ্দেশ্য: অফিসের কাজ।",
+          "tr": "bhromoner uddeshsho: ofiser kaj.",
+          "en": "Purpose of travel: work.",
+          "alt": [
+            "Purpose of travel: office work."
+          ]
+        },
+        {
+          "bn": "আমার কক্ষ উপরে।",
+          "tr": "amar kokkho upore.",
+          "en": "My room is upstairs."
+        }
+      ],
+      "dialogue": {
+        "title": "Hotel registration card",
+        "lines": [
+          {
+            "bn": "হোটেল নিবন্ধন কার্ড",
+            "tr": "hotel nibondhon kard",
+            "en": "Hotel registration card"
+          },
+          {
+            "bn": "অতিথির নাম: রাফি",
+            "tr": "otithir nam: rafi",
+            "en": "Guest's name: Rafi"
+          },
+          {
+            "bn": "জাতীয়তা: বাংলাদেশি",
+            "tr": "jatiyota: bangladeshi",
+            "en": "Nationality: Bangladeshi"
+          },
+          {
+            "bn": "আগমন: শুক্রবার রাতে",
+            "tr": "agomon: shukrobar rate",
+            "en": "Arrival: Friday night"
+          },
+          {
+            "bn": "প্রস্থান: রবিবার সকালে",
+            "tr": "prosthan: robibar shokale",
+            "en": "Departure: Sunday morning"
+          },
+          {
+            "bn": "অতিথির সংখ্যা: দুই",
+            "tr": "otithir shongkhya: dui",
+            "en": "Number of guests: two"
+          },
+          {
+            "bn": "কক্ষ নম্বর: বারো",
+            "tr": "kokkho nombor: baro",
+            "en": "Room number: twelve"
+          },
+          {
+            "bn": "ভ্রমণের উদ্দেশ্য: ছুটি",
+            "tr": "bhromoner uddeshsho: chhuti",
+            "en": "Purpose of travel: holiday"
+          }
+        ],
+        "questions": [
+          {
+            "question": "When does the guest leave?",
+            "options": [
+              "Friday night",
+              "Sunday morning",
+              "Saturday night",
+              "Sunday night"
+            ],
+            "answer": 1,
+            "why": "**প্রস্থান** 'departure': **রবিবার সকালে** 'Sunday morning'."
+          },
+          {
+            "question": "Why is Rafi travelling?",
+            "options": [
+              "For work",
+              "For school",
+              "For a holiday",
+              "For a wedding"
+            ],
+            "answer": 2,
+            "why": "**ভ্রমণের উদ্দেশ্য: ছুটি** 'purpose of travel: holiday'."
+          }
+        ]
+      }
+    },
+    {
+      "id": "r02-l06",
+      "title": "Reading the instructions",
+      "goal": "Read the instructions at the top of a form and follow them.",
+      "grammar": [
+        "written -উন commands: লিখুন, দিন, করুন",
+        "উপরে উল্লিখিত 'mentioned above'; নিচের 'below'; ইত্যাদি closes a list"
+      ],
+      "new": [
+        "likhun",
+        "sposhto",
+        "okkhore",
+        "shothik",
+        "tottho",
+        "projojjo",
+        "ullikhito",
+        "ittadi",
+        "puron"
+      ],
+      "review": [
+        "kokkho",
+        "uddeshsho",
+        "din-day",
+        "ghore",
+        "tik",
+        "nicher",
+        "korun",
+        "upore",
+        "nam",
+        "thikana"
+      ],
+      "tip": "Every form starts with a few instructions:\n\n- **স্পষ্ট অক্ষরে লিখুন** 'write in clear letters'\n- **সঠিক তথ্য দিন** 'give correct information' (you say ঠিক)\n- **প্রযোজ্য ঘরে টিক দিন** 'tick the box that applies'\n- **ইত্যাদি** 'etc.' closes a list\n- **উপরে উল্লিখিত** 'mentioned above'\n\n**লিখুন** 'please write' has the written -উন ending, like **করুন** and **রাখুন**.\n\n**Conjuncts:** the য-ফলা doubles the letter before it: **ইত্যাদি** *ittadi*, **তথ্য** *tottho*, **প্রযোজ্য** *projojjo*. **ল্ল** in **উল্লিখিত** is a double l.",
+      "sentences": [
+        {
+          "bn": "স্পষ্ট অক্ষরে লিখুন।",
+          "tr": "sposhto okkhore likhun.",
+          "en": "Write in clear letters.",
+          "alt": [
+            "Please write clearly."
+          ]
+        },
+        {
+          "bn": "সঠিক তথ্য দিন।",
+          "tr": "shothik tottho din.",
+          "en": "Give correct information."
+        },
+        {
+          "bn": "প্রযোজ্য ঘরে টিক দিন।",
+          "tr": "projojjo ghore tik din.",
+          "en": "Tick the box that applies.",
+          "alt": [
+            "Tick where applicable."
+          ]
+        },
+        {
+          "bn": "নিচের ঘরে স্বাক্ষর করুন।",
+          "tr": "nicher ghore shakkhor korun.",
+          "en": "Sign in the box below."
+        },
+        {
+          "bn": "উপরে উল্লিখিত তথ্য সঠিক।",
+          "tr": "upore ullikhito tottho shothik.",
+          "en": "The information mentioned above is correct.",
+          "alt": [
+            "The information above is correct."
+          ]
+        },
+        {
+          "bn": "নাম, ঠিকানা, পেশা ইত্যাদি লিখুন।",
+          "tr": "nam, thikana, pesha ittadi likhun.",
+          "en": "Write your name, address, occupation and so on.",
+          "alt": [
+            "Write name, address, occupation etc."
+          ]
+        },
+        {
+          "bn": "ফরম পূরণ করুন।",
+          "tr": "forom puron korun.",
+          "en": "Fill in the form.",
+          "alt": [
+            "Please fill in the form."
+          ]
+        },
+        {
+          "bn": "এই ফরম পূরণ করতে পারবেন?",
+          "tr": "ei forom puron korte parben?",
+          "en": "Can you fill in this form?"
+        }
+      ],
+      "dialogue": {
+        "title": "How to fill in the form",
+        "lines": [
+          {
+            "bn": "স্পষ্ট অক্ষরে লিখুন।",
+            "tr": "sposhto okkhore likhun.",
+            "en": "Write in clear letters."
+          },
+          {
+            "bn": "নাম, ঠিকানা, পেশা ইত্যাদি সঠিক তথ্য দিন।",
+            "tr": "nam, thikana, pesha ittadi shothik tottho din.",
+            "en": "Give correct details: name, address, occupation and so on."
+          },
+          {
+            "bn": "প্রযোজ্য ঘরে টিক দিন।",
+            "tr": "projojjo ghore tik din.",
+            "en": "Tick the box that applies."
+          },
+          {
+            "bn": "নিচের ঘরে স্বাক্ষর করুন।",
+            "tr": "nicher ghore shakkhor korun.",
+            "en": "Sign in the box below."
+          },
+          {
+            "bn": "উপরে উল্লিখিত তথ্য সঠিক না হলে ফরম বাতিল হবে।",
+            "tr": "upore ullikhito tottho shothik na hole forom batil hobe.",
+            "en": "If the information above is not correct, the form will be rejected."
+          }
+        ],
+        "questions": [
+          {
+            "question": "What must you do in the box below?",
+            "options": [
+              "Write your address",
+              "Tick it",
+              "Sign",
+              "Leave it empty"
+            ],
+            "answer": 2,
+            "why": "**নিচের ঘরে স্বাক্ষর করুন** 'sign in the box below'."
+          },
+          {
+            "question": "What happens if the information is wrong?",
+            "options": [
+              "The form is rejected",
+              "You pay a fine",
+              "You get a new form",
+              "Nothing"
+            ],
+            "answer": 0,
+            "why": "**সঠিক না হলে ফরম বাতিল হবে** 'if not correct, the form will be cancelled'."
+          }
+        ]
+      }
+    },
+    {
+      "id": "r02-l07",
+      "title": "Attachments and declaration",
+      "goal": "Read the end of an application: attachments, the declaration and the applicant's signature.",
+      "grammar": [
+        "সংযুক্তি 'attachments' (noun) vs সংযুক্ত 'attached'",
+        "the declaration formula: আমি ঘোষণা করছি যে … সত্য"
+      ],
+      "new": [
+        "abedonkari",
+        "abedonkarir",
+        "shongjukti",
+        "shongjukto",
+        "shottayito",
+        "ghoshona",
+        "shotto",
+        "joma"
+      ],
+      "review": [
+        "tottho",
+        "likhun",
+        "nam",
+        "ki-what",
+        "nije",
+        "ashben",
+        "dui",
+        "kopi",
+        "chhobi",
+        "korun"
+      ],
+      "tip": "An **আবেদন** 'application' ends with three things:\n\n- **সংযুক্তি** 'attachments': what you send with it, such as **সত্যায়িত** 'attested' copies, signed as true by an officer\n- a **ঘোষণা** 'declaration': **উপরে উল্লিখিত সব তথ্য সত্য** 'all the information above is true' (you say সত্যি)\n- **আবেদনকারীর স্বাক্ষর** 'the applicant's signature'\n\nThen you **জমা দিন** 'hand it in'.\n\n**Conjuncts:** **ক্ত** = ক + ত: **সংযুক্ত** *shongjukto*. The য-ফলা doubles the t in **সত্য** *shotto* and **সত্যায়িত** *shottayito*.",
+      "sentences": [
+        {
+          "bn": "আবেদনকারীর নাম কী?",
+          "tr": "abedonkarir nam ki?",
+          "en": "What is the applicant's name?"
+        },
+        {
+          "bn": "আবেদনকারী নিজে আসবেন।",
+          "tr": "abedonkari nije ashben.",
+          "en": "The applicant must come in person.",
+          "alt": [
+            "The applicant will come in person."
+          ]
+        },
+        {
+          "bn": "দুই কপি ছবি সংযুক্ত করুন।",
+          "tr": "dui kopi chhobi shongjukto korun.",
+          "en": "Attach two copies of your photo.",
+          "alt": [
+            "Attach two photos."
+          ]
+        },
+        {
+          "bn": "সংযুক্তি: দুই কপি ছবি।",
+          "tr": "shongjukti: dui kopi chhobi.",
+          "en": "Attachments: two photos.",
+          "alt": [
+            "Attachments: two copies of a photo."
+          ]
+        },
+        {
+          "bn": "সব কপি সত্যায়িত হতে হবে।",
+          "tr": "shob kopi shottayito hote hobe.",
+          "en": "All copies must be attested."
+        },
+        {
+          "bn": "আমি ঘোষণা করছি যে উপরে উল্লিখিত সব তথ্য সত্য।",
+          "tr": "ami ghoshona korchhi je upore ullikhito shob tottho shotto.",
+          "en": "I declare that all the information above is true."
+        },
+        {
+          "bn": "ফরম পূরণ করে অফিসে জমা দিন।",
+          "tr": "forom puron kore ofise joma din.",
+          "en": "Fill in the form and hand it in at the office.",
+          "alt": [
+            "Fill in the form and submit it at the office."
+          ]
+        },
+        {
+          "bn": "আবেদন কবে জমা দেবেন?",
+          "tr": "abedon kobe joma deben?",
+          "en": "When will you submit the application?"
+        }
+      ],
+      "dialogue": {
+        "title": "End of the application",
+        "lines": [
+          {
+            "bn": "সংযুক্তি: দুই কপি ছবি, জাতীয় পরিচয়পত্র।",
+            "tr": "shongjukti: dui kopi chhobi, jatiyo porichoypotro.",
+            "en": "Attachments: two photos, national ID card."
+          },
+          {
+            "bn": "সব কপি সত্যায়িত হতে হবে।",
+            "tr": "shob kopi shottayito hote hobe.",
+            "en": "All copies must be attested."
+          },
+          {
+            "bn": "ঘোষণা",
+            "tr": "ghoshona",
+            "en": "Declaration"
+          },
+          {
+            "bn": "আমি ঘোষণা করছি যে উপরে উল্লিখিত সব তথ্য সত্য।",
+            "tr": "ami ghoshona korchhi je upore ullikhito shob tottho shotto.",
+            "en": "I declare that all the information above is true."
+          },
+          {
+            "bn": "আবেদনকারীর স্বাক্ষর: নাদিয়া",
+            "tr": "abedonkarir shakkhor: nadiya",
+            "en": "Applicant's signature: Nadia"
+          },
+          {
+            "bn": "ফরম পূরণ করে অফিসে জমা দিন।",
+            "tr": "forom puron kore ofise joma din.",
+            "en": "Fill in the form and hand it in at the office."
+          }
+        ],
+        "questions": [
+          {
+            "question": "What must be sent with the form?",
+            "options": [
+              "Only one photo",
+              "A letter from a school",
+              "Two photos and the national ID card",
+              "Nothing"
+            ],
+            "answer": 2,
+            "why": "**সংযুক্তি: দুই কপি ছবি, জাতীয় পরিচয়পত্র**."
+          },
+          {
+            "question": "Who signs the declaration?",
+            "options": [
+              "The applicant",
+              "An officer",
+              "A guardian",
+              "The hotel"
+            ],
+            "answer": 0,
+            "why": "**আবেদনকারীর স্বাক্ষর** 'the applicant's signature'."
+          }
+        ]
+      }
+    },
+    {
+      "id": "r02-r01",
+      "kind": "review",
+      "title": "Review: read it again",
+      "goal": "Reread three forms, three times each, and recall every R2 word.",
+      "grammar": [
+        "repeated reading: the same form three times, a little faster each time"
+      ],
+      "new": [],
+      "review": [
+        "forom",
+        "pathagar",
+        "shodossho",
+        "pitar",
+        "matar",
+        "jonmo",
+        "tarikh",
+        "pesha",
+        "shakkhor",
+        "sthayi",
+        "bortoman",
+        "dakghor",
+        "upojela",
+        "jela",
+        "shorok",
+        "bhorti",
+        "biddaloy",
+        "shreni",
+        "shikkharthir",
+        "obhibhaboker",
+        "shomporko",
+        "abedon",
+        "nibondhon",
+        "jatiyo",
+        "porichoypotro",
+        "grahoker",
+        "jatiyota",
+        "lingo",
+        "nari",
+        "boibahik",
+        "obostha",
+        "bibahito",
+        "obibahito",
+        "otithir",
+        "agomon",
+        "kokkho",
+        "bhromoner",
+        "uddeshsho",
+        "shongkhya",
+        "likhun",
+        "sposhto",
+        "okkhore",
+        "shothik",
+        "tottho",
+        "projojjo",
+        "ullikhito",
+        "ittadi",
+        "puron",
+        "abedonkari",
+        "abedonkarir",
+        "shongjukti",
+        "shongjukto",
+        "shottayito",
+        "ghoshona",
+        "shotto",
+        "joma"
+      ],
+      "tip": "**Read it again.** Each form in this review comes back three times. Read it aloud with the audio first, then on your own, then silently and faster.\n\nKeep the pairs in mind: on forms, **পিতার** (বাবার), **মাতার** (মায়ের), **বিদ্যালয়** (স্কুল), **শ্রেণি** (ক্লাস), **কক্ষ** (রুম), **সঠিক** (ঠিক), **সত্য** (সত্যি).",
+      "sentences": [
+        {
+          "bn": "বৈবাহিক অবস্থা: অবিবাহিত।",
+          "tr": "boibahik obostha: obibahito.",
+          "en": "Marital status: unmarried."
+        },
+        {
+          "bn": "এখানে স্বাক্ষর করুন।",
+          "tr": "ekhane shakkhor korun.",
+          "en": "Sign here."
+        },
+        {
+          "bn": "আপনার জন্ম তারিখ কত?",
+          "tr": "apnar jonmo tarikh koto?",
+          "en": "What is your date of birth?"
+        },
+        {
+          "bn": "আপনার স্থায়ী ঠিকানা কী?",
+          "tr": "apnar sthayi thikana ki?",
+          "en": "What is your permanent address?"
+        },
+        {
+          "bn": "দুই কপি ছবি সংযুক্ত করুন।",
+          "tr": "dui kopi chhobi shongjukto korun.",
+          "en": "Attach two copies of your photo."
+        },
+        {
+          "bn": "এটা একটা ভালো বিদ্যালয়।",
+          "tr": "eta ekta bhalo biddaloy.",
+          "en": "This is a good school."
+        }
+      ]
+    },
+    {
+      "id": "r02-c01",
+      "kind": "checkpoint",
+      "title": "Checkpoint: Forms",
+      "goal": "Read an unseen application form, then fill in a form from what someone tells you. Pass: at least 80% right.",
+      "grammar": [],
+      "new": [],
+      "review": [
+        "forom",
+        "pathagar",
+        "shodossho",
+        "pitar",
+        "matar",
+        "jonmo",
+        "tarikh",
+        "pesha",
+        "shakkhor",
+        "sthayi",
+        "bortoman",
+        "dakghor",
+        "upojela",
+        "jela",
+        "shorok",
+        "bhorti",
+        "biddaloy",
+        "shreni",
+        "shikkharthir",
+        "obhibhaboker",
+        "shomporko",
+        "abedon",
+        "nibondhon",
+        "jatiyo",
+        "porichoypotro",
+        "grahoker",
+        "jatiyota",
+        "lingo",
+        "nari",
+        "boibahik",
+        "obostha",
+        "bibahito",
+        "obibahito",
+        "otithir",
+        "agomon",
+        "kokkho",
+        "bhromoner",
+        "uddeshsho",
+        "shongkhya",
+        "likhun",
+        "sposhto",
+        "okkhore",
+        "shothik",
+        "tottho",
+        "projojjo",
+        "ullikhito",
+        "ittadi",
+        "puron",
+        "abedonkari",
+        "abedonkarir",
+        "shongjukti",
+        "shongjukto",
+        "shottayito",
+        "ghoshona",
+        "shotto",
+        "joma"
+      ],
+      "tip": "**Checkpoint.** An application form you have not seen before, then a short self-introduction: use it to fill in a form. Read the form once, at your normal speed, then answer.",
+      "sentences": [
+        {
+          "bn": "প্রযোজ্য ঘরে টিক দিন।",
+          "tr": "projojjo ghore tik din.",
+          "en": "Tick the box that applies."
+        },
+        {
+          "bn": "জাতীয়তা: বাংলাদেশি।",
+          "tr": "jatiyota: bangladeshi.",
+          "en": "Nationality: Bangladeshi."
+        },
+        {
+          "bn": "ফরম পূরণ করে অফিসে জমা দিন।",
+          "tr": "forom puron kore ofise joma din.",
+          "en": "Fill in the form and hand it in at the office."
+        },
+        {
+          "bn": "অতিথির সংখ্যা কত?",
+          "tr": "otithir shongkhya koto?",
+          "en": "How many guests are there?"
+        },
+        {
+          "bn": "এখানে স্বাক্ষর করুন।",
+          "tr": "ekhane shakkhor korun.",
+          "en": "Sign here."
+        },
+        {
+          "bn": "স্পষ্ট অক্ষরে সঠিক তথ্য লিখুন।",
+          "tr": "sposhto okkhore shothik tottho likhun.",
+          "en": "Write correct information in clear letters."
+        }
+      ],
+      "dialogue": {
+        "title": "Application form",
+        "lines": [
+          {
+            "bn": "আবেদন ফরম",
+            "tr": "abedon forom",
+            "en": "Application form"
+          },
+          {
+            "bn": "আবেদনকারীর নাম: নাদিয়া",
+            "tr": "abedonkarir nam: nadiya",
+            "en": "Applicant's name: Nadia"
+          },
+          {
+            "bn": "পিতার নাম: করিম, মাতার নাম: সালমা",
+            "tr": "pitar nam: korim, matar nam: shalma",
+            "en": "Father's name: Karim, mother's name: Salma"
+          },
+          {
+            "bn": "বর্তমান ঠিকানা: বাসা চার, সড়ক বারো, ধানমন্ডি, ঢাকা",
+            "tr": "bortoman thikana: basha char, shorok baro, dhanmondi, dhaka",
+            "en": "Present address: House four, Road twelve, Dhanmondi, Dhaka"
+          },
+          {
+            "bn": "স্থায়ী ঠিকানা: একই",
+            "tr": "sthayi thikana: eki",
+            "en": "Permanent address: the same"
+          },
+          {
+            "bn": "জাতীয়তা: বাংলাদেশি, লিঙ্গ: নারী, বৈবাহিক অবস্থা: অবিবাহিত",
+            "tr": "jatiyota: bangladeshi, lingo: nari, boibahik obostha: obibahito",
+            "en": "Nationality: Bangladeshi, sex: female, marital status: unmarried"
+          },
+          {
+            "bn": "পেশা: শিক্ষক",
+            "tr": "pesha: shikkhok",
+            "en": "Occupation: teacher"
+          },
+          {
+            "bn": "সংযুক্তি: জাতীয় পরিচয়পত্র, দুই কপি ছবি",
+            "tr": "shongjukti: jatiyo porichoypotro, dui kopi chhobi",
+            "en": "Attachments: national ID card, two photos"
+          }
+        ],
+        "questions": [
+          {
+            "question": "Is Nadia's permanent address different from her present one?",
+            "options": [
+              "No, it is the same",
+              "Yes, it is in Sylhet",
+              "Yes, it is in Shimultola",
+              "The form does not say"
+            ],
+            "answer": 0
+          },
+          {
+            "question": "What did she attach?",
+            "options": [
+              "Two attested copies",
+              "Her national ID card and two photos",
+              "A school certificate",
+              "Nothing"
+            ],
+            "answer": 1
+          }
+        ]
+      }
+    }
+  ]
+}
