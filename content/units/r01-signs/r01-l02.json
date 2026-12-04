@@ -383,18 +383,17 @@
     },
     {
       "id": "r01",
-      "type": "select_translation",
-      "prompt": {
-        "bn": "থাকবেন",
-        "tr": "thakben",
-        "en": "you / he, she (polite) will stay"
+      "type": "listen_select",
+      "audio": {
+        "bn": "বারোটা",
+        "tr": "barota",
+        "en": "twelve (o'clock)"
       },
-      "direction": "en_to_bn",
       "options": [
-        "থাকবেন",
-        "দিতে",
-        "করছি",
-        "করলেন"
+        "বারোটা",
+        "একটা",
+        "পাঁচ",
+        "চল্লিশ"
       ],
       "answer": 0,
       "recycle": true
@@ -403,33 +402,35 @@
       "id": "r02",
       "type": "fill_blank",
       "sentence": {
-        "bn": "পৌনে দশটা বাজে।",
-        "tr": "poune doshta baje.",
-        "en": "It's quarter to ten."
+        "bn": "এটা নাও।",
+        "tr": "eta nao.",
+        "en": "Take this."
       },
-      "blank": "দশটা",
-      "accepted": [
-        "দশটা",
-        "doshta"
+      "blank": "নাও",
+      "options": [
+        "হয়েছি",
+        "পাঠাও",
+        "নাও",
+        "নই"
       ],
+      "answer": 2,
       "recycle": true
     },
     {
       "id": "r03",
-      "type": "select_translation",
-      "prompt": {
-        "bn": "দেখো",
-        "tr": "dekho",
-        "en": "look (familiar)"
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "আমি আর আমার বোন দেখতে প্রায় একই রকম।",
+        "tr": "ami ar amar bon dekhte pray eki rokom.",
+        "en": "My sister and I look almost the same."
       },
-      "direction": "bn_to_en",
       "options": [
-        "you (polite) / he, she (polite) have said",
-        "send (familiar)",
-        "am not",
-        "look (familiar)"
+        "She will be at home tomorrow.",
+        "Do you drink tea?",
+        "My sister and I look almost the same.",
+        "Everything is cheap at the market."
       ],
-      "answer": 3,
+      "answer": 2,
       "recycle": true
     },
     {
@@ -437,24 +438,24 @@
       "type": "match_pairs",
       "pairs": [
         {
+          "bn": "এসেছেন",
+          "tr": "eshechhen",
+          "en": "(you, polite) have come"
+        },
+        {
+          "bn": "খেয়েছি",
+          "tr": "kheyechhi",
+          "en": "I have eaten"
+        },
+        {
+          "bn": "যদি",
+          "tr": "jodi",
+          "en": "if"
+        },
+        {
           "bn": "ষোলো",
           "tr": "sholo",
           "en": "sixteen"
-        },
-        {
-          "bn": "পাঁচ",
-          "tr": "pa~ch",
-          "en": "five"
-        },
-        {
-          "bn": "জানাব",
-          "tr": "janabo",
-          "en": "I will let (you) know"
-        },
-        {
-          "bn": "থাকতে",
-          "tr": "thakte",
-          "en": "to stay"
         }
       ],
       "recycle": true
@@ -469,19 +470,19 @@
           "en": "his/her"
         },
         {
-          "bn": "খেয়েছি",
-          "tr": "kheyechhi",
-          "en": "I have eaten"
-        },
-        {
           "bn": "এসেছে",
           "tr": "eshechhe",
           "en": "has come"
         },
         {
-          "bn": "পাঁচটা",
-          "tr": "pa~chta",
-          "en": "five (o'clock)"
+          "bn": "দশটা",
+          "tr": "doshta",
+          "en": "ten (o'clock)"
+        },
+        {
+          "bn": "বলো",
+          "tr": "bolo",
+          "en": "say (familiar)"
         }
       ],
       "recycle": true

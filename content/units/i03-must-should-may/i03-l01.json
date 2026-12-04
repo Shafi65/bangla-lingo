@@ -1,0 +1,617 @@
+{
+  "id": "i03-l01",
+  "unit": "i03-must-should-may",
+  "title": "I have to (review)",
+  "status": "draft",
+  "tip": "**Have to** in Bengali: the person takes **-কে** and the verb is an infinitive in **-তে**: **আমাকে যেতে হবে** 'I have to go'. Never *আমি যেতে হবে.\n\nThe last word sets the time:\n- **হবে**: must, will have to (**আজ কাপড় ধুতে হবে**)\n- **হয়**: have to, as a habit or rule (**রোজ ঘর মুছতে হয়**)\n- **হয়েছিল**: had to (**গতকাল অফিসে যেতে হয়েছিল**)\n\nAdd **না** for 'don't have to': **তোমাকে আসতে হবে না** 'you don't have to come'. It does not mean 'mustn't'; that comes in lesson 7.",
+  "vocab": [
+    {
+      "id": "hoyechhilo",
+      "bn": "হয়েছিল",
+      "tr": "hoyechhilo",
+      "en": "had to (after a -তে verb)",
+      "notes": "Past of the obligation frame: আমাকে যেতে হয়েছিল 'I had to go'. On its own it means 'had happened'. Also spelled হয়েছিলো."
+    },
+    {
+      "id": "hoy-must",
+      "bn": "হয়",
+      "tr": "hoy",
+      "en": "have to (regularly, after a -তে verb)",
+      "notes": "Same spelling as হয় 'is' (U10). After an infinitive it states a habit or rule: আমাকে রোজ উঠতে হয় 'I have to get up every day'."
+    },
+    {
+      "id": "niyom",
+      "bn": "নিয়ম",
+      "tr": "niyom",
+      "en": "rule"
+    },
+    {
+      "id": "shomoymoto",
+      "bn": "সময়মতো",
+      "tr": "shomoymoto",
+      "en": "on time",
+      "notes": "Also spelled সময়মত."
+    },
+    {
+      "id": "kapor",
+      "bn": "কাপড়",
+      "tr": "kapor",
+      "en": "clothes"
+    },
+    {
+      "id": "dhute",
+      "bn": "ধুতে",
+      "tr": "dhute",
+      "en": "to wash",
+      "notes": "Infinitive of ধোয়া. Used for washing clothes, dishes and hands."
+    },
+    {
+      "id": "thalabashon",
+      "bn": "থালাবাসন",
+      "tr": "thalabashon",
+      "en": "dishes"
+    },
+    {
+      "id": "muchhte",
+      "bn": "মুছতে",
+      "tr": "muchhte",
+      "en": "to wipe",
+      "notes": "ঘর মুছতে 'to mop the floor'."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "e01",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "আমাকে যেতে হবে।",
+        "tr": "amake jete hobe.",
+        "en": "I have to go."
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "আমি যেতে চাই।",
+        "আমি যেতে পারি।",
+        "আমাকে যেতে হবে।",
+        "আমি গিয়েছি।"
+      ],
+      "answer": 2,
+      "why": "'Have to' = **-কে + infinitive + হবে**: আমাকে যেতে হবে."
+    },
+    {
+      "id": "e02",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "না খেয়ে",
+        "tr": "na kheye",
+        "en": "without eating"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "খেয়ে",
+        "না খেয়ে",
+        "না জেনে",
+        "না বলে"
+      ],
+      "answer": 1,
+      "why": "**না** before the participle: **না খেয়ে** 'without eating'."
+    },
+    {
+      "id": "e03",
+      "type": "reading",
+      "title": "Who does what?",
+      "lines": [
+        {
+          "speaker": "Mum",
+          "bn": "এই বাসায় একটা নিয়ম আছে: সবাইকে কাজ করতে হয়।",
+          "tr": "ei bashay ekta niyom achhe: shobaike kaj korte hoy.",
+          "en": "There's a rule in this house: everyone has to work."
+        },
+        {
+          "speaker": "Rafi",
+          "bn": "আম্মু, আমাকে কী করতে হবে?",
+          "tr": "ammu, amake ki korte hobe?",
+          "en": "Mum, what do I have to do?"
+        },
+        {
+          "speaker": "Mum",
+          "bn": "তোমাকে রোজ রাতে থালাবাসন ধুতে হবে।",
+          "tr": "tomake roj rate thalabashon dhute hobe.",
+          "en": "You have to wash the dishes every night."
+        },
+        {
+          "speaker": "Rafi",
+          "bn": "আর কাপড়?",
+          "tr": "ar kapor?",
+          "en": "And the clothes?"
+        },
+        {
+          "speaker": "Mum",
+          "bn": "শুক্রবার তোমাকে কাপড় ধুতে হবে।",
+          "tr": "shukrobar tomake kapor dhute hobe.",
+          "en": "On Friday you have to wash the clothes."
+        },
+        {
+          "speaker": "Rafi",
+          "bn": "গত সপ্তাহে আমাকে রোজ ঘর মুছতে হয়েছিল!",
+          "tr": "goto shoptahe amake roj ghor muchhte hoyechhilo!",
+          "en": "Last week I had to mop the floor every day!"
+        },
+        {
+          "speaker": "Mum",
+          "bn": "হ্যাঁ, তাই এই সপ্তাহে ঘর মুছতে হবে না।",
+          "tr": "hya~, tai ei shoptahe ghor muchhte hobe na.",
+          "en": "Yes, so this week you don't have to mop the floor."
+        }
+      ],
+      "question": "What does Rafi have to do every night?",
+      "options": [
+        "Mop the floor",
+        "Wash the dishes",
+        "Wash the clothes"
+      ],
+      "answer": 1,
+      "why": "**তোমাকে রোজ রাতে থালাবাসন ধুতে হবে** 'You have to wash the dishes every night.'"
+    },
+    {
+      "id": "e04",
+      "type": "reading",
+      "title": "Who does what?",
+      "lines": [
+        {
+          "speaker": "Mum",
+          "bn": "এই বাসায় একটা নিয়ম আছে: সবাইকে কাজ করতে হয়।",
+          "tr": "ei bashay ekta niyom achhe: shobaike kaj korte hoy.",
+          "en": "There's a rule in this house: everyone has to work."
+        },
+        {
+          "speaker": "Rafi",
+          "bn": "আম্মু, আমাকে কী করতে হবে?",
+          "tr": "ammu, amake ki korte hobe?",
+          "en": "Mum, what do I have to do?"
+        },
+        {
+          "speaker": "Mum",
+          "bn": "তোমাকে রোজ রাতে থালাবাসন ধুতে হবে।",
+          "tr": "tomake roj rate thalabashon dhute hobe.",
+          "en": "You have to wash the dishes every night."
+        },
+        {
+          "speaker": "Rafi",
+          "bn": "আর কাপড়?",
+          "tr": "ar kapor?",
+          "en": "And the clothes?"
+        },
+        {
+          "speaker": "Mum",
+          "bn": "শুক্রবার তোমাকে কাপড় ধুতে হবে।",
+          "tr": "shukrobar tomake kapor dhute hobe.",
+          "en": "On Friday you have to wash the clothes."
+        },
+        {
+          "speaker": "Rafi",
+          "bn": "গত সপ্তাহে আমাকে রোজ ঘর মুছতে হয়েছিল!",
+          "tr": "goto shoptahe amake roj ghor muchhte hoyechhilo!",
+          "en": "Last week I had to mop the floor every day!"
+        },
+        {
+          "speaker": "Mum",
+          "bn": "হ্যাঁ, তাই এই সপ্তাহে ঘর মুছতে হবে না।",
+          "tr": "hya~, tai ei shoptahe ghor muchhte hobe na.",
+          "en": "Yes, so this week you don't have to mop the floor."
+        }
+      ],
+      "question": "Why doesn't Rafi have to mop the floor this week?",
+      "options": [
+        "Mum will do it",
+        "Nobody has to mop",
+        "He had to do it every day last week"
+      ],
+      "answer": 2,
+      "why": "**গত সপ্তাহে … মুছতে হয়েছিল** 'had to mop last week', so **এই সপ্তাহে … মুছতে হবে না**."
+    },
+    {
+      "id": "e05",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "গতকাল আমাকে অফিসে যেতে হয়েছিল।",
+        "tr": "gotokal amake ofise jete hoyechhilo.",
+        "en": "I had to go to the office yesterday."
+      },
+      "options": [
+        "I have to go to the office tomorrow.",
+        "I had to go to the office yesterday.",
+        "I went to the office yesterday.",
+        "I don't have to go to the office."
+      ],
+      "answer": 1,
+      "why": "**হয়েছিল** = 'had to'."
+    },
+    {
+      "id": "e06",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "আমাকে প্রতিদিন ঘর মুছতে হয়।",
+        "tr": "amake protidin ghor muchhte hoy.",
+        "en": "I have to mop the floor every day."
+      },
+      "options": [
+        "I mopped the floor yesterday.",
+        "I don't have to mop the floor.",
+        "I have to wash the dishes every day.",
+        "I have to mop the floor every day."
+      ],
+      "answer": 3,
+      "why": "**মুছতে হয়** 'have to mop' (as a routine)."
+    },
+    {
+      "id": "e07",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "ওকে সময়মতো অফিসে যেতে হয়।",
+        "tr": "oke shomoymoto ofise jete hoy.",
+        "en": "He has to get to the office on time."
+      },
+      "options": [
+        "He has to get to the office on time.",
+        "He is always late for the office.",
+        "He doesn't have to go to the office.",
+        "He went to the office on time."
+      ],
+      "answer": 0,
+      "why": "**সময়মতো** 'on time'; **ওকে … যেতে হয়** 'he has to go'."
+    },
+    {
+      "id": "e08",
+      "type": "match_pairs",
+      "pairs": [
+        {
+          "bn": "নিয়ম",
+          "tr": "niyom",
+          "en": "rule"
+        },
+        {
+          "bn": "সময়মতো",
+          "tr": "shomoymoto",
+          "en": "on time"
+        },
+        {
+          "bn": "কাপড়",
+          "tr": "kapor",
+          "en": "clothes"
+        },
+        {
+          "bn": "থালাবাসন",
+          "tr": "thalabashon",
+          "en": "dishes"
+        },
+        {
+          "bn": "মুছতে",
+          "tr": "muchhte",
+          "en": "to wipe"
+        }
+      ]
+    },
+    {
+      "id": "e09",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "আমাকে আজ কাপড় ধুতে হবে।",
+        "tr": "amake aj kapor dhute hobe.",
+        "en": "I have to wash clothes today."
+      },
+      "blank": "আমাকে",
+      "options": [
+        "আমি",
+        "আমার",
+        "আমাকে",
+        "আমরা"
+      ],
+      "answer": 2,
+      "why": "Obligation takes **-কে**: **আমাকে** … হবে. Never আমি … হবে."
+    },
+    {
+      "id": "e10",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "ওকে সময়মতো অফিসে যেতে হয়।",
+        "tr": "oke shomoymoto ofise jete hoy.",
+        "en": "He has to get to the office on time."
+      },
+      "blank": "হয়",
+      "options": [
+        "হয়েছিল",
+        "হয়",
+        "হবে না",
+        "পারে"
+      ],
+      "answer": 1,
+      "why": "A habit or rule: **হয়**. হয়েছিল is 'had to'; হবে না is 'doesn't have to'."
+    },
+    {
+      "id": "e11",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "তোমাকে আসতে হবে না।",
+        "tr": "tomake ashte hobe na.",
+        "en": "You don't have to come."
+      },
+      "options": [
+        "You mustn't come.",
+        "You have to come.",
+        "You don't have to come.",
+        "You can't come."
+      ],
+      "answer": 2,
+      "why": "**হবে না** = 'don't have to' (no obligation), not 'mustn't'."
+    },
+    {
+      "id": "e12",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "আমাকে প্রতিদিন ঘর মুছতে হয়।",
+        "tr": "amake protidin ghor muchhte hoy.",
+        "en": "I have to mop the floor every day."
+      },
+      "blank": "মুছতে",
+      "options": [
+        "পড়তে",
+        "কিনতে",
+        "খেতে",
+        "মুছতে"
+      ],
+      "answer": 3,
+      "why": "**ঘর মুছতে** 'to mop the floor'."
+    },
+    {
+      "id": "e13",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "গত সপ্তাহে আমাকে রোজ কাপড় ধুতে হয়েছিল।",
+        "tr": "goto shoptahe amake roj kapor dhute hoyechhilo.",
+        "en": "Last week I had to wash clothes every day."
+      },
+      "blank": "হয়েছিল",
+      "accepted": [
+        "হয়েছিল",
+        "হয়েছিলো",
+        "hoyechhilo",
+        "hoyechilo",
+        "hoyechhilo."
+      ],
+      "why": "Past obligation: infinitive + **হয়েছিল**."
+    },
+    {
+      "id": "e14",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "তোমাকে আসতে হবে না।",
+        "tr": "tomake ashte hobe na.",
+        "en": "You don't have to come."
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "তোমাকে আসতে হবে।",
+        "তোমাকে আসতে হবে না।",
+        "তোমাকে আসতে হয়েছিল।",
+        "তুমি আসবে না।"
+      ],
+      "answer": 1,
+      "why": "'Don't have to' = **হবে না** after the infinitive."
+    },
+    {
+      "id": "e15",
+      "type": "word_bank",
+      "prompt": {
+        "bn": "আম্মু, আমাকে কি থালাবাসন ধুতে হবে?",
+        "tr": "ammu, amake ki thalabashon dhute hobe?",
+        "en": "Mum, do I have to wash the dishes?"
+      },
+      "direction": "en_to_bn",
+      "tiles": [
+        "থালাবাসন",
+        "কি",
+        "হবে",
+        "আম্মু",
+        "আমার",
+        "খেতে",
+        "ধুতে",
+        "আমাকে",
+        "আমি"
+      ],
+      "answer": [
+        "আম্মু",
+        "আমাকে",
+        "কি",
+        "থালাবাসন",
+        "ধুতে",
+        "হবে"
+      ],
+      "why": "**আমাকে কি … ধুতে হবে?** The question word **কি** follows the person."
+    },
+    {
+      "id": "e16",
+      "type": "word_bank",
+      "prompt": {
+        "bn": "আপনাকে কাল সকালে আসতে হবে না।",
+        "tr": "apnake kal shokale ashte hobe na.",
+        "en": "You (polite) don't have to come tomorrow morning."
+      },
+      "direction": "en_to_bn",
+      "tiles": [
+        "হয়েছিল",
+        "কাল",
+        "তোমাকে",
+        "সকালে",
+        "না",
+        "আপনি",
+        "আপনাকে",
+        "আসতে",
+        "হবে"
+      ],
+      "answer": [
+        "আপনাকে",
+        "কাল",
+        "সকালে",
+        "আসতে",
+        "হবে",
+        "না"
+      ],
+      "alt": [
+        [
+          "কাল",
+          "সকালে",
+          "আপনাকে",
+          "আসতে",
+          "হবে",
+          "না"
+        ]
+      ],
+      "why": "আপনি → **আপনাকে** in the obligation frame."
+    },
+    {
+      "id": "e17",
+      "type": "type_translation",
+      "prompt": {
+        "bn": "আমাকে আজ কাপড় ধুতে হবে।",
+        "tr": "amake aj kapor dhute hobe.",
+        "en": "I have to wash clothes today."
+      },
+      "direction": "en_to_bn",
+      "accepted": [
+        "আমাকে আজ কাপড় ধুতে হবে",
+        "আজ আমাকে কাপড় ধুতে হবে",
+        "amake aj kapor dhute hobe",
+        "aj amake kapor dhute hobe"
+      ],
+      "why": "**আমাকে** + **ধুতে হবে**."
+    },
+    {
+      "id": "e18",
+      "type": "type_translation",
+      "prompt": {
+        "bn": "গতকাল আমাকে অফিসে যেতে হয়েছিল।",
+        "tr": "gotokal amake ofise jete hoyechhilo.",
+        "en": "I had to go to the office yesterday."
+      },
+      "direction": "en_to_bn",
+      "accepted": [
+        "গতকাল আমাকে অফিসে যেতে হয়েছিল",
+        "আমাকে গতকাল অফিসে যেতে হয়েছিল",
+        "কাল আমাকে অফিসে যেতে হয়েছিল",
+        "গতকাল আমাকে অফিসে যেতে হয়েছিলো",
+        "আমাকে গতকাল অফিসে যেতে হয়েছিলো",
+        "gotokal amake ofise jete hoyechhilo",
+        "amake gotokal ofise jete hoyechhilo",
+        "kal amake ofise jete hoyechhilo",
+        "gotokal amake ofise jete",
+        "amake gotokal ofise jete"
+      ],
+      "why": "'Had to' = **যেতে হয়েছিল**."
+    },
+    {
+      "id": "r01",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "গ্রামে আমার অনেক স্মৃতি আছে।",
+        "tr": "grame amar onek sriti achhe.",
+        "en": "I have many memories of the village."
+      },
+      "options": [
+        "I have many memories of the village.",
+        "Is tomorrow Tuesday?",
+        "I need onions.",
+        "OK, thank you, auntie."
+      ],
+      "answer": 0,
+      "recycle": true
+    },
+    {
+      "id": "r02",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "গ্রামের",
+        "tr": "gramer",
+        "en": "of the village"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "মহিলা",
+        "লুকোচুরি",
+        "বাজার",
+        "গ্রামের"
+      ],
+      "answer": 3,
+      "recycle": true
+    },
+    {
+      "id": "r03",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "আমি ঢাকায় বড় হয়েছি, আর আপনি?",
+        "tr": "ami dhakay boro hoyechhi, ar apni?",
+        "en": "I grew up in Dhaka. And you (polite)?"
+      },
+      "blank": "বড় হয়েছি",
+      "accepted": [
+        "বড় হয়েছি",
+        "boro hoyechhi"
+      ],
+      "recycle": true
+    },
+    {
+      "id": "r04",
+      "type": "match_pairs",
+      "pairs": [
+        {
+          "bn": "ছিলে",
+          "tr": "chhile",
+          "en": "you were (familiar)"
+        },
+        {
+          "bn": "করছে",
+          "tr": "korchhe",
+          "en": "is doing"
+        },
+        {
+          "bn": "নিন",
+          "tr": "nin",
+          "en": "please take (standard)"
+        },
+        {
+          "bn": "তারা",
+          "tr": "tara",
+          "en": "they"
+        }
+      ],
+      "recycle": true
+    },
+    {
+      "id": "r05",
+      "type": "match_pairs",
+      "pairs": [
+        {
+          "bn": "থাকতে",
+          "tr": "thakte",
+          "en": "to stay"
+        },
+        {
+          "bn": "খুলতে",
+          "tr": "khulte",
+          "en": "to open"
+        },
+        {
+          "bn": "আসছে",
+          "tr": "ashchhe",
+          "en": "is coming"
+        },
+        {
+          "bn": "শুধু",
+          "tr": "shudhu",
+          "en": "only"
+        }
+      ],
+      "recycle": true
+    }
+  ]
+}

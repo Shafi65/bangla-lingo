@@ -1,0 +1,578 @@
+{
+  "id": "i03-l07",
+  "unit": "i03-must-should-may",
+  "title": "Not allowed",
+  "status": "draft",
+  "tip": "**Not allowed** = verbal noun + **যাবে না**: **এখানে ছবি তোলা যাবে না** 'No photos here', **ভিতরে সিগারেট খাওয়া যাবে না** 'No smoking inside.' Signs and house rules use it all the time.\n\n**যায় না** says something can't be done: **এই পানি খাওয়া যায় না** 'This water isn't drinkable.'\n\nDon't mix up:\n- **তোমাকে যেতে হবে না**: you **don't have to** go (it's up to you).\n- **ভিতরে যাওয়া যাবে না**: you **mustn't** go in.\n\nIn everyday speech smoking is **সিগারেট খাওয়া**, literally 'eating a cigarette'.",
+  "vocab": [
+    {
+      "id": "chhobi-tola",
+      "bn": "ছবি তোলা",
+      "tr": "chhobi tola",
+      "en": "taking photos"
+    },
+    {
+      "id": "tola",
+      "bn": "তোলা",
+      "tr": "tola",
+      "en": "lifting",
+      "notes": "Verbal noun of তোলা 'lift; take (a photo)'."
+    },
+    {
+      "id": "jabe-na",
+      "bn": "যাবে না",
+      "tr": "jabe na",
+      "en": "is not allowed",
+      "notes": "After a verbal noun it forbids: ছবি তোলা যাবে না 'no photos'. After a person it is just 'won't go'. যায় না 'can't be done (by nature)'."
+    },
+    {
+      "id": "shobdo",
+      "bn": "শব্দ",
+      "tr": "shobdo",
+      "en": "noise",
+      "notes": "শব্দ করা 'to make noise'."
+    },
+    {
+      "id": "chup",
+      "bn": "চুপ",
+      "tr": "chup",
+      "en": "quiet",
+      "notes": "চুপ থাকা 'to keep quiet'; চুপ করো! 'be quiet!'"
+    },
+    {
+      "id": "moyla-fela",
+      "bn": "ময়লা ফেলা",
+      "tr": "moyla fela",
+      "en": "throwing rubbish",
+      "notes": "ময়লা 'rubbish; dirt'."
+    },
+    {
+      "id": "fela",
+      "bn": "ফেলা",
+      "tr": "fela",
+      "en": "throwing",
+      "notes": "Verbal noun of ফেলা 'throw; drop'."
+    },
+    {
+      "id": "sigaret",
+      "bn": "সিগারেট",
+      "tr": "sigaret",
+      "en": "cigarette",
+      "notes": "Smoking is সিগারেট খাওয়া (lit. 'eating a cigarette') in everyday speech."
+    }
+  ],
+  "exercises": [
+    {
+      "id": "e01",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "আমি কি ভিতরে আসতে পারি?",
+        "tr": "ami ki bhitore ashte pari?",
+        "en": "May I come in?"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "আমাকে কি ভিতরে আসতে হবে?",
+        "আমি ভিতরে আসব না।",
+        "ওকে ভিতরে আসতে দাও।",
+        "আমি কি ভিতরে আসতে পারি?"
+      ],
+      "answer": 3,
+      "why": "**কি … পারি?** asks permission."
+    },
+    {
+      "id": "e02",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "ঢুকতে",
+        "tr": "dhukte",
+        "en": "to enter"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "রাখতে",
+        "ঢুকতে",
+        "তুলতে",
+        "খুলতে"
+      ],
+      "answer": 1,
+      "why": "**ঢুকতে** 'to enter'."
+    },
+    {
+      "id": "e03",
+      "type": "reading",
+      "title": "Guest house rules",
+      "lines": [
+        {
+          "bn": "ভিতরে সিগারেট খাওয়া যাবে না।",
+          "tr": "bhitore sigaret khawa jabe na.",
+          "en": "No smoking inside."
+        },
+        {
+          "bn": "রাতে জোরে শব্দ করা যাবে না।",
+          "tr": "rate jore shobdo kora jabe na.",
+          "en": "No loud noise at night."
+        },
+        {
+          "bn": "জানালা দিয়ে ময়লা ফেলা যাবে না।",
+          "tr": "janala diye moyla fela jabe na.",
+          "en": "Don't throw rubbish out of the window."
+        },
+        {
+          "bn": "জুতা খুলে ভিতরে আসুন।",
+          "tr": "juta khule bhitore ashun.",
+          "en": "Please take off your shoes before coming in."
+        },
+        {
+          "bn": "নাস্তা সকাল সাতটায়।",
+          "tr": "nashta shokal shattay.",
+          "en": "Breakfast is at seven in the morning."
+        },
+        {
+          "bn": "বাইরে যাওয়ার সময় চাবি সাথে নিয়ে যাবেন।",
+          "tr": "baire jawar shomoy chabi shathe niye jaben.",
+          "en": "Please take your key with you when you go out."
+        }
+      ],
+      "question": "Where is smoking not allowed?",
+      "options": [
+        "Outside",
+        "Inside",
+        "At breakfast only"
+      ],
+      "answer": 1,
+      "why": "**ভিতরে সিগারেট খাওয়া যাবে না** 'No smoking inside.'"
+    },
+    {
+      "id": "e04",
+      "type": "reading",
+      "title": "Guest house rules: read it again",
+      "lines": [
+        {
+          "bn": "ভিতরে সিগারেট খাওয়া যাবে না।",
+          "tr": "bhitore sigaret khawa jabe na.",
+          "en": "No smoking inside."
+        },
+        {
+          "bn": "রাতে জোরে শব্দ করা যাবে না।",
+          "tr": "rate jore shobdo kora jabe na.",
+          "en": "No loud noise at night."
+        },
+        {
+          "bn": "জানালা দিয়ে ময়লা ফেলা যাবে না।",
+          "tr": "janala diye moyla fela jabe na.",
+          "en": "Don't throw rubbish out of the window."
+        },
+        {
+          "bn": "জুতা খুলে ভিতরে আসুন।",
+          "tr": "juta khule bhitore ashun.",
+          "en": "Please take off your shoes before coming in."
+        },
+        {
+          "bn": "নাস্তা সকাল সাতটায়।",
+          "tr": "nashta shokal shattay.",
+          "en": "Breakfast is at seven in the morning."
+        },
+        {
+          "bn": "বাইরে যাওয়ার সময় চাবি সাথে নিয়ে যাবেন।",
+          "tr": "baire jawar shomoy chabi shathe niye jaben.",
+          "en": "Please take your key with you when you go out."
+        }
+      ],
+      "question": "What should guests take with them when they go out?",
+      "options": [
+        "Their key",
+        "Their shoes",
+        "Breakfast"
+      ],
+      "answer": 0,
+      "why": "**বাইরে যাওয়ার সময় চাবি সাথে নিয়ে যাবেন**."
+    },
+    {
+      "id": "e05",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "এখানে ছবি তোলা যাবে না।",
+        "tr": "ekhane chhobi tola jabe na.",
+        "en": "You can't take photos here."
+      },
+      "options": [
+        "You don't have to take photos here.",
+        "Can I take a photo here?",
+        "You can't take photos here.",
+        "I took a photo here."
+      ],
+      "answer": 2,
+      "why": "Verbal noun + **যাবে না** = not allowed."
+    },
+    {
+      "id": "e06",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "এই পানি খাওয়া যায় না।",
+        "tr": "ei pani khawa jay na.",
+        "en": "This water isn't drinkable."
+      },
+      "options": [
+        "This water isn't drinkable.",
+        "I don't drink water.",
+        "Don't drink so much water.",
+        "This water is very good."
+      ],
+      "answer": 0,
+      "why": "**যায় না** 'can't be done'."
+    },
+    {
+      "id": "e07",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "এখানে চুপ থাকতে হবে।",
+        "tr": "ekhane chup thakte hobe.",
+        "en": "You have to keep quiet here."
+      },
+      "options": [
+        "You can stay here.",
+        "Nobody lives here.",
+        "You don't have to stay here.",
+        "You have to keep quiet here."
+      ],
+      "answer": 3,
+      "why": "**চুপ থাকতে হবে** 'have to keep quiet'."
+    },
+    {
+      "id": "e08",
+      "type": "match_pairs",
+      "pairs": [
+        {
+          "bn": "ছবি তোলা",
+          "tr": "chhobi tola",
+          "en": "taking photos"
+        },
+        {
+          "bn": "তোলা",
+          "tr": "tola",
+          "en": "lifting"
+        },
+        {
+          "bn": "শব্দ",
+          "tr": "shobdo",
+          "en": "noise"
+        },
+        {
+          "bn": "চুপ",
+          "tr": "chup",
+          "en": "quiet"
+        },
+        {
+          "bn": "ফেলা",
+          "tr": "fela",
+          "en": "throwing"
+        }
+      ]
+    },
+    {
+      "id": "e09",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "এখানে ময়লা ফেলা যাবে না।",
+        "tr": "ekhane moyla fela jabe na.",
+        "en": "Don't throw rubbish here."
+      },
+      "blank": "যাবে না",
+      "options": [
+        "হবে না",
+        "দরকার নেই",
+        "যাবে না",
+        "পারি"
+      ],
+      "answer": 2,
+      "why": "Prohibition: verbal noun + **যাবে না**. হবে না needs an infinitive and means 'don't have to'."
+    },
+    {
+      "id": "e10",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "এখন ভিতরে যাওয়া যাবে না।",
+        "tr": "ekhon bhitore jawa jabe na.",
+        "en": "You can't go in now."
+      },
+      "blank": "যাওয়া",
+      "options": [
+        "যাওয়া",
+        "যেতে",
+        "গিয়ে",
+        "যাওয়ার"
+      ],
+      "answer": 0,
+      "why": "Before **যাবে না** comes the verbal noun **যাওয়া**."
+    },
+    {
+      "id": "e11",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "এত ভারী ব্যাগ তোলা যায় না।",
+        "tr": "eto bhari byag tola jay na.",
+        "en": "You can't lift such a heavy bag."
+      },
+      "options": [
+        "This bag isn't heavy.",
+        "You can't lift such a heavy bag.",
+        "Don't take photos of the bag.",
+        "You have to lift the bag."
+      ],
+      "answer": 1,
+      "why": "**তোলা** 'lifting' + **যায় না**."
+    },
+    {
+      "id": "e12",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "এখন তোমাকে ভিতরে যেতে হবে না।",
+        "tr": "ekhon tomake bhitore jete hobe na.",
+        "en": "You don't have to go in now."
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "এখন ভিতরে যাওয়া যাবে না।",
+        "এখন তোমাকে ভিতরে যেতে হবে না।",
+        "এখন ভিতরে যাওয়া উচিত।",
+        "এখন তুমি ভিতরে যেতে পারো।"
+      ],
+      "answer": 1,
+      "why": "**যেতে হবে না** 'don't have to go' vs **যাওয়া যাবে না** 'mustn't go'."
+    },
+    {
+      "id": "e13",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "ভিতরে সিগারেট খাওয়া যাবে না।",
+        "tr": "bhitore sigaret khawa jabe na.",
+        "en": "No smoking inside."
+      },
+      "blank": "খাওয়া",
+      "accepted": [
+        "খাওয়া",
+        "khawa",
+        "khaoa"
+      ],
+      "why": "Smoking is **সিগারেট খাওয়া**; the verbal noun comes before যাবে না."
+    },
+    {
+      "id": "e14",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "জানালা দিয়ে কিছু ফেলা যাবে না।",
+        "tr": "janala diye kichhu fela jabe na.",
+        "en": "Don't throw anything out of the window."
+      },
+      "blank": "ফেলা",
+      "options": [
+        "তোলা",
+        "দেখা",
+        "ফেলা",
+        "খাওয়া"
+      ],
+      "answer": 2,
+      "why": "**ফেলা** 'throwing'."
+    },
+    {
+      "id": "e15",
+      "type": "word_bank",
+      "prompt": {
+        "bn": "এখানে শব্দ করা যাবে না।",
+        "tr": "ekhane shobdo kora jabe na.",
+        "en": "You can't make noise here."
+      },
+      "direction": "en_to_bn",
+      "tiles": [
+        "চুপ",
+        "হবে",
+        "করা",
+        "না",
+        "এখানে",
+        "করতে",
+        "শব্দ",
+        "যাবে"
+      ],
+      "answer": [
+        "এখানে",
+        "শব্দ",
+        "করা",
+        "যাবে",
+        "না"
+      ],
+      "why": "**শব্দ করা** + **যাবে না**."
+    },
+    {
+      "id": "e16",
+      "type": "word_bank",
+      "prompt": {
+        "bn": "ছবি তোলা আমার খুব পছন্দ।",
+        "tr": "chhobi tola amar khub pochhondo.",
+        "en": "I love taking photos."
+      },
+      "direction": "en_to_bn",
+      "tiles": [
+        "তুলতে",
+        "যাবে",
+        "আমার",
+        "আমি",
+        "পছন্দ",
+        "ছবি",
+        "খুব",
+        "তোলা"
+      ],
+      "answer": [
+        "ছবি",
+        "তোলা",
+        "আমার",
+        "খুব",
+        "পছন্দ"
+      ],
+      "alt": [
+        [
+          "আমার",
+          "ছবি",
+          "তোলা",
+          "খুব",
+          "পছন্দ"
+        ]
+      ],
+      "why": "**ছবি তোলা** 'taking photos' is the subject."
+    },
+    {
+      "id": "e17",
+      "type": "type_translation",
+      "prompt": {
+        "bn": "ভিতরে সিগারেট খাওয়া যাবে না।",
+        "tr": "bhitore sigaret khawa jabe na.",
+        "en": "No smoking inside."
+      },
+      "direction": "en_to_bn",
+      "accepted": [
+        "ভিতরে সিগারেট খাওয়া যাবে না",
+        "bhitore sigaret khawa jabe na"
+      ],
+      "why": "**সিগারেট খাওয়া যাবে না**."
+    },
+    {
+      "id": "e18",
+      "type": "type_translation",
+      "prompt": {
+        "bn": "এখানে ছবি তোলা যাবে না।",
+        "tr": "ekhane chhobi tola jabe na.",
+        "en": "You can't take photos here."
+      },
+      "direction": "en_to_bn",
+      "accepted": [
+        "এখানে ছবি তোলা যাবে না",
+        "ekhane chhobi tola jabe na"
+      ],
+      "why": "**ছবি তোলা যাবে না**."
+    },
+    {
+      "id": "r01",
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "আমাকে যেতে দাও।",
+        "tr": "amake jete dao.",
+        "en": "Let me go."
+      },
+      "options": [
+        "At night we watch TV and then go to sleep.",
+        "When I was eating, the power went off.",
+        "Let me go.",
+        "If you have time, please come to our home and have some pitha."
+      ],
+      "answer": 2,
+      "recycle": true
+    },
+    {
+      "id": "r02",
+      "type": "select_translation",
+      "prompt": {
+        "bn": "দেখা হল",
+        "tr": "dekha holo",
+        "en": "(we) met"
+      },
+      "direction": "en_to_bn",
+      "options": [
+        "দেখা হল",
+        "মন খারাপ",
+        "গত সপ্তাহে",
+        "শুভ নববর্ষ"
+      ],
+      "answer": 0,
+      "recycle": true
+    },
+    {
+      "id": "r03",
+      "type": "fill_blank",
+      "sentence": {
+        "bn": "আমি স্টেশনে এক ঘণ্টা অপেক্ষা করলাম।",
+        "tr": "ami steshone ek ghonta opekkha korlam.",
+        "en": "I waited at the station for an hour."
+      },
+      "blank": "অপেক্ষা করলাম",
+      "accepted": [
+        "অপেক্ষা করলাম",
+        "opekkha korlam"
+      ],
+      "recycle": true
+    },
+    {
+      "id": "r04",
+      "type": "match_pairs",
+      "pairs": [
+        {
+          "bn": "দেখার",
+          "tr": "dekhar",
+          "en": "of watching"
+        },
+        {
+          "bn": "ঘুমানোর",
+          "tr": "ghumanor",
+          "en": "of sleeping"
+        },
+        {
+          "bn": "শেখার",
+          "tr": "shekhar",
+          "en": "of learning"
+        },
+        {
+          "bn": "শেষমেশ",
+          "tr": "sheshmesh",
+          "en": "in the end"
+        }
+      ],
+      "recycle": true
+    },
+    {
+      "id": "r05",
+      "type": "match_pairs",
+      "pairs": [
+        {
+          "bn": "গিয়েছে",
+          "tr": "giyechhe",
+          "en": "has gone"
+        },
+        {
+          "bn": "ব্যায়াম",
+          "tr": "byayam",
+          "en": "exercise"
+        },
+        {
+          "bn": "গিয়েছিলাম",
+          "tr": "giyechhilam",
+          "en": "I had gone"
+        },
+        {
+          "bn": "নেমে",
+          "tr": "neme",
+          "en": "having got off"
+        }
+      ],
+      "recycle": true
+    }
+  ]
+}

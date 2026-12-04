@@ -498,50 +498,53 @@
       "id": "r01",
       "type": "fill_blank",
       "sentence": {
-        "bn": "সে মাত্র অফিসে গিয়েছে।",
-        "tr": "she matro ofise giyechhe.",
-        "en": "He has just gone to the office."
+        "bn": "ভাই, ডাক্তার কোথায় জানেন?",
+        "tr": "bhai, daktar kothay janen?",
+        "en": "Brother, do you know where the doctor is?"
       },
-      "blank": "গিয়েছে",
-      "accepted": [
-        "গিয়েছে",
-        "giyechhe"
+      "blank": "জানেন",
+      "options": [
+        "রাখা",
+        "নেব",
+        "থাকুন",
+        "জানেন"
       ],
+      "answer": 3,
       "recycle": true
     },
     {
       "id": "r02",
-      "type": "select_translation",
-      "prompt": {
-        "bn": "পড়ি",
-        "tr": "pori",
-        "en": "I read"
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "আমি বই পড়ি।",
+        "tr": "ami boi pori.",
+        "en": "I read books."
       },
-      "direction": "bn_to_en",
       "options": [
-        "I read",
-        "keeping; parking (a car)",
-        "I will take",
-        "please stay; please be (standard)"
+        "What do you eat?",
+        "I have ten minutes.",
+        "I read books.",
+        "I watch TV."
       ],
-      "answer": 0,
+      "answer": 2,
       "recycle": true
     },
     {
       "id": "r03",
-      "type": "listen_select",
-      "audio": {
-        "bn": "ইতিমধ্যে",
-        "tr": "itimoddhe",
-        "en": "already"
+      "type": "select_translation",
+      "prompt": {
+        "bn": "ছিলাম",
+        "tr": "chhilam",
+        "en": "I was"
       },
+      "direction": "en_to_bn",
       "options": [
-        "ইতিমধ্যে",
-        "আগামীকাল",
-        "সাধারণত",
-        "দেখতে"
+        "এসেছো",
+        "করেন",
+        "পাঠাও",
+        "ছিলাম"
       ],
-      "answer": 0,
+      "answer": 3,
       "recycle": true
     },
     {
@@ -549,19 +552,19 @@
       "type": "match_pairs",
       "pairs": [
         {
-          "bn": "সোয়া",
-          "tr": "shoya",
-          "en": "quarter past"
+          "bn": "দেখলাম",
+          "tr": "dekhlam",
+          "en": "I saw"
         },
         {
-          "bn": "করব",
-          "tr": "korbo",
-          "en": "I will do"
+          "bn": "খাব",
+          "tr": "khabo",
+          "en": "I will eat"
         },
         {
-          "bn": "ঘুমাই",
-          "tr": "ghumai",
-          "en": "I sleep"
+          "bn": "দুইশ",
+          "tr": "duisho",
+          "en": "two hundred"
         },
         {
           "bn": "উঠেছে",
@@ -576,24 +579,24 @@
       "type": "match_pairs",
       "pairs": [
         {
-          "bn": "ঘুমাব",
-          "tr": "ghumabo",
-          "en": "I will sleep"
+          "bn": "সত্যি",
+          "tr": "shotti",
+          "en": "really"
         },
         {
-          "bn": "পঞ্চাশ",
-          "tr": "ponchash",
-          "en": "fifty"
+          "bn": "পৌনে",
+          "tr": "poune",
+          "en": "quarter to"
         },
         {
-          "bn": "সাত",
-          "tr": "shat",
-          "en": "seven"
+          "bn": "মতো",
+          "tr": "moto",
+          "en": "like"
         },
         {
-          "bn": "সোজা",
-          "tr": "shoja",
-          "en": "straight"
+          "bn": "ঘুমান",
+          "tr": "ghuman",
+          "en": "you sleep (polite)"
         }
       ],
       "recycle": true

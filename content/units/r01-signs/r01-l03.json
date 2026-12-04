@@ -421,45 +421,48 @@
         "en": "Smoking is prohibited in the office."
       },
       "blank": "নিষিদ্ধ",
-      "accepted": [
+      "options": [
+        "মোটা",
         "নিষিদ্ধ",
-        "nishiddho"
+        "ভারী",
+        "মজার"
       ],
+      "answer": 1,
       "recycle": true
     },
     {
       "id": "r02",
-      "type": "select_translation",
-      "prompt": {
-        "bn": "করছো",
-        "tr": "korchho",
-        "en": "you are doing (familiar)"
+      "type": "listen_meaning",
+      "audio": {
+        "bn": "তুমি কী করছো?",
+        "tr": "tumi ki korchho?",
+        "en": "What are you doing?"
       },
-      "direction": "bn_to_en",
       "options": [
-        "you are doing (familiar)",
-        "lives (polite)",
-        "has come",
-        "I have gone"
+        "When will you come?",
+        "My mother is sixty.",
+        "We work.",
+        "What are you doing?"
       ],
-      "answer": 0,
+      "answer": 3,
       "recycle": true
     },
     {
       "id": "r03",
-      "type": "listen_select",
-      "audio": {
+      "type": "select_translation",
+      "prompt": {
         "bn": "চল্লিশ",
         "tr": "chollish",
         "en": "forty"
       },
+      "direction": "en_to_bn",
       "options": [
-        "নব্বই",
         "চল্লিশ",
-        "ত্রিশ",
-        "নয়"
+        "দুইজন",
+        "নয়",
+        "সত্তর"
       ],
-      "answer": 1,
+      "answer": 0,
       "recycle": true
     },
     {
@@ -467,24 +470,24 @@
       "type": "match_pairs",
       "pairs": [
         {
+          "bn": "সতেরো",
+          "tr": "shotero",
+          "en": "seventeen"
+        },
+        {
           "bn": "এটার",
           "tr": "etar",
           "en": "of this"
         },
         {
-          "bn": "তোমাদের",
-          "tr": "tomader",
-          "en": "your (familiar, plural)"
+          "bn": "কয়জন",
+          "tr": "koyjon",
+          "en": "how many (people)"
         },
         {
-          "bn": "করেছি",
-          "tr": "korechhi",
-          "en": "I have done"
-        },
-        {
-          "bn": "সতেরো",
-          "tr": "shotero",
-          "en": "seventeen"
+          "bn": "কয়টায়",
+          "tr": "koytay",
+          "en": "at what time"
         }
       ],
       "recycle": true
@@ -494,24 +497,24 @@
       "type": "match_pairs",
       "pairs": [
         {
-          "bn": "বলব",
-          "tr": "bolbo",
-          "en": "I will say"
+          "bn": "তোকে",
+          "tr": "toke",
+          "en": "you (intimate, object)"
         },
         {
-          "bn": "ওখানে",
-          "tr": "okhane",
-          "en": "there"
+          "bn": "কোন",
+          "tr": "kon",
+          "en": "which"
         },
         {
-          "bn": "ছাড়বে",
-          "tr": "chharbe",
-          "en": "will leave"
+          "bn": "করবে",
+          "tr": "korbe",
+          "en": "you (familiar) / he, she will do"
         },
         {
-          "bn": "পারে",
-          "tr": "pare",
-          "en": "(he/she) can"
+          "bn": "তোমাদের",
+          "tr": "tomader",
+          "en": "your (familiar, plural)"
         }
       ],
       "recycle": true
